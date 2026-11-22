@@ -1,0 +1,16 @@
+# 블라링크 원본 JSON (게임사 데이터 원본 = 로컬 전용)
+raw/
+blablalink_*.json
+GameData/
+
+# 수집 중간 파일 (원본 받는 데 쓰는 URL·id 목록)
+urls.json
+rids.json
+
+# 블라링크 로그인 정보 (혹시 나중에 쓰게 되면 절대 커밋 금지)
+*.cookie
+.env
+
+# 개발 공통
+node_modules/
+dist/
