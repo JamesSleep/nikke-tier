@@ -22,7 +22,7 @@
     "element": "Iron",
     "weapon": "RL",
     "corporation": "MISSILIS",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "마이티 툴즈"
   },
   {
@@ -35,7 +35,7 @@
     "element": "Iron",
     "weapon": "SMG",
     "corporation": "MISSILIS",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "마이티 툴즈"
   },
   {
@@ -48,7 +48,7 @@
     "element": "Iron",
     "weapon": "RL",
     "corporation": "MISSILIS",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "메티스"
   },
   {
@@ -61,7 +61,7 @@
     "element": "Fire",
     "weapon": "SG",
     "corporation": "MISSILIS",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "메티스"
   },
   {
@@ -74,7 +74,7 @@
     "element": "Iron",
     "weapon": "SR",
     "corporation": "MISSILIS",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "메티스"
   },
   {
@@ -87,7 +87,7 @@
     "element": "Wind",
     "weapon": "RL",
     "corporation": "MISSILIS",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "메티스"
   },
   {
@@ -100,7 +100,7 @@
     "element": "Wind",
     "weapon": "SG",
     "corporation": "MISSILIS",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "메티스"
   },
   {
@@ -113,7 +113,7 @@
     "element": "Wind",
     "weapon": "SR",
     "corporation": "MISSILIS",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "메티스"
   },
   {
@@ -126,7 +126,7 @@
     "element": "Fire",
     "weapon": "SMG",
     "corporation": "MISSILIS",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "이그조틱"
   },
   {
@@ -139,7 +139,7 @@
     "element": "Iron",
     "weapon": "RL",
     "corporation": "MISSILIS",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "이그조틱"
   },
   {
@@ -152,7 +152,7 @@
     "element": "Water",
     "weapon": "RL",
     "corporation": "MISSILIS",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "리콜&릴리즈"
   },
   {
@@ -165,7 +165,7 @@
     "element": "Wind",
     "weapon": "RL",
     "corporation": "MISSILIS",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "리콜&릴리즈"
   },
   {
@@ -178,7 +178,7 @@
     "element": "Wind",
     "weapon": "SG",
     "corporation": "MISSILIS",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "세라핌"
   },
   {
@@ -191,7 +191,7 @@
     "element": "Iron",
     "weapon": "AR",
     "corporation": "MISSILIS",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "마스터 핸드"
   },
   {
@@ -204,7 +204,7 @@
     "element": "Fire",
     "weapon": "RL",
     "corporation": "MISSILIS",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "워드리스"
   },
   {
@@ -217,7 +217,7 @@
     "element": "Water",
     "weapon": "AR",
     "corporation": "MISSILIS",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "워드리스"
   },
   {
@@ -243,7 +243,7 @@
     "element": "Wind",
     "weapon": "SR",
     "corporation": "MISSILIS",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "트라이앵글"
   },
   {
@@ -256,7 +256,7 @@
     "element": "Water",
     "weapon": "AR",
     "corporation": "MISSILIS",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "언리미티드"
   },
   {
@@ -269,7 +269,7 @@
     "element": "Wind",
     "weapon": "AR",
     "corporation": "MISSILIS",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "M.M.R."
   },
   {
@@ -282,7 +282,7 @@
     "element": "Electronic",
     "weapon": "SG",
     "corporation": "MISSILIS",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "M.M.R."
   },
   {
@@ -295,7 +295,7 @@
     "element": "Electronic",
     "weapon": "SR",
     "corporation": "MISSILIS",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "리플레이스"
   },
   {
@@ -308,7 +308,7 @@
     "element": "Fire",
     "weapon": "MG",
     "corporation": "MISSILIS",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "리플레이스"
   },
   {
@@ -321,7 +321,7 @@
     "element": "Wind",
     "weapon": "SG",
     "corporation": "MISSILIS",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "리플레이스"
   },
   {
@@ -334,7 +334,7 @@
     "element": "Fire",
     "weapon": "MG",
     "corporation": "MISSILIS",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "헤비그램"
   },
   {
@@ -347,7 +347,7 @@
     "element": "Electronic",
     "weapon": "SR",
     "corporation": "MISSILIS",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "스쿨 서클"
   },
   {
@@ -360,7 +360,7 @@
     "element": "Wind",
     "weapon": "SG",
     "corporation": "MISSILIS",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "리얼 카인드니스"
   },
   {
@@ -373,7 +373,7 @@
     "element": "Electronic",
     "weapon": "AR",
     "corporation": "MISSILIS",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "리얼 카인드니스"
   },
   {
@@ -386,7 +386,7 @@
     "element": "Electronic",
     "weapon": "SMG",
     "corporation": "MISSILIS",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "리얼 카인드니스"
   },
   {
@@ -399,7 +399,7 @@
     "element": "Water",
     "weapon": "SMG",
     "corporation": "MISSILIS",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "리얼 카인드니스"
   },
   {
@@ -412,7 +412,7 @@
     "element": "Water",
     "weapon": "SR",
     "corporation": "MISSILIS",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "리얼 카인드니스"
   },
   {
@@ -425,7 +425,7 @@
     "element": "Water",
     "weapon": "SR",
     "corporation": "MISSILIS",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "리얼 카인드니스"
   },
   {
@@ -438,7 +438,7 @@
     "element": "Electronic",
     "weapon": "MG",
     "corporation": "MISSILIS",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "보타닉 가든"
   },
   {
@@ -451,7 +451,7 @@
     "element": "Electronic",
     "weapon": "RL",
     "corporation": "MISSILIS",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "보타닉 가든"
   },
   {
@@ -464,7 +464,7 @@
     "element": "Electronic",
     "weapon": "SG",
     "corporation": "MISSILIS",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "다즐링 펄"
   },
   {
@@ -477,7 +477,7 @@
     "element": "Iron",
     "weapon": "RL",
     "corporation": "MISSILIS",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "다즐링 펄"
   },
   {
@@ -490,7 +490,7 @@
     "element": "Electronic",
     "weapon": "MG",
     "corporation": "MISSILIS",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "일렉트릭 쇼크"
   },
   {
@@ -503,7 +503,7 @@
     "element": "Fire",
     "weapon": "SR",
     "corporation": "MISSILIS",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "일렉트릭 쇼크"
   },
   {
@@ -516,7 +516,7 @@
     "element": "Water",
     "weapon": "MG",
     "corporation": "MISSILIS",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "일렉트릭 쇼크"
   },
   {
@@ -529,7 +529,7 @@
     "element": "Wind",
     "weapon": "AR",
     "corporation": "MISSILIS",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "인큐베이터"
   },
   {
@@ -542,7 +542,7 @@
     "element": "Water",
     "weapon": "SR",
     "corporation": "MISSILIS",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "베일드 오더"
   },
   {
@@ -555,7 +555,7 @@
     "element": "Fire",
     "weapon": "AR",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "카운터스"
   },
   {
@@ -568,7 +568,7 @@
     "element": "Fire",
     "weapon": "SG",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "카운터스"
   },
   {
@@ -581,7 +581,7 @@
     "element": "Water",
     "weapon": "MG",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "카운터스"
   },
   {
@@ -607,7 +607,7 @@
     "element": "Wind",
     "weapon": "SR",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "스카우팅"
   },
   {
@@ -620,7 +620,7 @@
     "element": "Fire",
     "weapon": "SMG",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "스카우팅"
   },
   {
@@ -633,7 +633,7 @@
     "element": "Water",
     "weapon": "SG",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "A.C.P.U."
   },
   {
@@ -646,7 +646,7 @@
     "element": "Fire",
     "weapon": "SMG",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "A.C.P.U."
   },
   {
@@ -659,7 +659,7 @@
     "element": "Wind",
     "weapon": "RL",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "A.C.P.U."
   },
   {
@@ -672,7 +672,7 @@
     "element": "Wind",
     "weapon": "SMG",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "시지 패러리스"
   },
   {
@@ -685,7 +685,7 @@
     "element": "Electronic",
     "weapon": "SMG",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "시지 패러리스"
   },
   {
@@ -698,7 +698,7 @@
     "element": "Fire",
     "weapon": "SR",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "시지 패러리스"
   },
   {
@@ -711,7 +711,7 @@
     "element": "Water",
     "weapon": "AR",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "인피니티 레일"
   },
   {
@@ -724,7 +724,7 @@
     "element": "Iron",
     "weapon": "SMG",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "인피니티 레일"
   },
   {
@@ -737,7 +737,7 @@
     "element": "Wind",
     "weapon": "MG",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "인피니티 레일"
   },
   {
@@ -750,7 +750,7 @@
     "element": "Fire",
     "weapon": "SG",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "인피니티 레일"
   },
   {
@@ -763,7 +763,7 @@
     "element": "Water",
     "weapon": "SG",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "인피니티 레일"
   },
   {
@@ -776,7 +776,7 @@
     "element": "Fire",
     "weapon": "RL",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "인피니티 레일"
   },
   {
@@ -789,7 +789,7 @@
     "element": "Fire",
     "weapon": "MG",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "앱솔루트"
   },
   {
@@ -802,7 +802,7 @@
     "element": "Water",
     "weapon": "RL",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "앱솔루트"
   },
   {
@@ -815,7 +815,7 @@
     "element": "Fire",
     "weapon": "SR",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "앱솔루트"
   },
   {
@@ -828,7 +828,7 @@
     "element": "Fire",
     "weapon": "MG",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "앱솔루트"
   },
   {
@@ -841,7 +841,7 @@
     "element": "Fire",
     "weapon": "RL",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "앱솔루트"
   },
   {
@@ -854,7 +854,7 @@
     "element": "Fire",
     "weapon": "SR",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "앱솔루트"
   },
   {
@@ -867,7 +867,7 @@
     "element": "Wind",
     "weapon": "SMG",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "이그조틱"
   },
   {
@@ -880,7 +880,7 @@
     "element": "Water",
     "weapon": "AR",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "트라이앵글"
   },
   {
@@ -893,7 +893,7 @@
     "element": "Electronic",
     "weapon": "MG",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "익스터너"
   },
   {
@@ -906,7 +906,7 @@
     "element": "Electronic",
     "weapon": "SG",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "익스터너"
   },
   {
@@ -919,7 +919,7 @@
     "element": "Water",
     "weapon": "AR",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "익스터너"
   },
   {
@@ -932,7 +932,7 @@
     "element": "Electronic",
     "weapon": "RL",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "익스터너"
   },
   {
@@ -945,7 +945,7 @@
     "element": "Electronic",
     "weapon": "MG",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "언더월드 퀸"
   },
   {
@@ -958,7 +958,7 @@
     "element": "Electronic",
     "weapon": "AR",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "리플레이스"
   },
   {
@@ -971,7 +971,7 @@
     "element": "Iron",
     "weapon": "SG",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "리플레이스"
   },
   {
@@ -984,7 +984,7 @@
     "element": "Fire",
     "weapon": "SMG",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "리플레이스"
   },
   {
@@ -997,7 +997,7 @@
     "element": "Electronic",
     "weapon": "SG",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "메이드 포 유"
   },
   {
@@ -1010,7 +1010,7 @@
     "element": "Iron",
     "weapon": "SG",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "아카데미아"
   },
   {
@@ -1023,7 +1023,7 @@
     "element": "Iron",
     "weapon": "AR",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "아카데미아"
   },
   {
@@ -1036,7 +1036,7 @@
     "element": "Electronic",
     "weapon": "SMG",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "이지스"
   },
   {
@@ -1049,7 +1049,7 @@
     "element": "Wind",
     "weapon": "RL",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "이지스"
   },
   {
@@ -1062,7 +1062,7 @@
     "element": "Water",
     "weapon": "SR",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "이지스"
   },
   {
@@ -1075,7 +1075,7 @@
     "element": "Iron",
     "weapon": "AR",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "이지스"
   },
   {
@@ -1088,7 +1088,7 @@
     "element": "Water",
     "weapon": "MG",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "이지스"
   },
   {
@@ -1101,7 +1101,7 @@
     "element": "Water",
     "weapon": "RL",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "이지스"
   },
   {
@@ -1114,7 +1114,7 @@
     "element": "Electronic",
     "weapon": "SG",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "스쿨 서클"
   },
   {
@@ -1127,7 +1127,7 @@
     "element": "Electronic",
     "weapon": "MG",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "오버시어"
   },
   {
@@ -1140,7 +1140,7 @@
     "element": "Iron",
     "weapon": "SR",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "오버 더 호라이즌"
   },
   {
@@ -1153,7 +1153,7 @@
     "element": "Wind",
     "weapon": "RL",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "오버 더 호라이즌"
   },
   {
@@ -1166,7 +1166,7 @@
     "element": "Water",
     "weapon": "AR",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "베스트 셀러"
   },
   {
@@ -1179,7 +1179,7 @@
     "element": "Electronic",
     "weapon": "RL",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "베스트 셀러"
   },
   {
@@ -1192,7 +1192,7 @@
     "element": "Iron",
     "weapon": "AR",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "베스트 셀러"
   },
   {
@@ -1205,7 +1205,7 @@
     "element": "Fire",
     "weapon": "SG",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "베스트 셀러"
   },
   {
@@ -1218,7 +1218,7 @@
     "element": "Iron",
     "weapon": "RL",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "카운터스"
   },
   {
@@ -1231,7 +1231,7 @@
     "element": "Electronic",
     "weapon": "SG",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "카운터스"
   },
   {
@@ -1257,7 +1257,7 @@
     "element": "Electronic",
     "weapon": "RL",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "리틀 캐논"
   },
   {
@@ -1270,7 +1270,7 @@
     "element": "Wind",
     "weapon": "RL",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "리틀 캐논"
   },
   {
@@ -1283,7 +1283,7 @@
     "element": "Iron",
     "weapon": "SMG",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "리틀 캐논"
   },
   {
@@ -1296,7 +1296,7 @@
     "element": "Water",
     "weapon": "RL",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "리틀 캐논"
   },
   {
@@ -1309,7 +1309,7 @@
     "element": "Water",
     "weapon": "SG",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "이그조틱"
   },
   {
@@ -1322,7 +1322,7 @@
     "element": "Water",
     "weapon": "SG",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "세라핌"
   },
   {
@@ -1335,7 +1335,7 @@
     "element": "Water",
     "weapon": "SR",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "세라핌"
   },
   {
@@ -1348,7 +1348,7 @@
     "element": "Iron",
     "weapon": "SG",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "카페 스위티"
   },
   {
@@ -1361,7 +1361,7 @@
     "element": "Water",
     "weapon": "SR",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "카페 스위티"
   },
   {
@@ -1374,7 +1374,7 @@
     "element": "Iron",
     "weapon": "SR",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "카페 스위티"
   },
   {
@@ -1387,7 +1387,7 @@
     "element": "Iron",
     "weapon": "SR",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "카페 스위티"
   },
   {
@@ -1400,7 +1400,7 @@
     "element": "Fire",
     "weapon": "SR",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "트라이앵글"
   },
   {
@@ -1413,7 +1413,7 @@
     "element": "Water",
     "weapon": "SMG",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "언리미티드"
   },
   {
@@ -1426,7 +1426,7 @@
     "element": "Fire",
     "weapon": "SR",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "언리미티드"
   },
   {
@@ -1439,7 +1439,7 @@
     "element": "Water",
     "weapon": "SG",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "언리미티드"
   },
   {
@@ -1452,7 +1452,7 @@
     "element": "Water",
     "weapon": "MG",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "언리미티드"
   },
   {
@@ -1465,7 +1465,7 @@
     "element": "Water",
     "weapon": "SMG",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "언리미티드"
   },
   {
@@ -1478,7 +1478,7 @@
     "element": "Iron",
     "weapon": "AR",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "달란트"
   },
   {
@@ -1491,7 +1491,7 @@
     "element": "Fire",
     "weapon": "RL",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "달란트"
   },
   {
@@ -1504,7 +1504,7 @@
     "element": "Wind",
     "weapon": "SR",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "달란트"
   },
   {
@@ -1517,7 +1517,7 @@
     "element": "Electronic",
     "weapon": "AR",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "달란트"
   },
   {
@@ -1530,7 +1530,7 @@
     "element": "Electronic",
     "weapon": "SR",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "프로토콜"
   },
   {
@@ -1543,7 +1543,7 @@
     "element": "Iron",
     "weapon": "SMG",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "프로토콜"
   },
   {
@@ -1556,7 +1556,7 @@
     "element": "Fire",
     "weapon": "RL",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "라이프 토닉"
   },
   {
@@ -1569,7 +1569,7 @@
     "element": "Wind",
     "weapon": "SMG",
     "corporation": "MISSILIS",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "라이프 토닉"
   },
   {
@@ -1582,7 +1582,7 @@
     "element": "Water",
     "weapon": "AR",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "라이프 토닉"
   },
   {
@@ -1595,7 +1595,7 @@
     "element": "Wind",
     "weapon": "AR",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "-"
   },
   {
@@ -1608,7 +1608,7 @@
     "element": "Wind",
     "weapon": "SG",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "-"
   },
   {
@@ -1621,7 +1621,7 @@
     "element": "Electronic",
     "weapon": "SR",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "-"
   },
   {
@@ -1634,7 +1634,7 @@
     "element": "Electronic",
     "weapon": "AR",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "언더월드 퀸"
   },
   {
@@ -1647,7 +1647,7 @@
     "element": "Fire",
     "weapon": "SR",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "언더월드 퀸"
   },
   {
@@ -1660,7 +1660,7 @@
     "element": "Wind",
     "weapon": "AR",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "언더월드 퀸"
   },
   {
@@ -1673,7 +1673,7 @@
     "element": "Wind",
     "weapon": "AR",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "언더월드 퀸"
   },
   {
@@ -1686,7 +1686,7 @@
     "element": "Wind",
     "weapon": "RL",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "리플레이스"
   },
   {
@@ -1699,7 +1699,7 @@
     "element": "Water",
     "weapon": "SMG",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "리플레이스"
   },
   {
@@ -1712,7 +1712,7 @@
     "element": "Iron",
     "weapon": "AR",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "리플레이스"
   },
   {
@@ -1725,7 +1725,7 @@
     "element": "Wind",
     "weapon": "AR",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "메이드 포 유"
   },
   {
@@ -1738,7 +1738,7 @@
     "element": "Fire",
     "weapon": "SR",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "메이드 포 유"
   },
   {
@@ -1751,7 +1751,7 @@
     "element": "Fire",
     "weapon": "MG",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "메이드 포 유"
   },
   {
@@ -1764,7 +1764,7 @@
     "element": "Iron",
     "weapon": "SG",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "메이드 포 유"
   },
   {
@@ -1777,7 +1777,7 @@
     "element": "Iron",
     "weapon": "SR",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "메이드 포 유"
   },
   {
@@ -1790,7 +1790,7 @@
     "element": "Wind",
     "weapon": "SR",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "메이드 포 유"
   },
   {
@@ -1803,7 +1803,7 @@
     "element": "Fire",
     "weapon": "SMG",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "해피 주"
   },
   {
@@ -1816,7 +1816,7 @@
     "element": "Electronic",
     "weapon": "RL",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "해피 주"
   },
   {
@@ -1829,7 +1829,7 @@
     "element": "Water",
     "weapon": "SG",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "해피 주"
   },
   {
@@ -1842,7 +1842,7 @@
     "element": "Water",
     "weapon": "SMG",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "스쿨 서클"
   },
   {
@@ -1855,7 +1855,7 @@
     "element": "Electronic",
     "weapon": "RL",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "프리마돈나"
   },
   {
@@ -1868,7 +1868,7 @@
     "element": "Wind",
     "weapon": "SMG",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "프리마돈나"
   },
   {
@@ -1881,7 +1881,7 @@
     "element": "Water",
     "weapon": "MG",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "프리마돈나"
   },
   {
@@ -1894,7 +1894,7 @@
     "element": "Water",
     "weapon": "SR",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "쿠킹오일"
   },
   {
@@ -1907,7 +1907,7 @@
     "element": "Water",
     "weapon": "RL",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "쿠킹오일"
   },
   {
@@ -1920,7 +1920,7 @@
     "element": "Fire",
     "weapon": "RL",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "리와인드"
   },
   {
@@ -1933,7 +1933,7 @@
     "element": "Electronic",
     "weapon": "SMG",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "리와인드"
   },
   {
@@ -1946,7 +1946,7 @@
     "element": "Wind",
     "weapon": "AR",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "여신전대 아크레인저"
   },
   {
@@ -1959,7 +1959,7 @@
     "element": "Iron",
     "weapon": "RL",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "T.T. STAR"
   },
   {
@@ -1972,7 +1972,7 @@
     "element": "Water",
     "weapon": "SR",
     "corporation": "TETRA",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "T.T. STAR"
   },
   {
@@ -2323,7 +2323,7 @@
     "element": "Water",
     "weapon": "MG",
     "corporation": "ELYSION",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "스카우팅"
   },
   {
@@ -2336,7 +2336,7 @@
     "element": "Water",
     "weapon": "SMG",
     "corporation": "ABNORMAL",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "데블 헌터"
   },
   {
@@ -2349,7 +2349,7 @@
     "element": "Fire",
     "weapon": "RL",
     "corporation": "ABNORMAL",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "데블 헌터"
   },
   {
@@ -2362,7 +2362,7 @@
     "element": "Wind",
     "weapon": "SR",
     "corporation": "ABNORMAL",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "데블 헌터"
   },
   {
@@ -2375,7 +2375,7 @@
     "element": "Fire",
     "weapon": "AR",
     "corporation": "ABNORMAL",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "요르하"
   },
   {
@@ -2388,7 +2388,7 @@
     "element": "Fire",
     "weapon": "RL",
     "corporation": "ABNORMAL",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "요르하"
   },
   {
@@ -2401,7 +2401,7 @@
     "element": "Iron",
     "weapon": "RL",
     "corporation": "ABNORMAL",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "기계생명체"
   },
   {
@@ -2414,7 +2414,7 @@
     "element": "Water",
     "weapon": "MG",
     "corporation": "ABNORMAL",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "에밀리아 진영"
   },
   {
@@ -2427,7 +2427,7 @@
     "element": "Water",
     "weapon": "RL",
     "corporation": "ABNORMAL",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "에밀리아 진영"
   },
   {
@@ -2440,7 +2440,7 @@
     "element": "Wind",
     "weapon": "SR",
     "corporation": "ABNORMAL",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "에밀리아 진영"
   },
   {
@@ -2453,7 +2453,7 @@
     "element": "Fire",
     "weapon": "AR",
     "corporation": "ABNORMAL",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "NERV"
   },
   {
@@ -2466,7 +2466,7 @@
     "element": "Fire",
     "weapon": "MG",
     "corporation": "ABNORMAL",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "NERV"
   },
   {
@@ -2479,7 +2479,7 @@
     "element": "Electronic",
     "weapon": "SR",
     "corporation": "ABNORMAL",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "NERV"
   },
   {
@@ -2492,7 +2492,7 @@
     "element": "Iron",
     "weapon": "SMG",
     "corporation": "ABNORMAL",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "NERV"
   },
   {
@@ -2505,7 +2505,7 @@
     "element": "Wind",
     "weapon": "AR",
     "corporation": "ABNORMAL",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "NERV"
   },
   {
@@ -2518,7 +2518,7 @@
     "element": "Wind",
     "weapon": "MG",
     "corporation": "ABNORMAL",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "WILLE"
   },
   {
@@ -2531,7 +2531,7 @@
     "element": "Water",
     "weapon": "SMG",
     "corporation": "ABNORMAL",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "WILLE"
   },
   {
@@ -2544,7 +2544,7 @@
     "element": "Electronic",
     "weapon": "RL",
     "corporation": "ABNORMAL",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "B.S.T."
   },
   {
@@ -2557,7 +2557,7 @@
     "element": "Electronic",
     "weapon": "AR",
     "corporation": "ABNORMAL",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "B.S.T."
   },
   {
@@ -2570,7 +2570,7 @@
     "element": "Electronic",
     "weapon": "RL",
     "corporation": "ABNORMAL",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "B.S.T."
   },
   {
@@ -2583,7 +2583,7 @@
     "element": "Iron",
     "weapon": "AR",
     "corporation": "ABNORMAL",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "7차 강하 부대"
   },
   {
@@ -2596,7 +2596,7 @@
     "element": "Iron",
     "weapon": "RL",
     "corporation": "ABNORMAL",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "2차 강하 부대"
   },
   {
@@ -2609,7 +2609,7 @@
     "element": "Wind",
     "weapon": "SMG",
     "corporation": "ABNORMAL",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "5차 강하 부대"
   },
   {
@@ -2622,7 +2622,7 @@
     "element": "Iron",
     "weapon": "SMG",
     "corporation": "ABNORMAL",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "찻집 리코리코"
   },
   {
@@ -2635,7 +2635,7 @@
     "element": "Iron",
     "weapon": "SR",
     "corporation": "ABNORMAL",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "찻집 리코리코"
   },
   {
@@ -2648,7 +2648,7 @@
     "element": "Iron",
     "weapon": "AR",
     "corporation": "ABNORMAL",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "찻집 리코리코"
   },
   {
@@ -2661,7 +2661,7 @@
     "element": "Fire",
     "weapon": "SG",
     "corporation": "ABNORMAL",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "마음의 괴도단"
   },
   {
@@ -2674,7 +2674,7 @@
     "element": "Fire",
     "weapon": "MG",
     "corporation": "ABNORMAL",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "자칭 특별수사대"
   },
   {
@@ -2687,7 +2687,7 @@
     "element": "Iron",
     "weapon": "SMG",
     "corporation": "ABNORMAL",
-    "corporation_sub_type": undefined,
+    "corporation_sub_type": null,
     "squad": "특별과외활동부"
   }
 ]

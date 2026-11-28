@@ -17,7 +17,8 @@ import { join } from 'node:path';
 const RAW_DIR = 'raw/character-detail';
 const OUT_DIR = 'data/characters';
 
-// 시뮬과 무관한 필드 (대사·스킬 강화 재료·호감도 시나리오·코스튬·성우·프로필 문구 등)
+// 시뮬과 무관한 필드 (대사·스킬 강화 재료·호감도 시나리오·코스튬·성우·프로필 문구 등) — 원본 맨 바깥 필드만 지움.
+// 주의: 'description_localkey'는 맨 바깥의 캐릭터 프로필 문구. 스킬 설명은 skill1_detail 등 안쪽에 같은 이름으로 있고 그대로 남음
 const DROP_KEYS = new Set([
   'character_dialog_group_list',
   'dialog_group_list',
@@ -45,7 +46,7 @@ interface RawCharacter {
   class: string;
   use_burst_skill: string;
   corporation: string;
-  corporation_sub_type: string;
+  corporation_sub_type?: string; // 오버스펙 등 일부 캐릭만 있음 (177명은 필드 자체가 없음)
   element_details?: { element: string }[];
   shot_detail?: { weapon_type: string };
   squad_detail?: { squad_name: string; squad_description?: string };
@@ -63,7 +64,7 @@ interface CharacterIndexEntry {
   element: string | null;
   weapon: string | null;
   corporation: string;
-  corporation_sub_type: string;
+  corporation_sub_type: string | null;
   squad: string | null;
 }
 
@@ -82,6 +83,8 @@ function toJson(value: unknown, depth = 0): string {
     if (entries.length === 0) return '{}';
     return `{\n${entries.map(([k, v]) => `${pad}${JSON.stringify(k)}: ${toJson(v, depth + 1)}`).join(',\n')}\n${end}}`;
   }
+  // undefined를 그대로 두면 JSON.stringify가 문자열이 아니라 undefined를 돌려줘서 "undefined"가 파일에 박힘
+  if (value === undefined) throw new Error('toJson: undefined 값은 JSON에 쓸 수 없음 (null로 바꿔서 넘길 것)');
   return JSON.stringify(value);
 }
 
@@ -115,7 +118,9 @@ for (const [id, { name }] of sorted) {
     out['squad_detail'] = squad;
   }
 
-  writeFileSync(join(OUT_DIR, `${id}.json`), toJson(out) + '\n');
+  const json = toJson(out) + '\n';
+  JSON.parse(json);
+  writeFileSync(join(OUT_DIR, `${id}.json`), json);
 
   index.push({
     id: src.id,
@@ -127,10 +132,12 @@ for (const [id, { name }] of sorted) {
     element: src.element_details?.[0]?.element ?? null,
     weapon: src.shot_detail?.weapon_type ?? null,
     corporation: src.corporation,
-    corporation_sub_type: src.corporation_sub_type,
+    corporation_sub_type: src.corporation_sub_type ?? null,
     squad: src.squad_detail?.squad_name ?? null,
   });
 }
 
-writeFileSync(join(OUT_DIR, 'index.json'), toJson(index) + '\n');
+const indexJson = toJson(index) + '\n';
+JSON.parse(indexJson); // 쓰기 전에 올바른 JSON인지 확인 (깨진 파일이 커밋되는 것 방지)
+writeFileSync(join(OUT_DIR, 'index.json'), indexJson);
 console.log(`가공 완료: ${index.length}명 → ${OUT_DIR}/`);
