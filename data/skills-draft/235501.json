@@ -1,0 +1,327 @@
+{
+  "id": 235501,
+  "name": "앵커 : 이노센트 메이드",
+  "status": "draft",
+  "skills": [
+    {
+      "slot": "skill1",
+      "name": "불가사리(모양) 오므라이스",
+      "raw": "■ 풀 버스트 타임 시작 시 아군 전체에게\n<color=#00AEFF>[사용 횟수 별 효과] [<word_group=10028>하위 효과 중복 적용</word_group>]\n1회 : [체력 회복량 {description_value_01}% ▲] [{description_value_02}초 유지]\n2회 : [<word_group=10019>분배 대미지</word_group> {description_value_03}% ▲] [{description_value_04}초 유지]\n3회 : [<word_group=10068>중첩 가능 해로운 효과 중첩량</word_group> {description_value_05}개 ▼]</color>\n■ 풀 버스트 타임 시작 시 동일 스쿼드 아군이 있다면 아군 전체에게\n<color=#00AEFF>[시전자 최대 체력 비례 {description_value_06}% 회복] [1초 간격] [{description_value_07}초 유지]</color>",
+      "effects": [
+        {
+          "no": 1,
+          "parse": "pattern",
+          "category": "딜 무관",
+          "trigger": {
+            "on": "풀 버스트 타임 시작"
+          },
+          "target": {
+            "scope": "아군",
+            "select": "전체"
+          },
+          "effect": {
+            "kind": "buff",
+            "bucket": "딜 무관",
+            "stat": "받는 체력 회복량",
+            "value": {
+              "ref": 1,
+              "levels": [18.29, 19.7, 21.11, 22.51, 23.92, 25.33, 26.74, 28.14, 29.55, 30.96]
+            }
+          },
+          "duration": {
+            "seconds": {
+              "ref": 2,
+              "levels": [5, 5, 5, 5, 5, 5, 5, 5, 5, 5]
+            }
+          },
+          "conditions": [
+            {
+              "if": "사용 횟수 이상",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "parse": "pattern",
+          "category": "데미지 버킷",
+          "trigger": {
+            "on": "풀 버스트 타임 시작"
+          },
+          "target": {
+            "scope": "아군",
+            "select": "전체"
+          },
+          "effect": {
+            "kind": "buff",
+            "bucket": "받는·분배",
+            "stat": "분배 대미지",
+            "value": {
+              "ref": 3,
+              "levels": [17.96, 19.34, 20.72, 22.1, 23.49, 24.87, 26.25, 27.63, 29.01, 30.4]
+            },
+            "appliesTo": ["분배 스킬"]
+          },
+          "duration": {
+            "seconds": {
+              "ref": 4,
+              "levels": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+            }
+          },
+          "conditions": [
+            {
+              "if": "사용 횟수 이상",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "no": 3,
+          "parse": "pattern",
+          "category": "사이클",
+          "trigger": {
+            "on": "풀 버스트 타임 시작"
+          },
+          "target": {
+            "scope": "아군",
+            "select": "전체"
+          },
+          "effect": {
+            "kind": "instant",
+            "stat": "해로운 효과 중첩 감소",
+            "value": {
+              "ref": 5,
+              "levels": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+            },
+            "unit": "개"
+          },
+          "conditions": [
+            {
+              "if": "사용 횟수 이상",
+              "count": 3
+            }
+          ]
+        },
+        {
+          "no": 4,
+          "parse": "pattern",
+          "category": "딜 무관",
+          "trigger": {
+            "on": "풀 버스트 타임 시작"
+          },
+          "target": {
+            "scope": "아군",
+            "select": "전체"
+          },
+          "effect": {
+            "kind": "instant",
+            "stat": "회복",
+            "value": {
+              "ref": 6,
+              "levels": [1.79, 1.93, 2.07, 2.21, 2.34, 2.48, 2.62, 2.76, 2.9, 3.04]
+            },
+            "unit": "%",
+            "scaleStat": "시전자 최대 체력",
+            "everySeconds": 1
+          },
+          "duration": {
+            "seconds": {
+              "ref": 7,
+              "levels": [8, 8, 8, 8, 8, 8, 8, 8, 8, 8]
+            }
+          },
+          "conditions": [
+            {
+              "if": "동일 스쿼드 아군 있음"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slot": "skill2",
+      "name": "말미잘(모양) 파스타",
+      "raw": "■ 풀 버스트 타임 종료 시 아군 전체에게\n<color=#00AEFF>[사용 횟수 별 효과] [<word_group=10028>하위 효과 중복 적용</word_group>]\n1회 : [명중률 {description_value_01}% ▲] [{description_value_02}초 유지]\n2회 : [시전자 기준 공격력 {description_value_03}% ▲] [{description_value_04}초 유지]\n3회 : [재장전 속도 {description_value_05}% ▲] [{description_value_06}초 유지]</color>",
+      "effects": [
+        {
+          "no": 5,
+          "parse": "pattern",
+          "category": "명중(보류)",
+          "trigger": {
+            "on": "풀 버스트 타임 종료"
+          },
+          "target": {
+            "scope": "아군",
+            "select": "전체"
+          },
+          "effect": {
+            "kind": "buff",
+            "bucket": "명중(보류)",
+            "stat": "명중률",
+            "value": {
+              "ref": 1,
+              "levels": [5.98, 6.44, 6.9, 7.36, 7.83, 8.29, 8.75, 9.21, 9.67, 10.13]
+            }
+          },
+          "duration": {
+            "seconds": {
+              "ref": 2,
+              "levels": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+            }
+          },
+          "conditions": [
+            {
+              "if": "사용 횟수 이상",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "no": 6,
+          "parse": "pattern",
+          "category": "데미지 버킷",
+          "trigger": {
+            "on": "풀 버스트 타임 종료"
+          },
+          "target": {
+            "scope": "아군",
+            "select": "전체"
+          },
+          "effect": {
+            "kind": "buff",
+            "bucket": "최종 공격력",
+            "stat": "공격력",
+            "value": {
+              "ref": 3,
+              "levels": [20.65, 22.25, 23.85, 25.44, 27.04, 28.64, 30.23, 31.83, 33.43, 35.02]
+            },
+            "scaleFrom": "시전자",
+            "scaleStat": "표시 공격력"
+          },
+          "duration": {
+            "seconds": {
+              "ref": 4,
+              "levels": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+            }
+          },
+          "conditions": [
+            {
+              "if": "사용 횟수 이상",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "no": 7,
+          "parse": "pattern",
+          "category": "사이클",
+          "trigger": {
+            "on": "풀 버스트 타임 종료"
+          },
+          "target": {
+            "scope": "아군",
+            "select": "전체"
+          },
+          "effect": {
+            "kind": "buff",
+            "bucket": "사이클",
+            "stat": "재장전 속도",
+            "value": {
+              "ref": 5,
+              "levels": [23.82, 25.62, 27.42, 29.23, 31.03, 32.83, 34.63, 36.44, 38.24, 40.04]
+            }
+          },
+          "duration": {
+            "seconds": {
+              "ref": 6,
+              "levels": [15, 15, 15, 15, 15, 15, 15, 15, 15, 15]
+            }
+          },
+          "conditions": [
+            {
+              "if": "사용 횟수 이상",
+              "count": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slot": "ulti",
+      "name": "바다 산책",
+      "raw": "■ 아군 전체에게\n<color=#00AEFF>[저장 : 시전자 기준 최대 체력 {description_value_01}%까지 초과 받는 체력 회복량 저장] [{description_value_02}초 유지]\n[시전자 최대 체력 비례 {description_value_03}% 회복]\n[시전자 기준 공격력 {description_value_04}% ▲] [{description_value_05}초 유지]</color>",
+      "cooltimeSeconds": 40,
+      "effects": [
+        {
+          "no": 8,
+          "parse": "unsupported",
+          "category": "딜 무관",
+          "excluded": true,
+          "raw": "[저장 : 시전자 기준 최대 체력 {description_value_01}%까지 초과 받는 체력 회복량 저장] [{description_value_02}초 유지]",
+          "refs": [
+            {
+              "ref": 1,
+              "levels": [35.56, 38.3, 41.04, 43.77, 46.51, 49.24, 51.98, 54.72, 57.45, 60.19]
+            },
+            {
+              "ref": 2,
+              "levels": [25, 25, 25, 25, 25, 25, 25, 25, 25, 25]
+            }
+          ],
+          "note": "초과 회복량을 저장하는 효과. 틀에 없음"
+        },
+        {
+          "no": 9,
+          "parse": "pattern",
+          "category": "딜 무관",
+          "trigger": {
+            "on": "버스트 사용"
+          },
+          "target": {
+            "scope": "아군",
+            "select": "전체"
+          },
+          "effect": {
+            "kind": "instant",
+            "stat": "회복",
+            "value": {
+              "ref": 3,
+              "levels": [23.56, 25.41, 27.25, 29.1, 30.95, 32.79, 34.64, 36.49, 38.33, 40.18]
+            },
+            "unit": "%",
+            "scaleStat": "시전자 최대 체력"
+          }
+        },
+        {
+          "no": 10,
+          "parse": "pattern",
+          "category": "데미지 버킷",
+          "trigger": {
+            "on": "버스트 사용"
+          },
+          "target": {
+            "scope": "아군",
+            "select": "전체"
+          },
+          "effect": {
+            "kind": "buff",
+            "bucket": "최종 공격력",
+            "stat": "공격력",
+            "value": {
+              "ref": 4,
+              "levels": [17.78, 19.15, 20.52, 21.88, 23.25, 24.62, 25.99, 27.36, 28.72, 30.09]
+            },
+            "scaleFrom": "시전자",
+            "scaleStat": "표시 공격력"
+          },
+          "duration": {
+            "seconds": {
+              "ref": 5,
+              "levels": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

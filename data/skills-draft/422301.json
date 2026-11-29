@@ -1,0 +1,460 @@
+{
+  "id": 422301,
+  "name": "나유타",
+  "status": "draft",
+  "skills": [
+    {
+      "slot": "skill1",
+      "name": "위선",
+      "raw": "■ 전투 시작 시 자신에게\n<color=#00AEFF>[부동심 : <word_group=10006>불굴</word_group>] [{description_value_01}초 유지] [전투 중 {description_value_02}회 발동]</color>\n■ 기억 흡수가 적용될 때 아군 전체에게\n<color=#00AEFF>[코어 대미지 {description_value_03}% ▲] [{description_value_04}초 유지]\n[시전자 기준 공격력 {description_value_05}% ▲] [{description_value_06}초 유지]\n[<word_group=10046>체력 회복 균등 분배</word_group>] [{description_value_04}초 유지]</color>\n■ 기억 흡수가 적용될 때 자신에게\n<color=#00AEFF>[시전자의 <word_group=10025>최종</word_group> 최대 체력 비례 {description_value_08}% 회복]</color>\n■ 풀 차지 공격 시 자신이 기억 연소 상태라면 적 전체에게\n<color=#00AEFF>[<word_group=10025>최종</word_group> 공격력 {description_value_07}% 대미지]</color>\n■ 대상이 타겟이라면 동일 적 대상에게\n<color=#00AEFF>[<word_group=10025>최종</word_group> 공격력 {description_value_10}% 추가 대미지]</color>",
+      "effects": [
+        {
+          "no": 1,
+          "parse": "pattern",
+          "category": "딜 무관",
+          "trigger": {
+            "on": "전투 시작"
+          },
+          "target": {
+            "scope": "자신"
+          },
+          "effect": {
+            "kind": "status",
+            "name": "불굴"
+          },
+          "duration": {
+            "seconds": {
+              "ref": 1,
+              "levels": [9, 9, 9, 9, 9, 9, 9, 9, 9, 9]
+            }
+          },
+          "maxActivations": {
+            "ref": 2,
+            "levels": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+          },
+          "state": {
+            "name": "부동심"
+          }
+        },
+        {
+          "no": 2,
+          "parse": "pattern",
+          "category": "데미지 버킷",
+          "trigger": {
+            "on": "효과 적용",
+            "name": "기억 흡수"
+          },
+          "target": {
+            "scope": "아군",
+            "select": "전체"
+          },
+          "effect": {
+            "kind": "buff",
+            "bucket": "코어·크리",
+            "stat": "코어 대미지",
+            "value": {
+              "ref": 3,
+              "levels": [15.72, 16.77, 17.82, 18.86, 19.91, 20.96, 22.01, 23.06, 24.11, 25.15]
+            },
+            "appliesTo": ["평타"]
+          },
+          "duration": {
+            "seconds": {
+              "ref": 4,
+              "levels": [5, 5, 5, 5, 5, 5, 5, 5, 5, 5]
+            }
+          }
+        },
+        {
+          "no": 3,
+          "parse": "pattern",
+          "category": "데미지 버킷",
+          "trigger": {
+            "on": "효과 적용",
+            "name": "기억 흡수"
+          },
+          "target": {
+            "scope": "아군",
+            "select": "전체"
+          },
+          "effect": {
+            "kind": "buff",
+            "bucket": "최종 공격력",
+            "stat": "공격력",
+            "value": {
+              "ref": 5,
+              "levels": [17.82, 19.19, 20.56, 21.93, 23.3, 24.67, 26.04, 27.42, 28.79, 30.16]
+            },
+            "scaleFrom": "시전자",
+            "scaleStat": "표시 공격력"
+          },
+          "duration": {
+            "seconds": {
+              "ref": 6,
+              "levels": [5, 5, 5, 5, 5, 5, 5, 5, 5, 5]
+            }
+          }
+        },
+        {
+          "no": 4,
+          "parse": "unsupported",
+          "category": "딜 무관",
+          "excluded": true,
+          "raw": "[<word_group=10046>체력 회복 균등 분배</word_group>] [{description_value_04}초 유지]",
+          "refs": [
+            {
+              "ref": 4,
+              "levels": [5, 5, 5, 5, 5, 5, 5, 5, 5, 5]
+            }
+          ],
+          "note": "회복을 나눠 갖는 효과. 틀에 없음"
+        },
+        {
+          "no": 5,
+          "parse": "pattern",
+          "category": "딜 무관",
+          "trigger": {
+            "on": "효과 적용",
+            "name": "기억 흡수"
+          },
+          "target": {
+            "scope": "자신"
+          },
+          "effect": {
+            "kind": "instant",
+            "stat": "회복",
+            "value": {
+              "ref": 8,
+              "levels": [14.77, 15.91, 17.05, 18.18, 19.32, 20.46, 21.6, 22.73, 23.87, 25]
+            },
+            "unit": "%",
+            "scaleStat": "시전자 최종 최대 체력"
+          }
+        },
+        {
+          "no": 6,
+          "parse": "pattern",
+          "category": "데미지 버킷",
+          "trigger": {
+            "on": "풀 차지 공격"
+          },
+          "target": {
+            "scope": "적",
+            "select": "전체"
+          },
+          "effect": {
+            "kind": "damage",
+            "value": {
+              "ref": 7,
+              "levels": [88.46, 95.27, 102.08, 108.88, 115.69, 122.49, 129.3, 136.1, 142.91, 150]
+            },
+            "scaleFrom": "시전자",
+            "scaleStat": "최종 공격력",
+            "distributed": false,
+            "projectile": false
+          },
+          "conditions": [
+            {
+              "if": "자신 상태",
+              "name": "기억 연소",
+              "has": true
+            }
+          ],
+          "note": "\"적 전체에게\" = 스킬 판정 전체 타격. 풀차지 = 무기 변경 후 타겟 사격 (동하)"
+        },
+        {
+          "no": 7,
+          "parse": "pattern",
+          "category": "데미지 버킷",
+          "trigger": {
+            "on": "풀 차지 공격"
+          },
+          "target": {
+            "scope": "적",
+            "select": "대상"
+          },
+          "effect": {
+            "kind": "damage",
+            "value": {
+              "ref": 10,
+              "levels": [221.86, 238.93, 256, 273.06, 290.13, 307.2, 324.26, 341.33, 358.4, 380.46]
+            },
+            "scaleFrom": "시전자",
+            "scaleStat": "최종 공격력",
+            "distributed": false,
+            "projectile": false
+          },
+          "conditions": [
+            {
+              "if": "자신 상태",
+              "name": "기억 연소",
+              "has": true
+            },
+            {
+              "if": "대상이 타겟",
+              "is": true
+            }
+          ],
+          "note": "바로 위 줄(풀 차지 + 기억 연소)에 이어짐 (동하 확인)"
+        }
+      ]
+    },
+    {
+      "slot": "skill2",
+      "name": "무상",
+      "raw": "■ {description_value_01}초마다 자신에게\n<color=#00AEFF>[기억 흡수 : 명중률 {description_value_09}%▲] [{description_value_02}중첩] [<word_group=10090>중첩량 증감 효과 면역</word_group>] [지속] [해제 불가] </color>\n■ 기억 흡수가 적용될 때 자신에게\n<color=#00AEFF>[기억 흡수 중첩량 별 효과] [<word_group=10028>하위 효과 중복 적용</word_group>]</color>\n1단계 : 기억 흡수 {description_value_05} 중첩 이상이라면\n<color=#00AEFF>[공격력 {description_value_06}% ▲] [지속]</color>\n2단계 : 기억 흡수 {description_value_07} 중첩 이상이라면\n<color=#00AEFF>[공격 대미지 {description_value_08}% ▲] [지속]</color>\n3단계 : 기억 흡수 {description_value_03} 중첩 이상이라면\n<color=#00AEFF>[코어 대미지 {description_value_04}% ▲] [지속]</color>",
+      "effects": [
+        {
+          "no": 8,
+          "parse": "pattern",
+          "category": "명중(보류)",
+          "trigger": {
+            "on": "주기",
+            "seconds": {
+              "ref": 1,
+              "levels": [3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+            }
+          },
+          "target": {
+            "scope": "자신"
+          },
+          "effect": {
+            "kind": "buff",
+            "bucket": "명중(보류)",
+            "stat": "명중률",
+            "value": {
+              "ref": 9,
+              "levels": [0.83, 0.89, 0.96, 1.02, 1.08, 1.15, 1.21, 1.28, 1.34, 1.4]
+            },
+            "perStackOf": "기억 흡수"
+          },
+          "duration": "지속",
+          "stack": {
+            "max": {
+              "ref": 2,
+              "levels": [30, 30, 30, 30, 30, 30, 30, 30, 30, 30]
+            }
+          },
+          "state": {
+            "name": "기억 흡수"
+          },
+          "unremovable": true,
+          "note": "중첩량 증감 효과 면역"
+        },
+        {
+          "no": 9,
+          "parse": "manual",
+          "category": "데미지 버킷",
+          "trigger": {
+            "on": "상시"
+          },
+          "target": {
+            "scope": "자신"
+          },
+          "effect": {
+            "kind": "buff",
+            "bucket": "최종 공격력",
+            "stat": "공격력",
+            "value": {
+              "ref": 6,
+              "levels": [8.98, 9.67, 10.36, 11.05, 11.75, 12.44, 13.13, 13.82, 14.51, 15.2]
+            },
+            "scaleFrom": "대상",
+            "scaleStat": "표시 공격력"
+          },
+          "duration": "지속",
+          "conditions": [
+            {
+              "if": "자신 상태 중첩 이상",
+              "name": "기억 흡수",
+              "stacks": {
+                "ref": 5,
+                "levels": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+              }
+            }
+          ],
+          "note": "해당 중첩에 도달하면 켜져 있는 상태 버프 (겹치지 않음). 1·2·3단계는 동시에 켜짐. 훈련장 검산 필요"
+        },
+        {
+          "no": 10,
+          "parse": "manual",
+          "category": "데미지 버킷",
+          "trigger": {
+            "on": "상시"
+          },
+          "target": {
+            "scope": "자신"
+          },
+          "effect": {
+            "kind": "buff",
+            "bucket": "공대",
+            "stat": "공격 대미지",
+            "value": {
+              "ref": 8,
+              "levels": [11.98, 12.9, 13.82, 14.74, 15.66, 16.58, 17.51, 18.43, 19.35, 20.27]
+            },
+            "appliesTo": ["평타", "스킬"]
+          },
+          "duration": "지속",
+          "conditions": [
+            {
+              "if": "자신 상태 중첩 이상",
+              "name": "기억 흡수",
+              "stacks": {
+                "ref": 7,
+                "levels": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+              }
+            }
+          ],
+          "note": "해당 중첩에 도달하면 켜져 있는 상태 버프 (겹치지 않음). 1·2·3단계는 동시에 켜짐. 훈련장 검산 필요"
+        },
+        {
+          "no": 11,
+          "parse": "manual",
+          "category": "데미지 버킷",
+          "trigger": {
+            "on": "상시"
+          },
+          "target": {
+            "scope": "자신"
+          },
+          "effect": {
+            "kind": "buff",
+            "bucket": "코어·크리",
+            "stat": "코어 대미지",
+            "value": {
+              "ref": 4,
+              "levels": [12.44, 13.39, 14.35, 15.31, 16.27, 17.22, 18.18, 19.14, 20.09, 21.05]
+            },
+            "appliesTo": ["평타"]
+          },
+          "duration": "지속",
+          "conditions": [
+            {
+              "if": "자신 상태 중첩 이상",
+              "name": "기억 흡수",
+              "stacks": {
+                "ref": 3,
+                "levels": [30, 30, 30, 30, 30, 30, 30, 30, 30, 30]
+              }
+            }
+          ],
+          "note": "해당 중첩에 도달하면 켜져 있는 상태 버프 (겹치지 않음). 1·2·3단계는 동시에 켜짐. 훈련장 검산 필요"
+        }
+      ]
+    },
+    {
+      "slot": "ulti",
+      "name": "고행",
+      "raw": "■ 아군 전체에게\n<color=#00AEFF>[공격 대미지 {description_value_01}% ▲] [{description_value_02}초 유지]</color>\n■ 적 전체에게\n<color=#00AEFF>[<word_group=10025>최종</word_group> 공격력 {description_value_05}% 버스트 스킬 대미지]</color>\n■ 자신에게\n<color=#00AEFF>[기억 연소 : 사용 무기 변경] :\n차지 시간 : 1.8초로 고정\n대미지 : <word_group=10025>최종</word_group> 공격력 {description_value_03}%\n풀 차지 대미지 : 250% 대미지\n유지 시간 : {description_value_04}초\n추가 효과\n[장탄 수 무한] [{description_value_06}초 유지]</color>",
+      "cooltimeSeconds": 20,
+      "effects": [
+        {
+          "no": 12,
+          "parse": "pattern",
+          "category": "데미지 버킷",
+          "trigger": {
+            "on": "버스트 사용"
+          },
+          "target": {
+            "scope": "아군",
+            "select": "전체"
+          },
+          "effect": {
+            "kind": "buff",
+            "bucket": "공대",
+            "stat": "공격 대미지",
+            "value": {
+              "ref": 1,
+              "levels": [20.94, 22.55, 24.17, 25.78, 27.39, 29, 30.61, 32.22, 33.83, 35.45]
+            },
+            "appliesTo": ["평타", "스킬"]
+          },
+          "duration": {
+            "seconds": {
+              "ref": 2,
+              "levels": [15, 15, 15, 15, 15, 15, 15, 15, 15, 15]
+            }
+          }
+        },
+        {
+          "no": 13,
+          "parse": "pattern",
+          "category": "데미지 버킷",
+          "trigger": {
+            "on": "버스트 사용"
+          },
+          "target": {
+            "scope": "적",
+            "select": "전체"
+          },
+          "effect": {
+            "kind": "damage",
+            "value": {
+              "ref": 5,
+              "levels": [381.33, 410.66, 440, 469.33, 498.66, 528, 557.33, 586.66, 616, 645.33]
+            },
+            "scaleFrom": "시전자",
+            "scaleStat": "최종 공격력",
+            "distributed": false,
+            "projectile": false
+          }
+        },
+        {
+          "no": 14,
+          "parse": "manual",
+          "category": "데미지 버킷",
+          "trigger": {
+            "on": "버스트 사용"
+          },
+          "target": {
+            "scope": "자신"
+          },
+          "effect": {
+            "kind": "weaponChange",
+            "damage": {
+              "ref": 3,
+              "levels": [163.62, 176.21, 188.8, 201.38, 213.97, 226.56, 239.14, 251.73, 264.32, 275.18]
+            },
+            "chargeSeconds": 1.8,
+            "fullChargeDamage": 250
+          },
+          "duration": {
+            "seconds": {
+              "ref": 4,
+              "levels": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+            }
+          },
+          "state": {
+            "name": "기억 연소"
+          },
+          "note": "바뀐 무기의 코어 배율·발사 방식은 원문에 없음"
+        },
+        {
+          "no": 15,
+          "parse": "pattern",
+          "category": "사이클",
+          "trigger": {
+            "on": "버스트 사용"
+          },
+          "target": {
+            "scope": "자신"
+          },
+          "effect": {
+            "kind": "status",
+            "name": "장탄 수 무한"
+          },
+          "duration": {
+            "seconds": {
+              "ref": 6,
+              "levels": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+            }
+          },
+          "state": {
+            "name": "기억 연소"
+          }
+        }
+      ]
+    }
+  ]
+}

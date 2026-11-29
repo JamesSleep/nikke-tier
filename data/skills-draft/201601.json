@@ -1,0 +1,471 @@
+{
+  "id": 201601,
+  "name": "라피 : 레드 후드",
+  "status": "draft",
+  "handler": "rapi-red-hood",
+  "skills": [
+    {
+      "slot": "skill1",
+      "name": "전황 파악",
+      "raw": "■ 전투 시작 시와 풀 버스트 타임 종료 시\n<color=#00AEFF>[스쿼드 구성 별 효과] [해당되는 효과만 적용]</color>\n<word_group=10067>기본 버스트 단계가 Step 1인 아군</word_group>이 없다면 자신에게\n<color=#00AEFF>[전투 보조 : <word_group=10062>버스트 {description_value_01}단계로 변경</word_group>] [지속] [해제 불가]</color>\n<word_group=10067>기본 버스트 단계가 Step 1인 아군</word_group>이 있다면 자신에게\n<color=#00AEFF>[전투 보조 <word_group=10101>삭제</word_group>]</color>\n■ 풀 버스트 타임 시작 시 자신이 전투 보조 상태라면 아군 전체에게\n<color=#00AEFF>[버스트 스킬 <word_group=10031>재사용 시간</word_group> {description_value_02}초 ▼]\n[공격 대미지 {description_value_07}% ▲] [{description_value_08}초 유지]</color>\n■ 풀 버스트 타임 시작 시 자신이 전투 보조 상태가 아니라면 자신에게\n<color=#00AEFF>[공격력 {description_value_03}% ▲] [{description_value_04}초 유지]\n[<word_group=10000>저지 부위 공격 대미지</word_group> {description_value_05}% ▲] [{description_value_06}초 유지]</color>",
+      "effects": [
+        {
+          "no": 1,
+          "parse": "pattern",
+          "category": "사이클",
+          "trigger": {
+            "on": "여러 시점",
+            "of": [
+              {
+                "on": "전투 시작"
+              },
+              {
+                "on": "풀 버스트 타임 종료"
+              }
+            ]
+          },
+          "target": {
+            "scope": "자신"
+          },
+          "effect": {
+            "kind": "burstStep",
+            "mode": "변경",
+            "step": {
+              "ref": 1,
+              "levels": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+            }
+          },
+          "duration": "지속",
+          "conditions": [
+            {
+              "if": "아군 버스트 단계",
+              "step": 1,
+              "excludeSelf": false,
+              "exists": false
+            }
+          ],
+          "state": {
+            "name": "전투 보조"
+          },
+          "unremovable": true
+        },
+        {
+          "no": 2,
+          "parse": "pattern",
+          "category": "사이클",
+          "trigger": {
+            "on": "여러 시점",
+            "of": [
+              {
+                "on": "전투 시작"
+              },
+              {
+                "on": "풀 버스트 타임 종료"
+              }
+            ]
+          },
+          "target": {
+            "scope": "자신"
+          },
+          "effect": {
+            "kind": "instant",
+            "stat": "상태 해제",
+            "name": "전투 보조"
+          },
+          "conditions": [
+            {
+              "if": "아군 버스트 단계",
+              "step": 1,
+              "excludeSelf": false,
+              "exists": true
+            }
+          ]
+        },
+        {
+          "no": 3,
+          "parse": "pattern",
+          "category": "사이클",
+          "trigger": {
+            "on": "풀 버스트 타임 시작"
+          },
+          "target": {
+            "scope": "아군",
+            "select": "전체"
+          },
+          "effect": {
+            "kind": "instant",
+            "stat": "버스트 재사용 시간 감소",
+            "value": {
+              "ref": 2,
+              "levels": [5.34, 5.58, 5.82, 6.05, 6.29, 6.53, 6.77, 7, 7.24, 7.48]
+            },
+            "unit": "초"
+          },
+          "conditions": [
+            {
+              "if": "자신 상태",
+              "name": "전투 보조",
+              "has": true
+            }
+          ]
+        },
+        {
+          "no": 4,
+          "parse": "pattern",
+          "category": "데미지 버킷",
+          "trigger": {
+            "on": "풀 버스트 타임 시작"
+          },
+          "target": {
+            "scope": "아군",
+            "select": "전체"
+          },
+          "effect": {
+            "kind": "buff",
+            "bucket": "공대",
+            "stat": "공격 대미지",
+            "value": {
+              "ref": 7,
+              "levels": [5.01, 5.35, 5.68, 6.01, 6.35, 6.68, 7.02, 7.35, 7.69, 8.02]
+            },
+            "appliesTo": ["평타", "스킬"]
+          },
+          "duration": {
+            "seconds": {
+              "ref": 8,
+              "levels": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+            }
+          },
+          "conditions": [
+            {
+              "if": "자신 상태",
+              "name": "전투 보조",
+              "has": true
+            }
+          ]
+        },
+        {
+          "no": 5,
+          "parse": "pattern",
+          "category": "데미지 버킷",
+          "trigger": {
+            "on": "풀 버스트 타임 시작"
+          },
+          "target": {
+            "scope": "자신"
+          },
+          "effect": {
+            "kind": "buff",
+            "bucket": "최종 공격력",
+            "stat": "공격력",
+            "value": {
+              "ref": 3,
+              "levels": [59.4, 63.36, 67.32, 71.28, 75.24, 79.2, 83.16, 87.12, 91.08, 95.04]
+            },
+            "scaleFrom": "대상",
+            "scaleStat": "표시 공격력"
+          },
+          "duration": {
+            "seconds": {
+              "ref": 4,
+              "levels": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+            }
+          },
+          "conditions": [
+            {
+              "if": "자신 상태",
+              "name": "전투 보조",
+              "has": false
+            }
+          ]
+        },
+        {
+          "no": 6,
+          "parse": "unsupported",
+          "category": "데미지 버킷",
+          "raw": "[<word_group=10000>저지 부위 공격 대미지</word_group> {description_value_05}% ▲] [{description_value_06}초 유지]",
+          "refs": [
+            {
+              "ref": 5,
+              "levels": [30, 32, 34, 36, 38, 40, 42, 44, 46, 48]
+            },
+            {
+              "ref": 6,
+              "levels": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+            }
+          ],
+          "note": "05에 이 대미지의 버킷이 없음 (미측정)"
+        }
+      ]
+    },
+    {
+      "slot": "skill2",
+      "name": "부착형 유탄",
+      "raw": "■ 전투 시작 시 자신에게\n<color=#00AEFF>[전격 코드 적에게 <word_group=10063>우월 코드 대미지 적용</word_group>] [지속] [해제 불가]\n[<word_group=10065>발사체 부착 대미지</word_group> {description_value_05}% ▲] [지속]\n[<word_group=10066>발사체 폭발 대미지</word_group> {description_value_06}% ▲] [지속]</color>\n■ 일반 공격 {description_value_01}회 공격 시 자신에게\n<color=#00AEFF>[부착형 유탄]\n기능 : <word_group=10064>부착형 발사체</word_group>를 발사하여 적중된 위치에 부착. 풀 버스트 타임 지속 중 폭발.\n<word_group=10065>발사체 부착 대미지</word_group> : <word_group=10025>최종</word_group> 공격력 {description_value_02}% 대미지\n<word_group=10066>발사체 폭발 대미지</word_group> : <word_group=10025>최종</word_group> 공격력 {description_value_03}% 대미지\n최대 장탄 수 : {description_value_04}발</color>",
+      "effects": [
+        {
+          "no": 7,
+          "parse": "unsupported",
+          "category": "데미지 버킷",
+          "raw": "[전격 코드 적에게 <word_group=10063>우월 코드 대미지 적용</word_group>] [지속] [해제 불가]",
+          "refs": [],
+          "note": "우월 판정 자체를 바꾸는 규칙. 틀에 없음"
+        },
+        {
+          "no": 8,
+          "parse": "unsupported",
+          "category": "데미지 버킷",
+          "raw": "[<word_group=10065>발사체 부착 대미지</word_group> {description_value_05}% ▲] [지속]",
+          "refs": [
+            {
+              "ref": 5,
+              "levels": [94.2, 100.48, 106.76, 113.04, 119.32, 125.6, 131.88, 138.16, 144.44, 150.72]
+            }
+          ],
+          "note": "05에 이 대미지의 버킷이 없음 (미측정)"
+        },
+        {
+          "no": 9,
+          "parse": "pattern",
+          "category": "데미지 버킷",
+          "trigger": {
+            "on": "전투 시작"
+          },
+          "target": {
+            "scope": "자신"
+          },
+          "effect": {
+            "kind": "buff",
+            "bucket": "공대",
+            "stat": "발사체 폭발 대미지",
+            "value": {
+              "ref": 6,
+              "levels": [59.44, 64.02, 68.59, 73.16, 77.74, 82.31, 86.88, 91.46, 96.03, 100.6]
+            },
+            "appliesTo": ["발사체"]
+          },
+          "duration": "지속"
+        },
+        {
+          "no": 10,
+          "parse": "unsupported",
+          "category": "데미지 버킷",
+          "raw": "■ 일반 공격 {description_value_01}회 공격 시 자신에게\n<color=#00AEFF>[부착형 유탄]\n기능 : <word_group=10064>부착형 발사체</word_group>를 발사하여 적중된 위치에 부착. 풀 버스트 타임 지속 중 폭발.\n<word_group=10065>발사체 부착 대미지</word_group> : <word_group=10025>최종</word_group> 공격력 {description_value_02}% 대미지\n<word_group=10066>발사체 폭발 대미지</word_group> : <word_group=10025>최종</word_group> 공격력 {description_value_03}% 대미지\n최대 장탄 수 : {description_value_04}발</color>",
+          "refs": [
+            {
+              "ref": 1,
+              "levels": [120, 120, 120, 120, 120, 120, 120, 120, 120, 120]
+            },
+            {
+              "ref": 2,
+              "levels": [49.71, 53.98, 58.25, 62.51, 66.78, 71.05, 75.31, 79.58, 83.85, 88.11]
+            },
+            {
+              "ref": 3,
+              "levels": [49.71, 53.98, 58.25, 62.51, 66.78, 71.05, 75.31, 79.58, 83.85, 88.11]
+            },
+            {
+              "ref": 4,
+              "levels": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+            }
+          ],
+          "note": "유탄 부착 후 풀 버스트 중 폭발하는 지연 발동. 틀에 없음"
+        }
+      ]
+    },
+    {
+      "slot": "ulti",
+      "name": "계승되는 힘",
+      "raw": "<Step 1 에서 사용 시 : 부대 보조 행동 양식>\n■ 자신에게\n<color=#00AEFF>[버스트 스킬 <word_group=10031>재사용 시간</word_group> 20초 ▼]\n[폭발 범위 {description_value_01}% ▲] [{description_value_02}초 유지]</color>\n■ 아군 전체에게\n<color=#00AEFF>[시전자 기준 공격력 {description_value_03}% ▲] [{description_value_04}초 유지]</color>\n<Step 3 에서 사용 시 : 고기동 근접형 결전 병기>\n■ 조준선에서 가장 가까운 적 1기에게\n<color=#00AEFF>[<word_group=10025>최종</word_group> 공격력 {description_value_05}% 추가 대미지]</color>\n■ 자신에게\n<color=#00AEFF>[폭발 범위 {description_value_01}% ▲] [{description_value_02}초 유지]\n[<word_group=10065>발사체 부착 대미지</word_group> {description_value_06}% ▲] [{description_value_07}초 유지]\n[스킬2 부착형 유탄 발동 횟수 조건 {description_value_08}회 ▼] [{description_value_09}초 유지]</color>",
+      "cooltimeSeconds": 40,
+      "effects": [
+        {
+          "no": 11,
+          "parse": "pattern",
+          "category": "사이클",
+          "trigger": {
+            "on": "버스트 사용"
+          },
+          "target": {
+            "scope": "자신"
+          },
+          "effect": {
+            "kind": "instant",
+            "stat": "버스트 재사용 시간 감소",
+            "value": 20,
+            "unit": "초"
+          },
+          "conditions": [
+            {
+              "if": "버스트를 이 단계로 사용",
+              "step": 1
+            }
+          ]
+        },
+        {
+          "no": 12,
+          "parse": "pattern",
+          "category": "딜 무관",
+          "trigger": {
+            "on": "버스트 사용"
+          },
+          "target": {
+            "scope": "자신"
+          },
+          "effect": {
+            "kind": "buff",
+            "bucket": "딜 무관",
+            "stat": "폭발 범위",
+            "value": {
+              "ref": 1,
+              "levels": [62.88, 67.08, 71.27, 75.46, 79.65, 83.85, 88.04, 92.23, 96.42, 100.62]
+            }
+          },
+          "duration": {
+            "seconds": {
+              "ref": 2,
+              "levels": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+            }
+          },
+          "conditions": [
+            {
+              "if": "버스트를 이 단계로 사용",
+              "step": 1
+            }
+          ]
+        },
+        {
+          "no": 13,
+          "parse": "pattern",
+          "category": "데미지 버킷",
+          "trigger": {
+            "on": "버스트 사용"
+          },
+          "target": {
+            "scope": "아군",
+            "select": "전체"
+          },
+          "effect": {
+            "kind": "buff",
+            "bucket": "최종 공격력",
+            "stat": "공격력",
+            "value": {
+              "ref": 3,
+              "levels": [11.16, 11.92, 12.68, 13.44, 14.2, 14.96, 15.72, 16.48, 17.24, 18.01]
+            },
+            "scaleFrom": "시전자",
+            "scaleStat": "표시 공격력"
+          },
+          "duration": {
+            "seconds": {
+              "ref": 4,
+              "levels": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+            }
+          },
+          "conditions": [
+            {
+              "if": "버스트를 이 단계로 사용",
+              "step": 1
+            }
+          ]
+        },
+        {
+          "no": 14,
+          "parse": "pattern",
+          "category": "데미지 버킷",
+          "trigger": {
+            "on": "버스트 사용"
+          },
+          "target": {
+            "scope": "적",
+            "select": "조준선 최근접",
+            "count": 1
+          },
+          "effect": {
+            "kind": "damage",
+            "value": {
+              "ref": 5,
+              "levels": [1512, 1656, 1800, 1944, 2088, 2232, 2376, 2520, 2664, 2808]
+            },
+            "scaleFrom": "시전자",
+            "scaleStat": "최종 공격력",
+            "distributed": false,
+            "projectile": false
+          },
+          "conditions": [
+            {
+              "if": "버스트를 이 단계로 사용",
+              "step": 3
+            }
+          ]
+        },
+        {
+          "no": 15,
+          "parse": "pattern",
+          "category": "딜 무관",
+          "trigger": {
+            "on": "버스트 사용"
+          },
+          "target": {
+            "scope": "자신"
+          },
+          "effect": {
+            "kind": "buff",
+            "bucket": "딜 무관",
+            "stat": "폭발 범위",
+            "value": {
+              "ref": 1,
+              "levels": [62.88, 67.08, 71.27, 75.46, 79.65, 83.85, 88.04, 92.23, 96.42, 100.62]
+            }
+          },
+          "duration": {
+            "seconds": {
+              "ref": 2,
+              "levels": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+            }
+          },
+          "conditions": [
+            {
+              "if": "버스트를 이 단계로 사용",
+              "step": 3
+            }
+          ]
+        },
+        {
+          "no": 16,
+          "parse": "unsupported",
+          "category": "데미지 버킷",
+          "raw": "[<word_group=10065>발사체 부착 대미지</word_group> {description_value_06}% ▲] [{description_value_07}초 유지]",
+          "refs": [
+            {
+              "ref": 6,
+              "levels": [216, 238.8, 261.6, 284.4, 307.2, 330, 352.8, 375.6, 398.4, 421.2]
+            },
+            {
+              "ref": 7,
+              "levels": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+            }
+          ],
+          "note": "05에 이 대미지의 버킷이 없음 (미측정). Step 3 사용 시"
+        },
+        {
+          "no": 17,
+          "parse": "unsupported",
+          "category": "데미지 버킷",
+          "raw": "[스킬2 부착형 유탄 발동 횟수 조건 {description_value_08}회 ▼] [{description_value_09}초 유지]",
+          "refs": [
+            {
+              "ref": 8,
+              "levels": [60, 60, 60, 60, 60, 60, 60, 60, 60, 60]
+            },
+            {
+              "ref": 9,
+              "levels": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+            }
+          ],
+          "note": "대상 효과(부착형 유탄)가 unsupported라 modify로 걸 수 없음. Step 3 사용 시"
+        }
+      ]
+    }
+  ]
+}

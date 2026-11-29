@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "승리의 여신: 니케 솔로레이드 티어표. 시뮬레이션 + 훈련장 실측 검증 기반으로, 5스쿼드 기여도를 기준으로 니케를 평가합니다.",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test \"src/**/*.test.ts\""
   },
   "repository": {
     "type": "git",

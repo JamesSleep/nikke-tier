@@ -1,0 +1,330 @@
+{
+  "id": 426201,
+  "name": "리버렐리오",
+  "status": "draft",
+  "skills": [
+    {
+      "slot": "skill1",
+      "name": "차분한 수심",
+      "raw": "■ 풀 버스트 타임 시작 시 자신에게\n<color=#00AEFF>[공격력 {description_value_01}% ▲] [{description_value_02}초 유지]</color>\n■ 풀 차지 공격 코어 명중 시 자신에게\n<color=#00AEFF>[공격 대미지 {description_value_03}% ▲] [{description_value_04}초 유지]</color>\n■ 풀 차지 공격 명중 시 대상에게\n<color=#00AEFF>[<word_group=10025>최종</word_group> 공격력 {description_value_05}% 추가 대미지] [5회 발동]</color>\n■ 풀 버스트 타임 시작 시 <word_group=10025>최종</word_group> 공격력이 가장 낮은 <word_group=10082>기본 버스트 단계가 Step 3인</word_group> 아군 {description_value_08}기에게\n<color=#00AEFF>[시전자 기준 차지 속도 {description_value_06}% ▲] [{description_value_07}초 유지]</color>",
+      "effects": [
+        {
+          "no": 1,
+          "parse": "pattern",
+          "category": "데미지 버킷",
+          "trigger": {
+            "on": "풀 버스트 타임 시작"
+          },
+          "target": {
+            "scope": "자신"
+          },
+          "effect": {
+            "kind": "buff",
+            "bucket": "최종 공격력",
+            "stat": "공격력",
+            "value": {
+              "ref": 1,
+              "levels": [94.54, 101.82, 109.09, 116.36, 123.64, 130.91, 138.18, 145.46, 152.73, 160]
+            },
+            "scaleFrom": "대상",
+            "scaleStat": "표시 공격력"
+          },
+          "duration": {
+            "seconds": {
+              "ref": 2,
+              "levels": [3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+            }
+          }
+        },
+        {
+          "no": 2,
+          "parse": "pattern",
+          "category": "데미지 버킷",
+          "trigger": {
+            "on": "풀 차지 공격 명중",
+            "core": true
+          },
+          "target": {
+            "scope": "자신"
+          },
+          "effect": {
+            "kind": "buff",
+            "bucket": "공대",
+            "stat": "공격 대미지",
+            "value": {
+              "ref": 3,
+              "levels": [12.31, 13.26, 14.2, 15.15, 16.1, 17.04, 17.99, 18.94, 19.89, 20.83]
+            },
+            "appliesTo": ["평타", "스킬"]
+          },
+          "duration": {
+            "seconds": {
+              "ref": 4,
+              "levels": [60, 60, 60, 60, 60, 60, 60, 60, 60, 60]
+            }
+          }
+        },
+        {
+          "no": 3,
+          "parse": "manual",
+          "category": "데미지 버킷",
+          "trigger": {
+            "on": "풀 차지 공격 명중"
+          },
+          "target": {
+            "scope": "적",
+            "select": "대상"
+          },
+          "effect": {
+            "kind": "damage",
+            "value": {
+              "ref": 5,
+              "levels": [23.93, 25.77, 27.61, 29.46, 31.3, 33.14, 34.98, 36.82, 38.66, 40.5]
+            },
+            "scaleFrom": "시전자",
+            "scaleStat": "최종 공격력",
+            "distributed": false,
+            "projectile": false,
+            "sequentialHits": 5
+          },
+          "note": "풀차지 1발에 5히트 (동하: 전투 중 5회 제한이면 원문에 적혀 있었을 것). 훈련장 검산 필요"
+        },
+        {
+          "no": 4,
+          "parse": "pattern",
+          "category": "사이클",
+          "trigger": {
+            "on": "풀 버스트 타임 시작"
+          },
+          "target": {
+            "scope": "아군",
+            "select": "최종 공격력 최저 Step 3",
+            "count": {
+              "ref": 8,
+              "levels": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+            }
+          },
+          "effect": {
+            "kind": "buff",
+            "bucket": "사이클",
+            "stat": "차지 속도",
+            "value": {
+              "ref": 6,
+              "levels": [7.52, 8.1, 8.68, 9.26, 9.84, 10.42, 11, 11.58, 12.16, 12.74]
+            },
+            "scaleFrom": "시전자",
+            "scaleStat": "차지 속도"
+          },
+          "duration": {
+            "seconds": {
+              "ref": 7,
+              "levels": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slot": "skill2",
+      "name": "기묘한 해류",
+      "raw": "■ 풀 차지 공격 명중 시 대상이 <word_group=10105>타겟</word_group>이라면 자신에게\n<color=#00AEFF>[격류 : 공격 대미지 {description_value_01}% ▲] [지속]\n[완만류 해제]</color>\n■ 풀 차지 공격 명중 시 대상이 <word_group=10105>타겟</word_group>이 아닌 랩쳐라면 자신에게\n<color=#00AEFF>[완만류 : 차지 시간 {description_value_02}초로 고정] [지속]\n[격류 해제]</color>\n■ 전투 시작 시 자신에게\n<color=#00AEFF>[<word_group=10092>차지 속도 증가 효과 면역</word_group>] [지속] [해제 불가]\n[<word_group=10093>차지 속도 감소 효과 면역</word_group>] [지속] [해제 불가]</color>",
+      "effects": [
+        {
+          "no": 5,
+          "parse": "pattern",
+          "category": "데미지 버킷",
+          "trigger": {
+            "on": "풀 차지 공격 명중"
+          },
+          "target": {
+            "scope": "자신"
+          },
+          "effect": {
+            "kind": "buff",
+            "bucket": "공대",
+            "stat": "공격 대미지",
+            "value": {
+              "ref": 1,
+              "levels": [136.5, 147, 157.5, 168, 178.5, 189, 199.5, 210, 220.5, 231]
+            },
+            "appliesTo": ["평타", "스킬"]
+          },
+          "duration": "지속",
+          "conditions": [
+            {
+              "if": "대상이 타겟",
+              "is": true
+            }
+          ],
+          "state": {
+            "name": "격류"
+          }
+        },
+        {
+          "no": 6,
+          "parse": "pattern",
+          "category": "사이클",
+          "trigger": {
+            "on": "풀 차지 공격 명중"
+          },
+          "target": {
+            "scope": "자신"
+          },
+          "effect": {
+            "kind": "instant",
+            "stat": "상태 해제",
+            "name": "완만류"
+          },
+          "conditions": [
+            {
+              "if": "대상이 타겟",
+              "is": true
+            }
+          ]
+        },
+        {
+          "no": 7,
+          "parse": "pattern",
+          "category": "사이클",
+          "trigger": {
+            "on": "풀 차지 공격 명중"
+          },
+          "target": {
+            "scope": "자신"
+          },
+          "effect": {
+            "kind": "fixChargeTime",
+            "seconds": {
+              "ref": 2,
+              "levels": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+            }
+          },
+          "duration": "지속",
+          "conditions": [
+            {
+              "if": "대상이 타겟",
+              "is": false
+            }
+          ],
+          "state": {
+            "name": "완만류"
+          }
+        },
+        {
+          "no": 8,
+          "parse": "pattern",
+          "category": "사이클",
+          "trigger": {
+            "on": "풀 차지 공격 명중"
+          },
+          "target": {
+            "scope": "자신"
+          },
+          "effect": {
+            "kind": "instant",
+            "stat": "상태 해제",
+            "name": "격류"
+          },
+          "conditions": [
+            {
+              "if": "대상이 타겟",
+              "is": false
+            }
+          ]
+        },
+        {
+          "no": 9,
+          "parse": "pattern",
+          "category": "사이클",
+          "trigger": {
+            "on": "전투 시작"
+          },
+          "target": {
+            "scope": "자신"
+          },
+          "effect": {
+            "kind": "status",
+            "name": "차지 속도 증가 효과 면역"
+          },
+          "duration": "지속",
+          "unremovable": true
+        },
+        {
+          "no": 10,
+          "parse": "pattern",
+          "category": "사이클",
+          "trigger": {
+            "on": "전투 시작"
+          },
+          "target": {
+            "scope": "자신"
+          },
+          "effect": {
+            "kind": "status",
+            "name": "차지 속도 감소 효과 면역"
+          },
+          "duration": "지속",
+          "unremovable": true
+        }
+      ]
+    },
+    {
+      "slot": "ulti",
+      "name": "잠기는 세계",
+      "raw": "■ 자신에게\n<color=#00AEFF>[공격 대미지 {description_value_01}% ▲] [{description_value_02}초 유지]</color>\n■ 적 전체에게\n<color=#00AEFF>[<word_group=10025>최종</word_group> 공격력 {description_value_03}% 추가 대미지]</color>",
+      "cooltimeSeconds": 40,
+      "effects": [
+        {
+          "no": 11,
+          "parse": "pattern",
+          "category": "데미지 버킷",
+          "trigger": {
+            "on": "버스트 사용"
+          },
+          "target": {
+            "scope": "자신"
+          },
+          "effect": {
+            "kind": "buff",
+            "bucket": "공대",
+            "stat": "공격 대미지",
+            "value": {
+              "ref": 1,
+              "levels": [29.54, 31.82, 34.09, 36.36, 38.64, 40.91, 43.18, 45.45, 47.73, 50]
+            },
+            "appliesTo": ["평타", "스킬"]
+          },
+          "duration": {
+            "seconds": {
+              "ref": 2,
+              "levels": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+            }
+          }
+        },
+        {
+          "no": 12,
+          "parse": "pattern",
+          "category": "데미지 버킷",
+          "trigger": {
+            "on": "버스트 사용"
+          },
+          "target": {
+            "scope": "적",
+            "select": "전체"
+          },
+          "effect": {
+            "kind": "damage",
+            "value": {
+              "ref": 3,
+              "levels": [546.59, 588.63, 630.68, 672.72, 714.77, 756.82, 798.86, 840.91, 882.95, 925]
+            },
+            "scaleFrom": "시전자",
+            "scaleStat": "최종 공격력",
+            "distributed": false,
+            "projectile": false
+          }
+        }
+      ]
+    }
+  ]
+}

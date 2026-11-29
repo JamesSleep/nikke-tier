@@ -1,0 +1,581 @@
+{
+  "id": 301701,
+  "name": "아니스 : 스타",
+  "status": "draft",
+  "skills": [
+    {
+      "slot": "skill1",
+      "name": "스타 폴",
+      "raw": "■ 전투 시작 시 자신이 생존 상태일 때 한하여 아군 전체에게\n<color=#00AEFF>[<word_group=10014>버스트 게이지 충전 속도</word_group> {description_value_05}% ▲] [지속]</color>\n■ 전투 시작 시와 풀 버스트 타임 종료 시\n<color=#00AEFF>[스쿼드 구성 별 효과] [해당되는 효과만 적용]\n자신을 제외한 <word_group=10067>기본 버스트 단계가 Step {description_value_01}인 아군</word_group>이 없다면\n효과 1 : 자신에게 [모두의 별 <word_group=10101>삭제</word_group>]\n효과 2 : 자신에게 [나만의 별 : 공격력 {description_value_02}% ▲] [지속] [해제 불가]\n효과 3 : 아군 전체에게 [버스트 스킬 <word_group=10031>재사용 시간</word_group> {description_value_03}초 ▼]\n자신을 제외한 <word_group=10067>기본 버스트 단계가 Step {description_value_01}인 아군</word_group>이 있다면\n효과 1 : 자신에게 [나만의 별 <word_group=10101>삭제</word_group>]\n효과 2 : 자신에게 [모두의 별 : <word_group=10062>버스트 재진입 {description_value_01}단계로 변경</word_group>] [지속] [해제 불가]</color>\n■ 풀 차지 공격 명중 시 대상에게\n<color=#00AEFF>[<word_group=10025>최종</word_group> 공격력 {description_value_04}% 추가 대미지]</color>",
+      "effects": [
+        {
+          "no": 1,
+          "parse": "pattern",
+          "category": "사이클",
+          "trigger": {
+            "on": "전투 시작"
+          },
+          "target": {
+            "scope": "아군",
+            "select": "전체"
+          },
+          "effect": {
+            "kind": "buff",
+            "bucket": "사이클",
+            "stat": "버스트 게이지 충전 속도",
+            "value": {
+              "ref": 5,
+              "levels": [3.54, 3.81, 4.09, 4.36, 4.63, 4.91, 5.18, 5.45, 5.72, 6]
+            }
+          },
+          "duration": "지속",
+          "conditions": [
+            {
+              "if": "자신 생존"
+            }
+          ]
+        },
+        {
+          "no": 2,
+          "parse": "pattern",
+          "category": "사이클",
+          "trigger": {
+            "on": "여러 시점",
+            "of": [
+              {
+                "on": "전투 시작"
+              },
+              {
+                "on": "풀 버스트 타임 종료"
+              }
+            ]
+          },
+          "target": {
+            "scope": "자신"
+          },
+          "effect": {
+            "kind": "instant",
+            "stat": "상태 해제",
+            "name": "모두의 별"
+          },
+          "conditions": [
+            {
+              "if": "아군 버스트 단계",
+              "step": {
+                "ref": 1,
+                "levels": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+              },
+              "excludeSelf": true,
+              "exists": false
+            }
+          ],
+          "order": 1
+        },
+        {
+          "no": 3,
+          "parse": "pattern",
+          "category": "데미지 버킷",
+          "trigger": {
+            "on": "여러 시점",
+            "of": [
+              {
+                "on": "전투 시작"
+              },
+              {
+                "on": "풀 버스트 타임 종료"
+              }
+            ]
+          },
+          "target": {
+            "scope": "자신"
+          },
+          "effect": {
+            "kind": "buff",
+            "bucket": "최종 공격력",
+            "stat": "공격력",
+            "value": {
+              "ref": 2,
+              "levels": [23.64, 25.46, 27.28, 29.09, 30.91, 32.73, 34.55, 36.37, 38.19, 40.01]
+            },
+            "scaleFrom": "대상",
+            "scaleStat": "표시 공격력"
+          },
+          "duration": "지속",
+          "conditions": [
+            {
+              "if": "아군 버스트 단계",
+              "step": {
+                "ref": 1,
+                "levels": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+              },
+              "excludeSelf": true,
+              "exists": false
+            }
+          ],
+          "state": {
+            "name": "나만의 별"
+          },
+          "unremovable": true,
+          "order": 2
+        },
+        {
+          "no": 4,
+          "parse": "pattern",
+          "category": "사이클",
+          "trigger": {
+            "on": "여러 시점",
+            "of": [
+              {
+                "on": "전투 시작"
+              },
+              {
+                "on": "풀 버스트 타임 종료"
+              }
+            ]
+          },
+          "target": {
+            "scope": "아군",
+            "select": "전체"
+          },
+          "effect": {
+            "kind": "instant",
+            "stat": "버스트 재사용 시간 감소",
+            "value": {
+              "ref": 3,
+              "levels": [5.34, 5.58, 5.82, 6.05, 6.29, 6.53, 6.77, 7, 7.24, 7.48]
+            },
+            "unit": "초"
+          },
+          "conditions": [
+            {
+              "if": "아군 버스트 단계",
+              "step": {
+                "ref": 1,
+                "levels": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+              },
+              "excludeSelf": true,
+              "exists": false
+            }
+          ],
+          "order": 3
+        },
+        {
+          "no": 5,
+          "parse": "pattern",
+          "category": "사이클",
+          "trigger": {
+            "on": "여러 시점",
+            "of": [
+              {
+                "on": "전투 시작"
+              },
+              {
+                "on": "풀 버스트 타임 종료"
+              }
+            ]
+          },
+          "target": {
+            "scope": "자신"
+          },
+          "effect": {
+            "kind": "instant",
+            "stat": "상태 해제",
+            "name": "나만의 별"
+          },
+          "conditions": [
+            {
+              "if": "아군 버스트 단계",
+              "step": {
+                "ref": 1,
+                "levels": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+              },
+              "excludeSelf": true,
+              "exists": true
+            }
+          ],
+          "order": 1
+        },
+        {
+          "no": 6,
+          "parse": "pattern",
+          "category": "사이클",
+          "trigger": {
+            "on": "여러 시점",
+            "of": [
+              {
+                "on": "전투 시작"
+              },
+              {
+                "on": "풀 버스트 타임 종료"
+              }
+            ]
+          },
+          "target": {
+            "scope": "자신"
+          },
+          "effect": {
+            "kind": "burstStep",
+            "mode": "재진입",
+            "step": {
+              "ref": 1,
+              "levels": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+            }
+          },
+          "duration": "지속",
+          "conditions": [
+            {
+              "if": "아군 버스트 단계",
+              "step": {
+                "ref": 1,
+                "levels": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+              },
+              "excludeSelf": true,
+              "exists": true
+            }
+          ],
+          "state": {
+            "name": "모두의 별"
+          },
+          "unremovable": true,
+          "order": 2
+        },
+        {
+          "no": 7,
+          "parse": "pattern",
+          "category": "데미지 버킷",
+          "trigger": {
+            "on": "풀 차지 공격 명중"
+          },
+          "target": {
+            "scope": "적",
+            "select": "대상"
+          },
+          "effect": {
+            "kind": "damage",
+            "value": {
+              "ref": 4,
+              "levels": [71, 76.46, 81.92, 87.38, 92.84, 98.3, 103.76, 109.22, 114.68, 120.13]
+            },
+            "scaleFrom": "시전자",
+            "scaleStat": "최종 공격력",
+            "distributed": false,
+            "projectile": false
+          }
+        }
+      ]
+    },
+    {
+      "slot": "skill2",
+      "name": "스타더스트",
+      "raw": "■ 풀 버스트 타임 시작 시 자신이 나만의 별 상태라면 아군 전체에게\n<color=#00AEFF>[시전자 기준 공격력 {description_value_01}% ▲] [{description_value_02}초 유지]</color>\n■ 풀 차지 공격 시 자신이 모두의 별 상태라면 아군 전체에게\n<color=#00AEFF>[시전자의 <word_group=10025>최종</word_group> 최대 체력 비례 {description_value_03}% 회복]</color>\n■ 풀 버스트 타임 시작 시 자신과 자신보다 <word_group=10025>최종</word_group> 방어력이 낮은 아군 전체에게\n<color=#00AEFF>[<word_group=10066>발사체 폭발 대미지</word_group> {description_value_04}% ▲] [{description_value_05}초 유지]</color>\n■ 풀 버스트 타임 시작 시 아군 전체에게\n<color=#00AEFF>[공격 대미지 {description_value_06}% ▲] [{description_value_07}초 유지]</color>",
+      "effects": [
+        {
+          "no": 8,
+          "parse": "pattern",
+          "category": "데미지 버킷",
+          "trigger": {
+            "on": "풀 버스트 타임 시작"
+          },
+          "target": {
+            "scope": "아군",
+            "select": "전체"
+          },
+          "effect": {
+            "kind": "buff",
+            "bucket": "최종 공격력",
+            "stat": "공격력",
+            "value": {
+              "ref": 1,
+              "levels": [20.68, 22.28, 23.87, 25.46, 27.05, 28.64, 30.23, 31.82, 33.42, 35.01]
+            },
+            "scaleFrom": "시전자",
+            "scaleStat": "표시 공격력"
+          },
+          "duration": {
+            "seconds": {
+              "ref": 2,
+              "levels": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+            }
+          },
+          "conditions": [
+            {
+              "if": "자신 상태",
+              "name": "나만의 별",
+              "has": true
+            }
+          ]
+        },
+        {
+          "no": 9,
+          "parse": "pattern",
+          "category": "딜 무관",
+          "trigger": {
+            "on": "풀 차지 공격"
+          },
+          "target": {
+            "scope": "아군",
+            "select": "전체"
+          },
+          "effect": {
+            "kind": "instant",
+            "stat": "회복",
+            "value": {
+              "ref": 3,
+              "levels": [0.74, 0.8, 0.85, 0.91, 0.97, 1.03, 1.08, 1.14, 1.2, 1.26]
+            },
+            "unit": "%",
+            "scaleStat": "시전자 최종 최대 체력"
+          },
+          "conditions": [
+            {
+              "if": "자신 상태",
+              "name": "모두의 별",
+              "has": true
+            }
+          ]
+        },
+        {
+          "no": 10,
+          "parse": "pattern",
+          "category": "데미지 버킷",
+          "trigger": {
+            "on": "풀 버스트 타임 시작"
+          },
+          "target": {
+            "scope": "아군",
+            "select": "자신과 자신보다 최종 방어력이 낮은"
+          },
+          "effect": {
+            "kind": "buff",
+            "bucket": "공대",
+            "stat": "발사체 폭발 대미지",
+            "value": {
+              "ref": 4,
+              "levels": [54.38, 58.56, 62.74, 66.93, 71.11, 75.29, 79.48, 83.66, 87.84, 92.03]
+            },
+            "appliesTo": ["발사체"]
+          },
+          "duration": {
+            "seconds": {
+              "ref": 5,
+              "levels": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+            }
+          }
+        },
+        {
+          "no": 11,
+          "parse": "pattern",
+          "category": "데미지 버킷",
+          "trigger": {
+            "on": "풀 버스트 타임 시작"
+          },
+          "target": {
+            "scope": "아군",
+            "select": "전체"
+          },
+          "effect": {
+            "kind": "buff",
+            "bucket": "공대",
+            "stat": "공격 대미지",
+            "value": {
+              "ref": 6,
+              "levels": [20.09, 21.63, 23.18, 24.79, 26.27, 27.89, 29.36, 30.91, 32.45, 34]
+            },
+            "appliesTo": ["평타", "스킬"]
+          },
+          "duration": {
+            "seconds": {
+              "ref": 7,
+              "levels": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slot": "ulti",
+      "name": "스타 아니스",
+      "raw": "■ 자신에게\n<color=#00AEFF>[슈팅 스타]\n기능 : 아니스 주변에 작은 별을 생성하여 무작위 대상에게 자동 공격합니다.\n대미지 : <word_group=10025>최종</word_group> 공격력 {description_value_01}%\n공격 간격 : 0.25초\n유지 시간 : {description_value_02}초\n추가 효과\n[차지 시간 {description_value_10}초로 고정] [{description_value_02}초 유지]\n[폭발 범위 {description_value_03}% ▲] [{description_value_02}초 유지]\n[방어력 {description_value_05}% ▲] [{description_value_02}초 유지]</color>\n■ 자신이 나만의 별 상태라면 자신에게\n<color=#00AEFF>[공격 대미지 {description_value_06}% ▲] [{description_value_07}초 유지]</color>\n■ 자신이 모두의 별 상태라면 아군 전체에게\n<color=#00AEFF>[시전자 기준 최대 체력 {description_value_08}% ▲] [{description_value_09}초 유지]</color>",
+      "cooltimeSeconds": 20,
+      "effects": [
+        {
+          "no": 12,
+          "parse": "manual",
+          "category": "데미지 버킷",
+          "trigger": {
+            "on": "버스트 사용"
+          },
+          "target": {
+            "scope": "적",
+            "select": "무작위"
+          },
+          "effect": {
+            "kind": "damage",
+            "value": {
+              "ref": 1,
+              "levels": [23.64, 25.46, 27.28, 29.1, 30.91, 32.73, 34.55, 36.37, 38.19, 40.01]
+            },
+            "scaleFrom": "시전자",
+            "scaleStat": "최종 공격력",
+            "distributed": false,
+            "projectile": "unknown",
+            "everySeconds": 0.25
+          },
+          "duration": {
+            "seconds": {
+              "ref": 2,
+              "levels": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+            }
+          },
+          "note": "\"슈팅 스타\". 타격 수·발사체 판정은 원문으로 알 수 없음"
+        },
+        {
+          "no": 13,
+          "parse": "pattern",
+          "category": "사이클",
+          "trigger": {
+            "on": "버스트 사용"
+          },
+          "target": {
+            "scope": "자신"
+          },
+          "effect": {
+            "kind": "fixChargeTime",
+            "seconds": {
+              "ref": 10,
+              "levels": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7]
+            }
+          },
+          "duration": {
+            "seconds": {
+              "ref": 2,
+              "levels": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+            }
+          }
+        },
+        {
+          "no": 14,
+          "parse": "pattern",
+          "category": "딜 무관",
+          "trigger": {
+            "on": "버스트 사용"
+          },
+          "target": {
+            "scope": "자신"
+          },
+          "effect": {
+            "kind": "buff",
+            "bucket": "딜 무관",
+            "stat": "폭발 범위",
+            "value": {
+              "ref": 3,
+              "levels": [59.09, 63.63, 68.18, 72.73, 77.27, 81.82, 86.36, 90.91, 95.45, 100]
+            }
+          },
+          "duration": {
+            "seconds": {
+              "ref": 2,
+              "levels": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+            }
+          }
+        },
+        {
+          "no": 15,
+          "parse": "pattern",
+          "category": "딜 무관",
+          "trigger": {
+            "on": "버스트 사용"
+          },
+          "target": {
+            "scope": "자신"
+          },
+          "effect": {
+            "kind": "buff",
+            "bucket": "딜 무관",
+            "stat": "방어력",
+            "value": {
+              "ref": 5,
+              "levels": [32.44, 34.95, 37.46, 39.96, 42.47, 44.98, 47.49, 49.99, 52.5, 55.01]
+            }
+          },
+          "duration": {
+            "seconds": {
+              "ref": 2,
+              "levels": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+            }
+          }
+        },
+        {
+          "no": 16,
+          "parse": "pattern",
+          "category": "데미지 버킷",
+          "trigger": {
+            "on": "버스트 사용"
+          },
+          "target": {
+            "scope": "자신"
+          },
+          "effect": {
+            "kind": "buff",
+            "bucket": "공대",
+            "stat": "공격 대미지",
+            "value": {
+              "ref": 6,
+              "levels": [20.8, 22.4, 24, 25.6, 27.2, 28.8, 30.4, 32, 33.6, 35.2]
+            },
+            "appliesTo": ["평타", "스킬"]
+          },
+          "duration": {
+            "seconds": {
+              "ref": 7,
+              "levels": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+            }
+          },
+          "conditions": [
+            {
+              "if": "자신 상태",
+              "name": "나만의 별",
+              "has": true
+            }
+          ]
+        },
+        {
+          "no": 17,
+          "parse": "pattern",
+          "category": "딜 무관",
+          "trigger": {
+            "on": "버스트 사용"
+          },
+          "target": {
+            "scope": "아군",
+            "select": "전체"
+          },
+          "effect": {
+            "kind": "buff",
+            "bucket": "딜 무관",
+            "stat": "최대 체력",
+            "value": {
+              "ref": 8,
+              "levels": [8.87, 9.56, 10.24, 10.92, 11.6, 12.29, 12.97, 13.65, 14.34, 15.02]
+            },
+            "scaleFrom": "시전자",
+            "scaleStat": "표시 최대 체력"
+          },
+          "duration": {
+            "seconds": {
+              "ref": 9,
+              "levels": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+            }
+          },
+          "conditions": [
+            {
+              "if": "자신 상태",
+              "name": "모두의 별",
+              "has": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

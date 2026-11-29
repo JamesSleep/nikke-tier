@@ -1,0 +1,1869 @@
+[
+  {
+    "id": 10025,
+    "terms": [
+      {
+        "term": "최종",
+        "count": 429
+      }
+    ],
+    "count": 429,
+    "character_count": 179,
+    "example": {
+      "character_id": 101801,
+      "character": "네온 : 비전 아이",
+      "skill": "건강한 몸",
+      "sentence": "효과 : [최종 공격력 437.98% 추가 대미지]"
+    }
+  },
+  {
+    "id": 10031,
+    "terms": [
+      {
+        "term": "재사용 시간",
+        "count": 33
+      }
+    ],
+    "count": 33,
+    "character_count": 21,
+    "example": {
+      "character_id": 108001,
+      "character": "센티",
+      "skill": "보수공사",
+      "sentence": "[스킬 2 재사용 시간 9.16% ▼]"
+    }
+  },
+  {
+    "id": 10019,
+    "terms": [
+      {
+        "term": "분배 대미지",
+        "count": 31
+      }
+    ],
+    "count": 31,
+    "character_count": 16,
+    "example": {
+      "character_id": 140301,
+      "character": "퀀시 : 이스케이프 퀸",
+      "skill": "루트 확정",
+      "sentence": "[분배 대미지 49.58% ▲] [지속]"
+    }
+  },
+  {
+    "id": 10023,
+    "terms": [
+      {
+        "term": "보호막",
+        "count": 29
+      }
+    ],
+    "count": 29,
+    "character_count": 20,
+    "example": {
+      "character_id": 108001,
+      "character": "센티",
+      "skill": "현장검토",
+      "sentence": "[시전자의 최종 최대 체력 비례 6.38% 아군 공용 보호막] [5초 유지]"
+    }
+  },
+  {
+    "id": 10028,
+    "terms": [
+      {
+        "term": "하위 효과 중복 적용",
+        "count": 29
+      }
+    ],
+    "count": 29,
+    "character_count": 19,
+    "example": {
+      "character_id": 108201,
+      "character": "리타",
+      "skill": "리타 부스트",
+      "sentence": "[시작 횟수 별 효과] [하위 효과 중복 적용] :"
+    }
+  },
+  {
+    "id": 10110,
+    "terms": [
+      {
+        "term": "바니 모드",
+        "count": 28
+      }
+    ],
+    "count": 28,
+    "character_count": 2,
+    "example": {
+      "character_id": 140401,
+      "character": "길티 : 마이티 바니",
+      "skill": "어떻게 하는 게 좋아…?",
+      "sentence": "[상태에 맞는 바니 모드만 적용]"
+    }
+  },
+  {
+    "id": 10009,
+    "terms": [
+      {
+        "term": "우월 코드 공격 대미지",
+        "count": 23
+      }
+    ],
+    "count": 23,
+    "character_count": 13,
+    "example": {
+      "character_id": 150201,
+      "character": "일레그 : 붐 앤 쇼크",
+      "skill": "헬로 고스트",
+      "sentence": "[우월 코드 공격 대미지 35% ▲] [지속]"
+    }
+  },
+  {
+    "id": 10020,
+    "terms": [
+      {
+        "term": "공격 범위 내 적들",
+        "count": 20
+      }
+    ],
+    "count": 20,
+    "character_count": 19,
+    "example": {
+      "character_id": 110101,
+      "character": "드레이크",
+      "skill": "드레이크 스페셜",
+      "sentence": "■ 공격 범위 내 적들에게 [최종 공격력 1254% 대미지]"
+    }
+  },
+  {
+    "id": 10042,
+    "terms": [
+      {
+        "term": "관통 대미지",
+        "count": 17
+      }
+    ],
+    "count": 17,
+    "character_count": 10,
+    "example": {
+      "character_id": 204301,
+      "character": "D : 킬러 와이프",
+      "skill": "캄 스나이핑",
+      "sentence": "[관통 대미지 13.55% ▲] [10초 유지]"
+    }
+  },
+  {
+    "id": 10011,
+    "terms": [
+      {
+        "term": "파츠 대미지",
+        "count": 14
+      }
+    ],
+    "count": 14,
+    "character_count": 10,
+    "example": {
+      "character_id": 201401,
+      "character": "네온 : 블루 오션",
+      "skill": "어퍼 웨이브",
+      "sentence": "1회: [파츠 대미지 12.4% ▲] [20초 유지]"
+    }
+  },
+  {
+    "id": 10050,
+    "terms": [
+      {
+        "term": "순차 공격",
+        "count": 12
+      }
+    ],
+    "count": 12,
+    "character_count": 7,
+    "example": {
+      "character_id": 150201,
+      "character": "일레그 : 붐 앤 쇼크",
+      "skill": "13 고스트",
+      "sentence": "[최종 공격력 800% 대미지] [6회 순차 공격]"
+    }
+  },
+  {
+    "id": 10052,
+    "terms": [
+      {
+        "term": "파츠 파괴 시",
+        "count": 12
+      }
+    ],
+    "count": 12,
+    "character_count": 8,
+    "example": {
+      "character_id": 159001,
+      "character": "모리",
+      "skill": "필사의 지원",
+      "sentence": "■ 자신을 포함한 아군 누군가 파츠 파괴 시 아군 전체에게 [지속 대미지 2.03% ▲] [5 중첩] [15초 유지]"
+    }
+  },
+  {
+    "id": 10038,
+    "terms": [
+      {
+        "term": "펠릿",
+        "count": 11
+      }
+    ],
+    "count": 11,
+    "character_count": 6,
+    "example": {
+      "character_id": 110401,
+      "character": "드레이크 : 그레이트 빌런",
+      "skill": "오버 오버 드라이브",
+      "sentence": "펠릿 개수 : 15개"
+    }
+  },
+  {
+    "id": 10102,
+    "terms": [
+      {
+        "term": "무대 파트",
+        "count": 11
+      }
+    ],
+    "count": 11,
+    "character_count": 2,
+    "example": {
+      "character_id": 360001,
+      "character": "민트",
+      "skill": "노래, 시작할게요!",
+      "sentence": "■ 풀 차지 공격 시 자신이 무대 파트 : 보컬 상태라면 아군 전체에게 [보컬 효과 : 시전자 기준 공격력 45.02% ▲] [3초 유지]"
+    }
+  },
+  {
+    "id": 10014,
+    "terms": [
+      {
+        "term": "버스트 게이지 충전 속도",
+        "count": 10
+      }
+    ],
+    "count": 10,
+    "character_count": 9,
+    "example": {
+      "character_id": 101801,
+      "character": "네온 : 비전 아이",
+      "skill": "화력 충전",
+      "sentence": "[버스트 게이지 충전 속도 5% X 화력 게이지 충전량 ▲] [5초 유지]"
+    }
+  },
+  {
+    "id": 10066,
+    "terms": [
+      {
+        "term": "발사체 폭발 대미지",
+        "count": 10
+      }
+    ],
+    "count": 10,
+    "character_count": 8,
+    "example": {
+      "character_id": 201601,
+      "character": "라피 : 레드 후드",
+      "skill": "부착형 유탄",
+      "sentence": "[발사체 폭발 대미지 100.6% ▲] [지속]"
+    }
+  },
+  {
+    "id": 10105,
+    "terms": [
+      {
+        "term": "타겟",
+        "count": 10
+      }
+    ],
+    "count": 10,
+    "character_count": 6,
+    "example": {
+      "character_id": 101801,
+      "character": "네온 : 비전 아이",
+      "skill": "건강한 몸",
+      "sentence": "■ 풀 차지 공격 명중 시 대상이 타겟이라면 대상에게 [화력 폭발] :"
+    }
+  },
+  {
+    "id": 10097,
+    "terms": [
+      {
+        "term": "제거 시점",
+        "count": 9
+      }
+    ],
+    "count": 9,
+    "character_count": 7,
+    "example": {
+      "character_id": 110301,
+      "character": "라플라스 : 얼티밋 히어로",
+      "skill": "일렉트릭 파워 풀 풀 차지",
+      "sentence": "제거 시점 : 모든 탄환 발사 시"
+    }
+  },
+  {
+    "id": 10101,
+    "terms": [
+      {
+        "term": "삭제",
+        "count": 9
+      }
+    ],
+    "count": 9,
+    "character_count": 6,
+    "example": {
+      "character_id": 116201,
+      "character": "미하라 : 본딩 체인",
+      "skill": "본딩 페인",
+      "sentence": "[효과 적용 후 사슬 감기 삭제]"
+    }
+  },
+  {
+    "id": 10111,
+    "terms": [
+      {
+        "term": "임전",
+        "count": 9
+      }
+    ],
+    "count": 9,
+    "character_count": 3,
+    "example": {
+      "character_id": 401901,
+      "character": "마리안 : 퀸",
+      "skill": "의지를 벼린 창끝",
+      "sentence": "[임전 : 의지를 벼린 창끝]"
+    }
+  },
+  {
+    "id": 10004,
+    "terms": [
+      {
+        "term": "1인 공격 대상에서 제외",
+        "count": 8
+      }
+    ],
+    "count": 8,
+    "character_count": 6,
+    "example": {
+      "character_id": 209501,
+      "character": "은화 : 택티컬 업",
+      "skill": "카모플라쥬 스카프",
+      "sentence": "[카모플라쥬 : 1인 공격 대상에서 제외 직접 피격 시 해제] [5초 유지]"
+    }
+  },
+  {
+    "id": 10098,
+    "terms": [
+      {
+        "term": "탄환 주머니",
+        "count": 8
+      }
+    ],
+    "count": 8,
+    "character_count": 1,
+    "example": {
+      "character_id": 331601,
+      "character": "벨벳",
+      "skill": "나쁜 손버릇",
+      "sentence": "기능 : 적의 탄환을 훔쳐 자신의 탄환 주머니를 채웁니다."
+    }
+  },
+  {
+    "id": 10000,
+    "terms": [
+      {
+        "term": "저지 부위 공격 대미지",
+        "count": 7
+      }
+    ],
+    "count": 7,
+    "character_count": 6,
+    "example": {
+      "character_id": 201601,
+      "character": "라피 : 레드 후드",
+      "skill": "전황 파악",
+      "sentence": "[저지 부위 공격 대미지 48% ▲] [10초 유지]"
+    }
+  },
+  {
+    "id": 10001,
+    "terms": [
+      {
+        "term": "중첩 가능 이로운 효과 중첩량",
+        "count": 7
+      }
+    ],
+    "count": 7,
+    "character_count": 7,
+    "example": {
+      "character_id": 113101,
+      "character": "페퍼",
+      "skill": "페퍼 테라피",
+      "sentence": "[중첩 가능 이로운 효과 중첩량 1개 ▲]"
+    }
+  },
+  {
+    "id": 10005,
+    "terms": [
+      {
+        "term": "해로운 효과 해제",
+        "count": 7
+      }
+    ],
+    "count": 7,
+    "character_count": 5,
+    "example": {
+      "character_id": 253201,
+      "character": "소라",
+      "skill": "품 안의 비밀",
+      "sentence": "[해로운 효과 해제 1개]"
+    }
+  },
+  {
+    "id": 10015,
+    "terms": [
+      {
+        "term": "버스트 게이지 충전",
+        "count": 7
+      }
+    ],
+    "count": 7,
+    "character_count": 7,
+    "example": {
+      "character_id": 110501,
+      "character": "맥스웰 : 오디너리 미케닉",
+      "skill": "출력 전환 시퀀스",
+      "sentence": "[버스트 게이지 충전 7.15%]"
+    }
+  },
+  {
+    "id": 10029,
+    "terms": [
+      {
+        "term": "배율",
+        "count": 7
+      }
+    ],
+    "count": 7,
+    "character_count": 7,
+    "example": {
+      "character_id": 117201,
+      "character": "애드미",
+      "skill": "응원의 손길",
+      "sentence": "[차지 대미지 9.59% 배율 ▲] [20초 유지]"
+    }
+  },
+  {
+    "id": 10017,
+    "terms": [
+      {
+        "term": "엄폐물 체력 회복",
+        "count": 6
+      }
+    ],
+    "count": 6,
+    "character_count": 6,
+    "example": {
+      "character_id": 108201,
+      "character": "리타",
+      "skill": "볼트 부스트",
+      "sentence": "[엄폐물 체력 회복 52.5%]"
+    }
+  },
+  {
+    "id": 10026,
+    "terms": [
+      {
+        "term": "중첩 복사",
+        "count": 6
+      }
+    ],
+    "count": 6,
+    "character_count": 5,
+    "example": {
+      "character_id": 116201,
+      "character": "미하라 : 본딩 체인",
+      "skill": "본딩 페인",
+      "sentence": "[사슬 당기기 : 최종 공격력 50.05% 지속 대미지] [1초 간격] [개별 대상 사슬 감기 중첩 복사] [10초 유지][해제 불가]"
+    }
+  },
+  {
+    "id": 10044,
+    "terms": [
+      {
+        "term": "받는 대미지 균등 분배",
+        "count": 4
+      },
+      {
+        "term": "받는 대미지 차등 분배",
+        "count": 2
+      }
+    ],
+    "count": 6,
+    "character_count": 5,
+    "example": {
+      "character_id": 111101,
+      "character": "자칼",
+      "skill": "치얼업 자칼",
+      "sentence": "[받는 대미지 균등 분배] [120초 유지]"
+    }
+  },
+  {
+    "id": 10082,
+    "terms": [
+      {
+        "term": "기본 버스트 단계가 Step {description_value_01}인",
+        "count": 2
+      },
+      {
+        "term": "기본 버스트 단계가 Step 3인",
+        "count": 1
+      },
+      {
+        "term": "기본 버스트 단계가 Step {description_value_07}인",
+        "count": 1
+      },
+      {
+        "term": "기본 버스트 단계가 Step{description_value_05}인",
+        "count": 1
+      },
+      {
+        "term": "기본 버스트 단계가 Step{description_value_07}인",
+        "count": 1
+      }
+    ],
+    "count": 6,
+    "character_count": 5,
+    "example": {
+      "character_id": 258101,
+      "character": "아르카나",
+      "skill": "깨어나는 운명",
+      "sentence": "■ 풀 버스트 타임 종료 시 자신이 운명의 수레바퀴 카드 상태라면 직전에 버스트 스킬을 사용한 기본 버스트 단계가 Step 3인 전격 코드 아군 전체에게 [마법사 카드 : 스킬2 재사용 시간 75%▼] [15초 유지]"
+    }
+  },
+  {
+    "id": 10002,
+    "terms": [
+      {
+        "term": "버스트 재진입",
+        "count": 5
+      }
+    ],
+    "count": 5,
+    "character_count": 5,
+    "example": {
+      "character_id": 145101,
+      "character": "티아",
+      "skill": "도마뱀의 보호",
+      "sentence": "[버스트 재진입 1단계]"
+    }
+  },
+  {
+    "id": 10024,
+    "terms": [
+      {
+        "term": "디코이",
+        "count": 5
+      }
+    ],
+    "count": 5,
+    "character_count": 4,
+    "example": {
+      "character_id": 202001,
+      "character": "델타",
+      "skill": "리멤버 미",
+      "sentence": "[디코이 : 시전자의 최종 최대 체력 비례 91.68% 분신] [10초 유지]"
+    }
+  },
+  {
+    "id": 10027,
+    "terms": [
+      {
+        "term": "회복 효과 적용 시",
+        "count": 5
+      }
+    ],
+    "count": 5,
+    "character_count": 4,
+    "example": {
+      "character_id": 162001,
+      "character": "백학",
+      "skill": "독점 서약",
+      "sentence": "■ 회복 효과 적용 시 자신이 사용한 회복 효과가 아니라면 자신에게 [서약 위반 증거 : 주는 체력 회복량 10% ▼] [최대 3개] [지속]"
+    }
+  },
+  {
+    "id": 10039,
+    "terms": [
+      {
+        "term": "해로운 효과 면역",
+        "count": 5
+      }
+    ],
+    "count": 5,
+    "character_count": 4,
+    "example": {
+      "character_id": 101801,
+      "character": "네온 : 비전 아이",
+      "skill": "건강한 몸",
+      "sentence": "[해로운 효과 면역 ∞개] [3초 유지] [전투 중 5회 발동]"
+    }
+  },
+  {
+    "id": 10051,
+    "terms": [
+      {
+        "term": "유지 시간 {description_value_02}초 ▲",
+        "count": 2
+      },
+      {
+        "term": "유지 시간 {description_value_01}초 ▲",
+        "count": 1
+      },
+      {
+        "term": "유지 시간 {description_value_04}초 ▲",
+        "count": 1
+      },
+      {
+        "term": "유지시간 {description_value_03}초 ▲",
+        "count": 1
+      }
+    ],
+    "count": 5,
+    "character_count": 3,
+    "example": {
+      "character_id": 352101,
+      "character": "크러스트",
+      "skill": "굽고, 데치고",
+      "sentence": "[마이야르 유지 시간 2.5초 ▲]"
+    }
+  },
+  {
+    "id": 10085,
+    "terms": [
+      {
+        "term": "반복 주기",
+        "count": 5
+      }
+    ],
+    "count": 5,
+    "character_count": 3,
+    "example": {
+      "character_id": 150201,
+      "character": "일레그 : 붐 앤 쇼크",
+      "skill": "헬로 고스트",
+      "sentence": "반복 주기 : 6초"
+    }
+  },
+  {
+    "id": 10006,
+    "terms": [
+      {
+        "term": "불굴",
+        "count": 4
+      }
+    ],
+    "count": 4,
+    "character_count": 3,
+    "example": {
+      "character_id": 327001,
+      "character": "블랑",
+      "skill": "쇼타임",
+      "sentence": "[불굴] [10초 유지]"
+    }
+  },
+  {
+    "id": 10007,
+    "terms": [
+      {
+        "term": "적 발사체 공격 시 해당 발사체에 가하는 대미지",
+        "count": 4
+      }
+    ],
+    "count": 4,
+    "character_count": 4,
+    "example": {
+      "character_id": 150001,
+      "character": "일레그",
+      "skill": "쇼트",
+      "sentence": "[적 발사체 공격 시 해당 발사체에 가하는 대미지 59.66% ▲] [지속]"
+    }
+  },
+  {
+    "id": 10032,
+    "terms": [
+      {
+        "term": "보호막 적용",
+        "count": 4
+      }
+    ],
+    "count": 4,
+    "character_count": 2,
+    "example": {
+      "character_id": 145001,
+      "character": "나가",
+      "skill": "우정의 가드",
+      "sentence": "■ 보호막 적용 시 아군 전체에게 [코어 대미지 85.17% ▲] [10초 유지]"
+    }
+  },
+  {
+    "id": 10047,
+    "terms": [
+      {
+        "term": "다음 보호막 체력",
+        "count": 4
+      }
+    ],
+    "count": 4,
+    "character_count": 2,
+    "example": {
+      "character_id": 136101,
+      "character": "킬로",
+      "skill": "자가 수복",
+      "sentence": "1회 : [다음 보호막 체력 17.75% ▲] [지속]"
+    }
+  },
+  {
+    "id": 10053,
+    "terms": [
+      {
+        "term": "니어 페더",
+        "count": 4
+      }
+    ],
+    "count": 4,
+    "character_count": 1,
+    "example": {
+      "character_id": 139101,
+      "character": "아인",
+      "skill": "페더 스탠바이",
+      "sentence": "[니어 페더 4기 소환]"
+    }
+  },
+  {
+    "id": 10054,
+    "terms": [
+      {
+        "term": "보호막에 가하는 대미지",
+        "count": 4
+      }
+    ],
+    "count": 4,
+    "character_count": 4,
+    "example": {
+      "character_id": 583001,
+      "character": "아스카",
+      "skill": "호승심",
+      "sentence": "[보호막에 가하는 대미지 601.01% ▲] [지속]"
+    }
+  },
+  {
+    "id": 10055,
+    "terms": [
+      {
+        "term": "양 옆",
+        "count": 3
+      },
+      {
+        "term": "후열에 배치됐을 때 자신과 양 옆",
+        "count": 1
+      }
+    ],
+    "count": 4,
+    "character_count": 2,
+    "example": {
+      "character_id": 141101,
+      "character": "플로라",
+      "skill": "피튜니아",
+      "sentence": "■ 전투 시작 시 자신이 생존 상태일 때 한하여 자신과 자신의 양 옆에 있는 아군 2기에게 [시전자의 최종 최대 체력 비례 1% 회복] [1초 간격] [지속]"
+    }
+  },
+  {
+    "id": 10067,
+    "terms": [
+      {
+        "term": "기본 버스트 단계가 Step 1인 아군",
+        "count": 2
+      },
+      {
+        "term": "기본 버스트 단계가 Step {description_value_01}인 아군",
+        "count": 2
+      }
+    ],
+    "count": 4,
+    "character_count": 2,
+    "example": {
+      "character_id": 201601,
+      "character": "라피 : 레드 후드",
+      "skill": "전황 파악",
+      "sentence": "기본 버스트 단계가 Step 1인 아군이 없다면 자신에게 [전투 보조 : 버스트 1단계로 변경] [지속] [해제 불가]"
+    }
+  },
+  {
+    "id": 10084,
+    "terms": [
+      {
+        "term": "증가 상태로 변경",
+        "count": 4
+      }
+    ],
+    "count": 4,
+    "character_count": 3,
+    "example": {
+      "character_id": 209301,
+      "character": "엠마 : 택티컬 업",
+      "skill": "전장 조성",
+      "sentence": "효과 1 : 환경 조성 받는 대미지 증가 배율이 100% 증가 상태로 변경"
+    }
+  },
+  {
+    "id": 10099,
+    "terms": [
+      {
+        "term": "탄환 소모",
+        "count": 4
+      }
+    ],
+    "count": 4,
+    "character_count": 2,
+    "example": {
+      "character_id": 331601,
+      "character": "벨벳",
+      "skill": "나쁜 손버릇",
+      "sentence": "효과 1 : [탄환 주머니의 탄환 소모 100발]"
+    }
+  },
+  {
+    "id": 10046,
+    "terms": [
+      {
+        "term": "체력 회복 균등 분배",
+        "count": 3
+      }
+    ],
+    "count": 3,
+    "character_count": 2,
+    "example": {
+      "character_id": 422301,
+      "character": "나유타",
+      "skill": "위선",
+      "sentence": "[체력 회복 균등 분배] [5초 유지]"
+    }
+  },
+  {
+    "id": 10048,
+    "terms": [
+      {
+        "term": "보호막 체력",
+        "count": 2
+      },
+      {
+        "term": "보호막 체력 회복",
+        "count": 1
+      }
+    ],
+    "count": 3,
+    "character_count": 3,
+    "example": {
+      "character_id": 159001,
+      "character": "모리",
+      "skill": "약자의 생존법",
+      "sentence": "[시전자의 최종 최대 체력 비례 보호막 체력 15.04% 회복]"
+    }
+  },
+  {
+    "id": 10049,
+    "terms": [
+      {
+        "term": "누적 폭발 스킬",
+        "count": 3
+      }
+    ],
+    "count": 3,
+    "character_count": 1,
+    "example": {
+      "character_id": 150101,
+      "character": "트로니",
+      "skill": "T.Rony 봄버",
+      "sentence": "[누적 폭발 스킬] [5초 유지] :"
+    }
+  },
+  {
+    "id": 10056,
+    "terms": [
+      {
+        "term": "디코이가 있다면",
+        "count": 3
+      }
+    ],
+    "count": 3,
+    "character_count": 2,
+    "example": {
+      "character_id": 339201,
+      "character": "라이",
+      "skill": "선배의 응원",
+      "sentence": "■ 디코이가 있다면 자신에게 [시전자의 최종 최대 체력 비례 디코이 회복 2.1%]"
+    }
+  },
+  {
+    "id": 10065,
+    "terms": [
+      {
+        "term": "발사체 부착 대미지",
+        "count": 3
+      }
+    ],
+    "count": 3,
+    "character_count": 1,
+    "example": {
+      "character_id": 201601,
+      "character": "라피 : 레드 후드",
+      "skill": "부착형 유탄",
+      "sentence": "[발사체 부착 대미지 150.72% ▲] [지속]"
+    }
+  },
+  {
+    "id": 10073,
+    "terms": [
+      {
+        "term": "머신건 예열 속도",
+        "count": 3
+      }
+    ],
+    "count": 3,
+    "character_count": 3,
+    "example": {
+      "character_id": 401901,
+      "character": "마리안 : 퀸",
+      "skill": "머나먼 신세계",
+      "sentence": "[머신건 예열 속도 100% ▲] [10초 유지]"
+    }
+  },
+  {
+    "id": 10077,
+    "terms": [
+      {
+        "term": "적 사망 시",
+        "count": 3
+      }
+    ],
+    "count": 3,
+    "character_count": 3,
+    "example": {
+      "character_id": 116201,
+      "character": "미하라 : 본딩 체인",
+      "skill": "타이트",
+      "sentence": "■ 적 사망 시 대상이 사슬 감기 상태였다면 자신에게 [포획 사슬 1개 ▲] [최대 10개]"
+    }
+  },
+  {
+    "id": 10078,
+    "terms": [
+      {
+        "term": "아군이 소비한 탄의 총합",
+        "count": 3
+      }
+    ],
+    "count": 3,
+    "character_count": 2,
+    "example": {
+      "character_id": 451301,
+      "character": "리틀 머메이드",
+      "skill": "버블 오더",
+      "sentence": "■ 아군이 소비한 탄의 총합이 400발이 될 때 마다 아군 전체에게 [버스트 게이지 충전 37%]"
+    }
+  },
+  {
+    "id": 10087,
+    "terms": [
+      {
+        "term": "강제 재장전",
+        "count": 3
+      }
+    ],
+    "count": 3,
+    "character_count": 2,
+    "example": {
+      "character_id": 314301,
+      "character": "밀크 : 블루밍 바니",
+      "skill": "부끄러움 참기",
+      "sentence": "기능 : 재장전 속도가 감소된 상태로 강제 재장전을 하는 대신 공격 능력 증가 및 분배 대미지 부여"
+    }
+  },
+  {
+    "id": 10091,
+    "terms": [
+      {
+        "term": "나의 왕",
+        "count": 3
+      }
+    ],
+    "count": 3,
+    "character_count": 1,
+    "example": {
+      "character_id": 433101,
+      "character": "차임",
+      "skill": "일등 신하",
+      "sentence": "■ 전투 시작 시 나의 왕에게 [소원 : 시전자 기준 공격력 46.46% ▲] [지속]"
+    }
+  },
+  {
+    "id": 10109,
+    "terms": [
+      {
+        "term": "우측 자리",
+        "count": 3
+      }
+    ],
+    "count": 3,
+    "character_count": 1,
+    "example": {
+      "character_id": 306301,
+      "character": "벨로타 : 펌킨 위치",
+      "skill": "플레이풀 리틀 위치",
+      "sentence": "■ 풀 버스트 타임 시작 시 자신의 우측 자리 아군 1기에게 [시전자 기준 공격력 44.88% ▲] [10초 유지]"
+    }
+  },
+  {
+    "id": 10010,
+    "terms": [
+      {
+        "term": "기절 면역",
+        "count": 2
+      }
+    ],
+    "count": 2,
+    "character_count": 1,
+    "example": {
+      "character_id": 204001,
+      "character": "D",
+      "skill": "기습",
+      "sentence": "[기절 면역] [36.95초 유지]"
+    }
+  },
+  {
+    "id": 10013,
+    "terms": [
+      {
+        "term": "최대 체력 복제",
+        "count": 2
+      }
+    ],
+    "count": 2,
+    "character_count": 2,
+    "example": {
+      "character_id": 140101,
+      "character": "신",
+      "skill": "센텐스 엔딩스",
+      "sentence": "[최대 체력이 가장 높은 아군 1기의 최대 체력 복제 15.03%] [5초 유지]"
+    }
+  },
+  {
+    "id": 10016,
+    "terms": [
+      {
+        "term": "엄폐물 부활",
+        "count": 2
+      }
+    ],
+    "count": 2,
+    "character_count": 2,
+    "example": {
+      "character_id": 338101,
+      "character": "비스킷",
+      "skill": "산책 훈련",
+      "sentence": "[엄폐물 체력 93.6%로 엄폐물 부활]"
+    }
+  },
+  {
+    "id": 10033,
+    "terms": [
+      {
+        "term": "엄폐물 최대 체력",
+        "count": 2
+      }
+    ],
+    "count": 2,
+    "character_count": 2,
+    "example": {
+      "character_id": 145101,
+      "character": "티아",
+      "skill": "카멜레온 은신술",
+      "sentence": "[시전자의 최대 체력 비례 엄폐물 최대 체력 32.75% ▲] [5초 유지]"
+    }
+  },
+  {
+    "id": 10034,
+    "terms": [
+      {
+        "term": "엄폐물 체력 회복 시",
+        "count": 2
+      }
+    ],
+    "count": 2,
+    "character_count": 1,
+    "example": {
+      "character_id": 145101,
+      "character": "티아",
+      "skill": "파충류 애호가",
+      "sentence": "■ 엄폐물 체력 회복 시 자신에게 [버스트 스킬 재사용 시간 13초 ▼] [2 중첩] [12초 유지]"
+    }
+  },
+  {
+    "id": 10037,
+    "terms": [
+      {
+        "term": "적정 최소 사거리",
+        "count": 2
+      }
+    ],
+    "count": 2,
+    "character_count": 1,
+    "example": {
+      "character_id": 331501,
+      "character": "에이드 : 에이전트 바니",
+      "skill": "요원의 시선",
+      "sentence": "[스파이 렌즈 : 적정 최소 사거리 4.44% ▲] [10중첩] [5초 유지]"
+    }
+  },
+  {
+    "id": 10062,
+    "terms": [
+      {
+        "term": "버스트 {description_value_01}단계로 변경",
+        "count": 1
+      },
+      {
+        "term": "버스트 재진입 {description_value_01}단계로 변경",
+        "count": 1
+      }
+    ],
+    "count": 2,
+    "character_count": 2,
+    "example": {
+      "character_id": 201601,
+      "character": "라피 : 레드 후드",
+      "skill": "전황 파악",
+      "sentence": "[전투 보조 : 버스트 1단계로 변경] [지속] [해제 불가]"
+    }
+  },
+  {
+    "id": 10070,
+    "terms": [
+      {
+        "term": "대상 설명이 '적 전체에게' 로 끝나는 버스트 스킬 대미지",
+        "count": 2
+      }
+    ],
+    "count": 2,
+    "character_count": 1,
+    "example": {
+      "character_id": 141201,
+      "character": "트리나",
+      "skill": "머덜리 포레스트",
+      "sentence": "[뻗은 뿌리 : 대상 설명이 '적 전체에게' 로 끝나는 버스트 스킬 대미지 435.6% ▲] [5초 유지]"
+    }
+  },
+  {
+    "id": 10092,
+    "terms": [
+      {
+        "term": "차지 속도 증가 효과 면역",
+        "count": 2
+      }
+    ],
+    "count": 2,
+    "character_count": 2,
+    "example": {
+      "character_id": 426201,
+      "character": "리버렐리오",
+      "skill": "기묘한 해류",
+      "sentence": "[차지 속도 증가 효과 면역] [지속] [해제 불가]"
+    }
+  },
+  {
+    "id": 10093,
+    "terms": [
+      {
+        "term": "차지 속도 감소 효과 면역",
+        "count": 2
+      }
+    ],
+    "count": 2,
+    "character_count": 2,
+    "example": {
+      "character_id": 426201,
+      "character": "리버렐리오",
+      "skill": "기묘한 해류",
+      "sentence": "[차지 속도 감소 효과 면역] [지속] [해제 불가]"
+    }
+  },
+  {
+    "id": 10094,
+    "terms": [
+      {
+        "term": "전격 코드 적으로부터 받는 대미지",
+        "count": 2
+      }
+    ],
+    "count": 2,
+    "character_count": 1,
+    "example": {
+      "character_id": 258201,
+      "character": "레이블",
+      "skill": "연애의 달콤함(상상)",
+      "sentence": "[전격 코드 적으로부터 받는 대미지 70.4% ▼] [5초 유지] [전투 중 1회 발동]"
+    }
+  },
+  {
+    "id": 10096,
+    "terms": [
+      {
+        "term": "파괴 가능한 발사체",
+        "count": 2
+      }
+    ],
+    "count": 2,
+    "character_count": 2,
+    "example": {
+      "character_id": 211301,
+      "character": "E.H.",
+      "skill": "정크 헌팅",
+      "sentence": "효과 2 : 자신을 포함한 아군 누군가 파괴 가능한 발사체 파괴 시 [폐품 1개 ▲] [최대 10개] [지속]"
+    }
+  },
+  {
+    "id": 10100,
+    "terms": [
+      {
+        "term": "초기화",
+        "count": 2
+      }
+    ],
+    "count": 2,
+    "character_count": 2,
+    "example": {
+      "character_id": 110301,
+      "character": "라플라스 : 얼티밋 히어로",
+      "skill": "오버 에너지",
+      "sentence": "■ 자신이 오버 에너지 100% 도달 시 초기화 후 자신에게 [오버 에너지 단계 증가] [오버 에너지 단계 별 효과] [하위 효과 중복 적용]"
+    }
+  },
+  {
+    "id": 10103,
+    "terms": [
+      {
+        "term": "나의 우상",
+        "count": 2
+      }
+    ],
+    "count": 2,
+    "character_count": 1,
+    "example": {
+      "character_id": 244101,
+      "character": "아비스타",
+      "skill": "애프터쇼",
+      "sentence": "■ 풀 버스트 타임 종료 시 나의 우상에게 [애프터 쇼 : 시전자 기준 공격력 80.26% ▲] [풀버스트 진입 시 제거]"
+    }
+  },
+  {
+    "id": 10104,
+    "terms": [
+      {
+        "term": "코어 명중 대미지",
+        "count": 2
+      }
+    ],
+    "count": 2,
+    "character_count": 2,
+    "example": {
+      "character_id": 401901,
+      "character": "마리안 : 퀸",
+      "skill": "유사 세계",
+      "sentence": "효과 1 : 일반 공격 2회 공격 시 약점 개방 상태 적 전체에게 [최종 공격력 14.06% 코어 명중 대미지]"
+    }
+  },
+  {
+    "id": 10008,
+    "terms": [
+      {
+        "term": "풍압 코드 적으로부터 받는 대미지",
+        "count": 1
+      }
+    ],
+    "count": 1,
+    "character_count": 1,
+    "example": {
+      "character_id": 328201,
+      "character": "사쿠라",
+      "skill": "앵화난만",
+      "sentence": "[풍압 코드 적으로부터 받는 대미지 90.72% ▼] [30초 유지] [전투 중 1회 발동]"
+    }
+  },
+  {
+    "id": 10012,
+    "terms": [
+      {
+        "term": "공격력 복제",
+        "count": 1
+      }
+    ],
+    "count": 1,
+    "character_count": 1,
+    "example": {
+      "character_id": 140001,
+      "character": "길티",
+      "skill": "빌려 갈게에….",
+      "sentence": "[빌려 갈게에…. : 공격력이 가장 높은 아군 1기의 공격력 복제 8.81%] [5중첩] [10초 유지]"
+    }
+  },
+  {
+    "id": 10018,
+    "terms": [
+      {
+        "term": "낙인",
+        "count": 1
+      }
+    ],
+    "count": 1,
+    "character_count": 1,
+    "example": {
+      "character_id": 423301,
+      "character": "도로시",
+      "skill": "실낙원",
+      "sentence": "[낙인 : 유지 시간동안 해당 적의 받는 대미지 일괄 누적. 유지 시간 만료 후 누적 대미지만큼 적 전체에 분배 대미지. 대미지 최대 누적량은 시전자 최종 공격력의 8900.83%만큼 가능] [10초 유지]"
+    }
+  },
+  {
+    "id": 10021,
+    "terms": [
+      {
+        "term": "우선적으로 화력형 적",
+        "count": 1
+      }
+    ],
+    "count": 1,
+    "character_count": 1,
+    "example": {
+      "character_id": 228001,
+      "character": "로산나",
+      "skill": "벤데타",
+      "sentence": "■ 우선적으로 화력형 적 2기에게 [최종 공격력 1310.4% 대미지]"
+    }
+  },
+  {
+    "id": 10022,
+    "terms": [
+      {
+        "term": "이로운 효과 해제",
+        "count": 1
+      }
+    ],
+    "count": 1,
+    "character_count": 1,
+    "example": {
+      "character_id": 228001,
+      "character": "로산나",
+      "skill": "온 더 렘",
+      "sentence": "[이로운 효과 해제 5개] [전투 중 1회 발동]"
+    }
+  },
+  {
+    "id": 10035,
+    "terms": [
+      {
+        "term": "차지 속도 100% 초과 시 초과된 값을 차지 대미지로 변환",
+        "count": 1
+      }
+    ],
+    "count": 1,
+    "character_count": 1,
+    "example": {
+      "character_id": 447001,
+      "character": "레드 후드",
+      "skill": "글레링 아이즈",
+      "sentence": "[차지 속도 100% 초과 시 초과된 값을 차지 대미지로 변환] [초과된 값의 240% 차지 대미지 ▲] [지속]"
+    }
+  },
+  {
+    "id": 10036,
+    "terms": [
+      {
+        "term": "적정 최대 사거리",
+        "count": 1
+      }
+    ],
+    "count": 1,
+    "character_count": 1,
+    "example": {
+      "character_id": 338201,
+      "character": "레오나",
+      "skill": "우렁찬 포효",
+      "sentence": "[적정 최대 사거리 20% ▲] [10초 유지]"
+    }
+  },
+  {
+    "id": 10040,
+    "terms": [
+      {
+        "term": "자신이 가한 피해량의 {description_value_01}% 만큼 본체에 고정 대미지",
+        "count": 1
+      }
+    ],
+    "count": 1,
+    "character_count": 1,
+    "example": {
+      "character_id": 582101,
+      "character": "에밀리아",
+      "skill": "대정령의 철퇴",
+      "sentence": "[자신이 가한 피해량의 58.99% 만큼 본체에 고정 대미지]"
+    }
+  },
+  {
+    "id": 10041,
+    "terms": [
+      {
+        "term": "최종 최대 장탄 수 1발 당 차지 대미지",
+        "count": 1
+      }
+    ],
+    "count": 1,
+    "character_count": 1,
+    "example": {
+      "character_id": 582101,
+      "character": "에밀리아",
+      "skill": "미정령의 축복",
+      "sentence": "[최종 최대 장탄 수 1발 당 차지 대미지 2.01% ▲] [1발 유지]"
+    }
+  },
+  {
+    "id": 10043,
+    "terms": [
+      {
+        "term": "엄폐물 체력 지속 회복",
+        "count": 1
+      }
+    ],
+    "count": 1,
+    "character_count": 1,
+    "example": {
+      "character_id": 355001,
+      "character": "베이",
+      "skill": "치얼업 투게더",
+      "sentence": "[시전자의 최종 최대 체력 비례 엄폐물 체력 지속 회복 2.88%] [1초 간격] [5초 유지]"
+    }
+  },
+  {
+    "id": 10057,
+    "terms": [
+      {
+        "term": "디코이 회복",
+        "count": 1
+      }
+    ],
+    "count": 1,
+    "character_count": 1,
+    "example": {
+      "character_id": 339201,
+      "character": "라이",
+      "skill": "선배의 응원",
+      "sentence": "[시전자의 최종 최대 체력 비례 디코이 회복 2.1%]"
+    }
+  },
+  {
+    "id": 10058,
+    "terms": [
+      {
+        "term": "디코이 지속 회복",
+        "count": 1
+      }
+    ],
+    "count": 1,
+    "character_count": 1,
+    "example": {
+      "character_id": 339201,
+      "character": "라이",
+      "skill": "선배의 모범",
+      "sentence": "[시전자의 최종 최대 체력 비례 디코이 지속 회복 2.27%] [1초 간격] [10초 유지]"
+    }
+  },
+  {
+    "id": 10059,
+    "terms": [
+      {
+        "term": "방열 제거 조건",
+        "count": 1
+      }
+    ],
+    "count": 1,
+    "character_count": 1,
+    "example": {
+      "character_id": 451401,
+      "character": "그레이브",
+      "skill": "방열",
+      "sentence": "[방열 : 재장전 비율 50% ▼] [방열 제거 조건]"
+    }
+  },
+  {
+    "id": 10060,
+    "terms": [
+      {
+        "term": "연속 공격",
+        "count": 1
+      }
+    ],
+    "count": 1,
+    "character_count": 1,
+    "example": {
+      "character_id": 218301,
+      "character": "메이든 : 아이스 로즈",
+      "skill": "다이아몬드 더스트",
+      "sentence": "[시전자의 최종 최대 체력의 10%를 공격력으로 합산한 1372.8% 대미지] [보유 MP 만큼 연속 공격]"
+    }
+  },
+  {
+    "id": 10063,
+    "terms": [
+      {
+        "term": "우월 코드 대미지 적용",
+        "count": 1
+      }
+    ],
+    "count": 1,
+    "character_count": 1,
+    "example": {
+      "character_id": 201601,
+      "character": "라피 : 레드 후드",
+      "skill": "부착형 유탄",
+      "sentence": "[전격 코드 적에게 우월 코드 대미지 적용] [지속] [해제 불가]"
+    }
+  },
+  {
+    "id": 10064,
+    "terms": [
+      {
+        "term": "부착형 발사체",
+        "count": 1
+      }
+    ],
+    "count": 1,
+    "character_count": 1,
+    "example": {
+      "character_id": 201601,
+      "character": "라피 : 레드 후드",
+      "skill": "부착형 유탄",
+      "sentence": "기능 : 부착형 발사체를 발사하여 적중된 위치에 부착. 풀 버스트 타임 지속 중 폭발."
+    }
+  },
+  {
+    "id": 10068,
+    "terms": [
+      {
+        "term": "중첩 가능 해로운 효과 중첩량",
+        "count": 1
+      }
+    ],
+    "count": 1,
+    "character_count": 1,
+    "example": {
+      "character_id": 235501,
+      "character": "앵커 : 이노센트 메이드",
+      "skill": "불가사리(모양) 오므라이스",
+      "sentence": "3회 : [중첩 가능 해로운 효과 중첩량 1개 ▼]"
+    }
+  },
+  {
+    "id": 10069,
+    "terms": [
+      {
+        "term": "대상 설명이 '~ 적 1기에게'로 끝나는 버스트 스킬 대미지",
+        "count": 1
+      }
+    ],
+    "count": 1,
+    "character_count": 1,
+    "example": {
+      "character_id": 111101,
+      "character": "자칼",
+      "skill": "크레이지 자칼",
+      "sentence": "[대상 설명이 '~ 적 1기에게'로 끝나는 버스트 스킬 대미지 38.91% ▲] [15초 유지]"
+    }
+  },
+  {
+    "id": 10071,
+    "terms": [
+      {
+        "term": "적용 대상",
+        "count": 1
+      }
+    ],
+    "count": 1,
+    "character_count": 1,
+    "example": {
+      "character_id": 583401,
+      "character": "레이 (가칭)",
+      "skill": "섬멸 지원",
+      "sentence": "[섬멸 태세 추가 효과 적용 대상 1 ▲] [9초 유지]"
+    }
+  },
+  {
+    "id": 10072,
+    "terms": [
+      {
+        "term": "공격 범위",
+        "count": 1
+      }
+    ],
+    "count": 1,
+    "character_count": 1,
+    "example": {
+      "character_id": 583401,
+      "character": "레이 (가칭)",
+      "skill": "섬멸 지원",
+      "sentence": "[섬멸 태세 추가 효과 공격 범위 500% ▲] [9초 유지]"
+    }
+  },
+  {
+    "id": 10075,
+    "terms": [
+      {
+        "term": "지정된 타이밍",
+        "count": 1
+      }
+    ],
+    "count": 1,
+    "character_count": 1,
+    "example": {
+      "character_id": 116201,
+      "character": "미하라 : 본딩 체인",
+      "skill": "바디 컨텍",
+      "sentence": "■ 지정된 타이밍에 무작위 적들에게 [최종 공격력 50.06% 대미지] [포획 사슬 갯수만큼 공격] [공격 당 포획 사슬 1개 ▼]"
+    }
+  },
+  {
+    "id": 10076,
+    "terms": [
+      {
+        "term": "적 격추 시",
+        "count": 1
+      }
+    ],
+    "count": 1,
+    "character_count": 1,
+    "example": {
+      "character_id": 423001,
+      "character": "하란",
+      "skill": "역병 전이",
+      "sentence": "■ 적 격추 시 대상이 바이러스 전이 상태였다면 가장 가까운 적 2기에게 [바이러스 전이 : 최종 공격력 17.28% 지속 대미지] [1초 간격] [5초 유지]"
+    }
+  },
+  {
+    "id": 10079,
+    "terms": [
+      {
+        "term": "사격 집중",
+        "count": 1
+      }
+    ],
+    "count": 1,
+    "character_count": 1,
+    "example": {
+      "character_id": 451301,
+      "character": "리틀 머메이드",
+      "skill": "버블 오더",
+      "sentence": "[사격 집중][지속]"
+    }
+  },
+  {
+    "id": 10080,
+    "terms": [
+      {
+        "term": "포커싱",
+        "count": 1
+      }
+    ],
+    "count": 1,
+    "character_count": 1,
+    "example": {
+      "character_id": 451301,
+      "character": "리틀 머메이드",
+      "skill": "버블 오더",
+      "sentence": "■ 자신이 포커싱 상태일 때 한하여 아군 전체에게 [사격 집중][지속]"
+    }
+  },
+  {
+    "id": 10081,
+    "terms": [
+      {
+        "term": "동일 효과 중복 불가",
+        "count": 1
+      }
+    ],
+    "count": 1,
+    "character_count": 1,
+    "example": {
+      "character_id": 204101,
+      "character": "K",
+      "skill": "정의 집행",
+      "sentence": "효과 1 : [최대 장탄 수 51.13% ▼] [10초 유지] (동일 효과 중복 불가)"
+    }
+  },
+  {
+    "id": 10083,
+    "terms": [
+      {
+        "term": "펠릿이 크리티컬",
+        "count": 1
+      }
+    ],
+    "count": 1,
+    "character_count": 1,
+    "example": {
+      "character_id": 204101,
+      "character": "K",
+      "skill": "정의의 천칭",
+      "sentence": "■ 펠릿이 크리티컬 4회 명중 시 대상에게 [최종 공격력 23.9% 추가 대미지]"
+    }
+  },
+  {
+    "id": 10086,
+    "terms": [
+      {
+        "term": "발동 불가",
+        "count": 1
+      }
+    ],
+    "count": 1,
+    "character_count": 1,
+    "example": {
+      "character_id": 209301,
+      "character": "엠마 : 택티컬 업",
+      "skill": "포메이션 LT",
+      "sentence": "효과 3 : 자신에게 [노출 발동 불가] [지속]"
+    }
+  },
+  {
+    "id": 10088,
+    "terms": [
+      {
+        "term": "재장전 {description_value_04}회 적용",
+        "count": 1
+      }
+    ],
+    "count": 1,
+    "character_count": 1,
+    "example": {
+      "character_id": 314301,
+      "character": "밀크 : 블루밍 바니",
+      "skill": "부끄러움 참기",
+      "sentence": "효과 3 : 자신에게 [재장전 속도 50% 감소 상태로 고정] [재장전 1회 적용]"
+    }
+  },
+  {
+    "id": 10089,
+    "terms": [
+      {
+        "term": "충전량 회복",
+        "count": 1
+      }
+    ],
+    "count": 1,
+    "character_count": 1,
+    "example": {
+      "character_id": 502301,
+      "character": "델타 : 닌자 시프",
+      "skill": "인법 카모플라쥬",
+      "sentence": "효과 2 : [유지 시간 만료 후 아군 전체에게 충전량 회복]"
+    }
+  },
+  {
+    "id": 10090,
+    "terms": [
+      {
+        "term": "중첩량 증감 효과 면역",
+        "count": 1
+      }
+    ],
+    "count": 1,
+    "character_count": 1,
+    "example": {
+      "character_id": 422301,
+      "character": "나유타",
+      "skill": "무상",
+      "sentence": "[기억 흡수 : 명중률 1.4%▲] [30중첩] [중첩량 증감 효과 면역] [지속] [해제 불가]"
+    }
+  },
+  {
+    "id": 10095,
+    "terms": [
+      {
+        "term": "엄폐 시",
+        "count": 1
+      }
+    ],
+    "count": 1,
+    "character_count": 1,
+    "example": {
+      "character_id": 447101,
+      "character": "스노우 화이트 : 헤비암즈",
+      "skill": "세븐스 드워프 V+VI",
+      "sentence": "제거 시점 : 일반 공격 시 또는 엄폐 시"
+    }
+  },
+  {
+    "id": 10106,
+    "terms": [
+      {
+        "term": "재장전 완료 시 최대 장탄 수 효과 갱신",
+        "count": 1
+      }
+    ],
+    "count": 1,
+    "character_count": 1,
+    "example": {
+      "character_id": 451501,
+      "character": "신데렐라 : 크리스탈 웨이브",
+      "skill": "뷰티-풀",
+      "sentence": "최대 장탄 수 : 15발 (재장전 완료 시 최대 장탄 수 효과 갱신)"
+    }
+  },
+  {
+    "id": 10107,
+    "terms": [
+      {
+        "term": "사용 무기 변경 시 최대 장탄 수 효과 갱신",
+        "count": 1
+      }
+    ],
+    "count": 1,
+    "character_count": 1,
+    "example": {
+      "character_id": 110301,
+      "character": "라플라스 : 얼티밋 히어로",
+      "skill": "일렉트릭 파워 풀 풀 차지",
+      "sentence": "최대 장탄 수 : 120발 (사용 무기 변경 시 최대 장탄 수 효과 갱신)"
+    }
+  },
+  {
+    "id": 10108,
+    "terms": [
+      {
+        "term": "수냉 코드 적으로부터 받는 대미지",
+        "count": 1
+      }
+    ],
+    "count": 1,
+    "character_count": 1,
+    "example": {
+      "character_id": 587101,
+      "character": "유키코",
+      "skill": "진홍의 꽃",
+      "sentence": "효과 3 : 자신에게 [진홍의 수호 : 수냉 코드 적으로부터 받는 대미지 17.95% ▼] [지속] [해제 불가]"
+    }
+  }
+]

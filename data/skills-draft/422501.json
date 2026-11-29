@@ -1,0 +1,274 @@
+{
+  "id": 422501,
+  "name": "홍련 : 흑영",
+  "status": "draft",
+  "skills": [
+    {
+      "slot": "skill1",
+      "name": "화무십일홍 · 파죽",
+      "raw": "■ 풀 차지 공격 시\n<color=#00AEFF>[공격 횟수 별 효과] [단계별 효과만 적용]</color>\n3회 : <word_group=10025>최종</word_group> 방어력이 가장 낮은 적 {description_value_01}기에게 \n<color=#00AEFF>[<word_group=10025>최종</word_group> 공격력 {description_value_02}% 대미지]</color>\n6회 : <word_group=10020>공격 범위 내 적들</word_group>에게 \n<color=#00AEFF>[<word_group=10025>최종</word_group> 공격력 {description_value_03}% <word_group=10019>분배 대미지</word_group>]</color>\n9회 : 적 전체에게 \n<color=#00AEFF>[<word_group=10025>최종</word_group> 공격력 {description_value_04}% <word_group=10019>분배 대미지</word_group>]</color>",
+      "effects": [
+        {
+          "no": 1,
+          "parse": "pattern",
+          "category": "데미지 버킷",
+          "trigger": {
+            "on": "풀 차지 공격",
+            "counter": "파죽",
+            "count": 3,
+            "stageOnly": true
+          },
+          "target": {
+            "scope": "적",
+            "select": "최종 방어력 최저",
+            "count": {
+              "ref": 1,
+              "levels": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+            }
+          },
+          "effect": {
+            "kind": "damage",
+            "value": {
+              "ref": 2,
+              "levels": [218.46, 225.63, 232.81, 239.98, 247.16, 254.32, 261.5, 268.68, 275.85, 283.03]
+            },
+            "scaleFrom": "시전자",
+            "scaleStat": "최종 공격력",
+            "distributed": false,
+            "projectile": false
+          }
+        },
+        {
+          "no": 2,
+          "parse": "manual",
+          "category": "데미지 버킷",
+          "trigger": {
+            "on": "풀 차지 공격",
+            "counter": "파죽",
+            "count": 6,
+            "stageOnly": true
+          },
+          "target": {
+            "scope": "적",
+            "select": "공격 범위 내"
+          },
+          "effect": {
+            "kind": "damage",
+            "value": {
+              "ref": 3,
+              "levels": [371.28, 392.79, 414.32, 435.85, 457.37, 478.89, 500.42, 521.94, 543.47, 565]
+            },
+            "scaleFrom": "시전자",
+            "scaleStat": "최종 공격력",
+            "distributed": true,
+            "projectile": false,
+            "singleTargetHits": {
+              "hits": 3,
+              "source": "05 측정 1: 단일 대상에 계수 1/3씩 3히트"
+            }
+          },
+          "note": "단일 대상 3히트는 원문에 없음"
+        },
+        {
+          "no": 3,
+          "parse": "pattern",
+          "category": "데미지 버킷",
+          "trigger": {
+            "on": "풀 차지 공격",
+            "counter": "파죽",
+            "count": 9,
+            "stageOnly": true
+          },
+          "target": {
+            "scope": "적",
+            "select": "전체"
+          },
+          "effect": {
+            "kind": "damage",
+            "value": {
+              "ref": 4,
+              "levels": [441.23, 486.43, 531.63, 576.83, 622.03, 667.23, 712.43, 757.63, 802.83, 848.03]
+            },
+            "scaleFrom": "시전자",
+            "scaleStat": "최종 공격력",
+            "distributed": true,
+            "projectile": false
+          }
+        }
+      ],
+      "counters": [
+        {
+          "id": "파죽",
+          "on": "풀 차지 공격",
+          "max": 9,
+          "note": "만개 시작·종료 시 리셋 안 됨 (동하 기억). 최대치가 바뀌면 카운트 유지, 새 최대치 이상이면 순환. 훈련장 검산 필요",
+          "reset": {
+            "atMax": true,
+            "onBurstStart": false,
+            "onBurstEnd": false
+          }
+        }
+      ]
+    },
+    {
+      "slot": "skill2",
+      "name": "화무십일홍 · 수라",
+      "raw": "■ 풀 버스트 타임 시작 시 자신에게\n<color=#00AEFF>[최대 장탄 수 {description_value_01}% ▲] [{description_value_02}초 유지]</color>\n<color=#00AEFF>[탄환 충전 {description_value_03}%]</color>",
+      "effects": [
+        {
+          "no": 4,
+          "parse": "pattern",
+          "category": "사이클",
+          "trigger": {
+            "on": "풀 버스트 타임 시작"
+          },
+          "target": {
+            "scope": "자신"
+          },
+          "effect": {
+            "kind": "buff",
+            "bucket": "사이클",
+            "stat": "최대 장탄 수",
+            "value": {
+              "ref": 1,
+              "levels": [40, 42.22, 44.44, 46.66, 48.88, 51.1, 53.32, 55.54, 57.76, 60]
+            }
+          },
+          "duration": {
+            "seconds": {
+              "ref": 2,
+              "levels": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+            }
+          },
+          "order": 1
+        },
+        {
+          "no": 5,
+          "parse": "pattern",
+          "category": "사이클",
+          "trigger": {
+            "on": "풀 버스트 타임 시작"
+          },
+          "target": {
+            "scope": "자신"
+          },
+          "effect": {
+            "kind": "instant",
+            "stat": "탄환 충전",
+            "value": {
+              "ref": 3,
+              "levels": [30, 30, 30, 60, 60, 60, 100, 100, 100, 100]
+            },
+            "unit": "%"
+          },
+          "order": 2
+        }
+      ]
+    },
+    {
+      "slot": "ulti",
+      "name": "화무십일홍 · 만개",
+      "raw": "■ 자신에게\n<color=#00AEFF>[스킬 1의 풀 차지 공격 횟수 조건이 1회/2회/3회 로 변경] [{description_value_01}초 유지]</color>\n<color=#00AEFF>[공격력 {description_value_02}% ▲] [{description_value_03}초 유지]</color>\n<color=#00AEFF>[차지 대미지 {description_value_04}% ▲] [{description_value_05}초 유지]</color>",
+      "cooltimeSeconds": 40,
+      "effects": [
+        {
+          "no": 6,
+          "parse": "manual",
+          "category": "데미지 버킷",
+          "trigger": {
+            "on": "버스트 사용"
+          },
+          "target": {
+            "scope": "자신"
+          },
+          "effect": {
+            "kind": "modify",
+            "changes": [
+              {
+                "counter": "파죽",
+                "max": 3
+              },
+              {
+                "no": 1,
+                "param": "trigger.count",
+                "set": 1
+              },
+              {
+                "no": 2,
+                "param": "trigger.count",
+                "set": 2
+              },
+              {
+                "no": 3,
+                "param": "trigger.count",
+                "set": 3
+              }
+            ]
+          },
+          "duration": {
+            "seconds": {
+              "ref": 1,
+              "levels": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+            }
+          },
+          "note": "\"횟수 조건이 1/2/3회\" → 카운터 최대치 3, 단계 1/2/3으로 해석. 전환 시 카운트 유지·순환, 훈련장 검산 필요"
+        },
+        {
+          "no": 7,
+          "parse": "pattern",
+          "category": "데미지 버킷",
+          "trigger": {
+            "on": "버스트 사용"
+          },
+          "target": {
+            "scope": "자신"
+          },
+          "effect": {
+            "kind": "buff",
+            "bucket": "최종 공격력",
+            "stat": "공격력",
+            "value": {
+              "ref": 2,
+              "levels": [17.28, 28.15, 39.02, 49.89, 60.76, 71.64, 82.51, 93.38, 104.25, 115.12]
+            },
+            "scaleFrom": "대상",
+            "scaleStat": "표시 공격력"
+          },
+          "duration": {
+            "seconds": {
+              "ref": 3,
+              "levels": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+            }
+          }
+        },
+        {
+          "no": 8,
+          "parse": "pattern",
+          "category": "데미지 버킷",
+          "trigger": {
+            "on": "버스트 사용"
+          },
+          "target": {
+            "scope": "자신"
+          },
+          "effect": {
+            "kind": "buff",
+            "bucket": "차지 항",
+            "stat": "차지 대미지 증가",
+            "value": {
+              "ref": 4,
+              "levels": [96.41, 104.54, 112.68, 120.81, 128.95, 137.09, 145.22, 153.36, 161.49, 169.63]
+            },
+            "appliesTo": ["평타"]
+          },
+          "duration": {
+            "seconds": {
+              "ref": 5,
+              "levels": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

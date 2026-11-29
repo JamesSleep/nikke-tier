@@ -1,0 +1,372 @@
+{
+  "id": 447201,
+  "name": "홍련 : 신살",
+  "status": "draft",
+  "skills": [
+    {
+      "slot": "skill1",
+      "name": "화무십일일홍 · 개화",
+      "raw": "■ 전투 시작 시 자신에게\n<color=#00AEFF>[<word_group=10111>임전</word_group> : 명경지수]\n기능 : 일반 공격이 넓은 폭의 관통 공격으로 발사되고 적에게 추가 대미지를 가합니다.\n효과 1 : 자신에게 [관통 특화] [지속] [해제 불가]\n효과 2 : 자신에게 [일반 공격 크리티컬 확률 {description_value_01}% ▲] [지속] [해제 불가]\n효과 3 : 일반 공격 시 조준선에 가장 가까운 적 1기에게 [거합 : <word_group=10025>최종</word_group> 공격력 {description_value_02}% 추가 대미지]</color>\n■ 풀 버스트 타임 시작 시 자신에게\n<color=#00AEFF>[크리티컬 대미지 {description_value_03}% ▲] [{description_value_04}초 유지]</color>",
+      "effects": [
+        {
+          "no": 1,
+          "parse": "pattern",
+          "category": "데미지 버킷",
+          "trigger": {
+            "on": "전투 시작"
+          },
+          "target": {
+            "scope": "자신"
+          },
+          "effect": {
+            "kind": "status",
+            "name": "관통 특화"
+          },
+          "duration": "지속",
+          "state": {
+            "name": "임전 : 명경지수"
+          },
+          "unremovable": true
+        },
+        {
+          "no": 2,
+          "parse": "pattern",
+          "category": "데미지 버킷",
+          "trigger": {
+            "on": "전투 시작"
+          },
+          "target": {
+            "scope": "자신"
+          },
+          "effect": {
+            "kind": "buff",
+            "bucket": "크리 확률",
+            "stat": "크리티컬 확률",
+            "value": {
+              "ref": 1,
+              "levels": [20.68, 22.27, 23.86, 25.45, 27.04, 28.63, 30.22, 31.81, 33.4, 35]
+            },
+            "appliesTo": ["평타", "스킬"]
+          },
+          "duration": "지속",
+          "state": {
+            "name": "임전 : 명경지수"
+          },
+          "unremovable": true
+        },
+        {
+          "no": 3,
+          "parse": "pattern",
+          "category": "데미지 버킷",
+          "trigger": {
+            "on": "일반 공격"
+          },
+          "target": {
+            "scope": "적",
+            "select": "조준선 최근접",
+            "count": 1
+          },
+          "effect": {
+            "kind": "damage",
+            "value": {
+              "ref": 2,
+              "levels": [54.5, 60.56, 66.62, 72.68, 78.74, 84.8, 90.86, 96.92, 102.98, 109]
+            },
+            "scaleFrom": "시전자",
+            "scaleStat": "최종 공격력",
+            "distributed": false,
+            "projectile": false
+          },
+          "duration": "지속",
+          "state": {
+            "name": "임전 : 명경지수"
+          },
+          "unremovable": true,
+          "note": "거합. 계수는 05 측정 4·5와 일치"
+        },
+        {
+          "no": 4,
+          "parse": "pattern",
+          "category": "데미지 버킷",
+          "trigger": {
+            "on": "풀 버스트 타임 시작"
+          },
+          "target": {
+            "scope": "자신"
+          },
+          "effect": {
+            "kind": "buff",
+            "bucket": "코어·크리",
+            "stat": "크리 대미지",
+            "value": {
+              "ref": 3,
+              "levels": [33, 36, 39, 42, 45, 48, 51, 54, 57, 60]
+            },
+            "appliesTo": ["평타", "스킬"]
+          },
+          "duration": {
+            "seconds": {
+              "ref": 4,
+              "levels": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slot": "skill2",
+      "name": "화무십일일홍 · 난무",
+      "raw": "■ 일반 공격 크리티컬 {description_value_01}회 명중 시 자신이 화무십일일홍 · 만개 상태가 아니라면 자신에게\n<color=#00AEFF>[탄환 충전 {description_value_02}발]</color>\n■ 버스트 스킬 사용 시 자신에게\n<color=#00AEFF>[<word_group=10111>임전</word_group> : 신검합일]\n기능 : 일반 공격의 공격 능력과 거합 효과가 강화됩니다.\n효과 1 : [일반 공격 크리티컬 확률 {description_value_03}% ▲] [{description_value_04}초 유지] [해제 불가]\n효과 2 : [공격 대미지 {description_value_05}% ▲] [{description_value_06}초 유지] [해제 불가]\n효과 3 : [거합 추가 대미지 배율이 100% <word_group=10084>증가 상태로 변경</word_group>] [{description_value_07}초 유지] [해제 불가]</color>",
+      "effects": [
+        {
+          "no": 5,
+          "parse": "pattern",
+          "category": "사이클",
+          "trigger": {
+            "on": "일반 공격 횟수",
+            "kind": "크리티컬 명중",
+            "count": {
+              "ref": 1,
+              "levels": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+            }
+          },
+          "target": {
+            "scope": "자신"
+          },
+          "effect": {
+            "kind": "instant",
+            "stat": "탄환 충전",
+            "value": {
+              "ref": 2,
+              "levels": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+            },
+            "unit": "발"
+          },
+          "conditions": [
+            {
+              "if": "자신 상태",
+              "name": "화무십일일홍 · 만개",
+              "has": false
+            }
+          ]
+        },
+        {
+          "no": 6,
+          "parse": "pattern",
+          "category": "데미지 버킷",
+          "trigger": {
+            "on": "버스트 사용"
+          },
+          "target": {
+            "scope": "자신"
+          },
+          "effect": {
+            "kind": "buff",
+            "bucket": "크리 확률",
+            "stat": "크리티컬 확률",
+            "value": {
+              "ref": 3,
+              "levels": [29.54, 31.81, 34.08, 36.35, 38.62, 40.89, 43.16, 45.43, 47.7, 50]
+            },
+            "appliesTo": ["평타", "스킬"]
+          },
+          "duration": {
+            "seconds": {
+              "ref": 4,
+              "levels": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+            }
+          },
+          "state": {
+            "name": "임전 : 신검합일"
+          },
+          "unremovable": true
+        },
+        {
+          "no": 7,
+          "parse": "pattern",
+          "category": "데미지 버킷",
+          "trigger": {
+            "on": "버스트 사용"
+          },
+          "target": {
+            "scope": "자신"
+          },
+          "effect": {
+            "kind": "buff",
+            "bucket": "공대",
+            "stat": "공격 대미지",
+            "value": {
+              "ref": 5,
+              "levels": [58, 64.44, 70.88, 77.32, 83.76, 90.2, 96.64, 103.08, 109.52, 116]
+            },
+            "appliesTo": ["평타", "스킬"]
+          },
+          "duration": {
+            "seconds": {
+              "ref": 6,
+              "levels": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+            }
+          },
+          "state": {
+            "name": "임전 : 신검합일"
+          },
+          "unremovable": true
+        },
+        {
+          "no": 8,
+          "parse": "manual",
+          "category": "데미지 버킷",
+          "trigger": {
+            "on": "버스트 사용"
+          },
+          "target": {
+            "scope": "자신"
+          },
+          "effect": {
+            "kind": "modify",
+            "changes": [
+              {
+                "no": 3,
+                "param": "effect.value",
+                "multiply": 2
+              }
+            ]
+          },
+          "duration": {
+            "seconds": {
+              "ref": 7,
+              "levels": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+            }
+          },
+          "state": {
+            "name": "임전 : 신검합일"
+          },
+          "unremovable": true,
+          "note": "\"배율 100% 증가 상태\" = 거합 계수 ×2 (05 확정)"
+        }
+      ]
+    },
+    {
+      "slot": "ulti",
+      "name": "화무십일일홍 · 신살",
+      "raw": "■ 자신에게\n<color=#00AEFF>[화무십일일홍 · 만개 : 사용 무기 변경]\n기능 : 자신을 강화하고 일반 공격을 더 넓은 폭으로 공격합니다.\n대미지 : <word_group=10025>최종</word_group> 공격력 {description_value_01}% 대미지\n유지 시간 : {description_value_02}초\n추가 효과\n효과 1 : [일반 공격 폭 100% ▲] [{description_value_03}초 유지] [해제 불가]\n효과 2 : [공격력 {description_value_04}% ▲] [{description_value_05}초 유지] [해제 불가]</color>\n■ 조준선에 가장 가까운 적 {description_value_06}기에게\n<color=#00AEFF>[<word_group=10025>최종</word_group> 공격력 {description_value_07}% 추가 대미지]</color>",
+      "cooltimeSeconds": 40,
+      "effects": [
+        {
+          "no": 9,
+          "parse": "manual",
+          "category": "데미지 버킷",
+          "trigger": {
+            "on": "버스트 사용"
+          },
+          "target": {
+            "scope": "자신"
+          },
+          "effect": {
+            "kind": "weaponChange",
+            "damage": {
+              "ref": 1,
+              "levels": [107.57, 108.4, 109.22, 110.05, 110.87, 111.7, 112.52, 113.35, 114.17, 115]
+            }
+          },
+          "duration": {
+            "seconds": {
+              "ref": 2,
+              "levels": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+            }
+          },
+          "state": {
+            "name": "화무십일일홍 · 만개"
+          },
+          "note": "05: 무기 계수 교체. 차지·발사 간격은 원문에 없음"
+        },
+        {
+          "no": 10,
+          "parse": "pattern",
+          "category": "딜 무관",
+          "trigger": {
+            "on": "버스트 사용"
+          },
+          "target": {
+            "scope": "자신"
+          },
+          "effect": {
+            "kind": "buff",
+            "bucket": "딜 무관",
+            "stat": "일반 공격 폭",
+            "value": 100
+          },
+          "duration": {
+            "seconds": {
+              "ref": 3,
+              "levels": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+            }
+          },
+          "state": {
+            "name": "화무십일일홍 · 만개"
+          },
+          "unremovable": true
+        },
+        {
+          "no": 11,
+          "parse": "pattern",
+          "category": "데미지 버킷",
+          "trigger": {
+            "on": "버스트 사용"
+          },
+          "target": {
+            "scope": "자신"
+          },
+          "effect": {
+            "kind": "buff",
+            "bucket": "최종 공격력",
+            "stat": "공격력",
+            "value": {
+              "ref": 4,
+              "levels": [66, 72, 78, 84, 90, 96, 102, 108, 114, 120]
+            },
+            "scaleFrom": "대상",
+            "scaleStat": "표시 공격력"
+          },
+          "duration": {
+            "seconds": {
+              "ref": 5,
+              "levels": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+            }
+          },
+          "state": {
+            "name": "화무십일일홍 · 만개"
+          },
+          "unremovable": true
+        },
+        {
+          "no": 12,
+          "parse": "pattern",
+          "category": "데미지 버킷",
+          "trigger": {
+            "on": "버스트 사용"
+          },
+          "target": {
+            "scope": "적",
+            "select": "조준선 최근접",
+            "count": {
+              "ref": 6,
+              "levels": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+            }
+          },
+          "effect": {
+            "kind": "damage",
+            "value": {
+              "ref": 7,
+              "levels": [1649.98, 1799.98, 1949.98, 2099.98, 2249.98, 2399.98, 2549.98, 2699.98, 2849.98, 3000]
+            },
+            "scaleFrom": "시전자",
+            "scaleStat": "최종 공격력",
+            "distributed": false,
+            "projectile": false
+          }
+        }
+      ]
+    }
+  ]
+}
