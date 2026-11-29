@@ -12,6 +12,8 @@ import type { Character } from '../data/character.ts';
 
 /** 공식에 들어가는 효과 항목 (스킬 초안 schema.ts 이름 + OL·큐브·소장품) */
 export type ModStat =
+  /** SMG 소장품 "일반 공격 대미지 배율". 05 미측정 → 무기 계수에 곱으로 가정 (차지 배율과 같은 "배율" 단어) */
+  | '일반 공격 대미지 배율'
   | '차지 대미지 배율'
   | '차지 대미지 증가'
   | '코어 대미지'
@@ -126,6 +128,7 @@ export function computeDamage(ctx: DamageContext, hit: HitSpec): DamageResult {
   const bucket = {
     selfAtk: [] as LogTerm[],
     casterAtk: [] as LogTerm[],
+    basicRatio: [] as LogTerm[],
     chargeRatio: [] as LogTerm[],
     chargeAdd: [] as LogTerm[],
     coreCrit: [] as LogTerm[],
@@ -142,6 +145,10 @@ export function computeDamage(ctx: DamageContext, hit: HitSpec): DamageResult {
       case '공격력':
         if (mod.scaleFrom === '대상') bucket.selfAtk.push(term('자기 공증'));
         else bucket.casterAtk.push({ name: '시전자 공증', pct: (mod.casterAtk * mod.pct) / 100, source: `${mod.source} (${mod.casterAtk.toLocaleString()} × ${mod.pct}%)` });
+        break;
+      case '일반 공격 대미지 배율':
+        if (!isBasic) skip('평타만');
+        else bucket.basicRatio.push(term());
         break;
       case '차지 대미지 배율':
         if (!isBasic || !isCharge) skip('차지 무기 평타만');
@@ -213,8 +220,17 @@ export function computeDamage(ctx: DamageContext, hit: HitSpec): DamageResult {
   };
 
   if (attack.kind === '평타') {
-    const weaponPct = attack.weaponChangePct ?? w.damagePct;
-    mul({ name: '무기 계수', value: weaponPct, unit: '%', terms: [{ name: attack.weaponChangePct === undefined ? `${w.type} damage` : '무기 변경', pct: weaponPct, source: '' }] });
+    const rawPct = attack.weaponChangePct ?? w.damagePct;
+    const weaponPct = rawPct * (1 + sumTerms(bucket.basicRatio) / 100);
+    mul({
+      name: '무기 계수',
+      value: weaponPct,
+      unit: '%',
+      terms: [
+        { name: attack.weaponChangePct === undefined ? `${w.type} damage` : '무기 변경', pct: rawPct, source: '' },
+        ...bucket.basicRatio.map((t) => ({ ...t, name: `× (100% + ${t.name} ${t.pct}%)`, pct: 0 })),
+      ],
+    });
 
     // 차지 항 = 풀차지 배율 × (100% + 차지 배율) + 차지 대미지 증가. 오토 = 항상 풀차지
     const charge = isCharge ? (w.fullChargePct * (100 + sumTerms(bucket.chargeRatio))) / 100 + sumTerms(bucket.chargeAdd) : 100;
