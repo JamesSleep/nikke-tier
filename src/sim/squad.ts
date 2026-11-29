@@ -17,18 +17,20 @@ import type { CharacterSkillDraft, Condition, Effect, LevelValue, Num, Supported
 
 export const ASSUMPTIONS = [
   'A1 발사 간격: DOWN = 60 / rpm (MG는 발마다 rpm += change_pershot, end까지. 발사 공백 ≥ reset_time이면 처음 rpm으로)',
-  'A2 발사 간격: UP(매 발 차지) = 차지 시간 + spot_first_delay + maintain_fire_stance (흑영 0.705초 ≈ 육안 0.7)',
+  'A2 발사 간격: UP(매 발 차지) = 차지 시간 + 0.43초 고정 — 흑영·앵커 혼자 3분에 맞춤 (11-29). JSON 필드(spot_first_delay + maintain_fire_stance)는 앵커 +17%로 기각',
   'A3 발사 간격: DOWN_Charge = max(차지 시간, 60 / rpm) (아니스 1.0초 = 실측)',
-  'A4 차지 시간 = 기본 × (1 − 차지 속도 합), 재장전 시간 = 기본 × (1 − 재장전 속도 합), 둘 다 0 밑으로 안 감',
-  'A5 최대 장탄 = floor(기본 × (1 + 장탄 % 합)). 탄환 충전 % = floor(최대 장탄 × %)',
-  'A6 평타는 전탄 코어 명중 (훈련장 코어 상시). 크리는 기대값 (크리 확률 합, 최대 100%)',
+  'A4 차지 시간 = 기본 × (1 − 차지 속도 합), 0 밑으로 안 감. 재장전 시간 = 기본 ÷ (1 + 재장전 속도 합) — 11-29 메이드 스쿼드 실측으로 (1 − 합) 기각 (마스트 +73% → +10%)',
+  'A5 최대 장탄 = 반올림(기본 × (1 + 장탄 % 합)) — 앵커 6 × 1.2784 = 7.67 → 8발 (동하 확인 11-29). 탄환 충전 % = floor(최대 장탄 × %)',
+  'A6 평타 코어 명중률 = MemberInput.coreHitPct (기본 100%, 훈련장 코어 상시). 크리는 기대값 (크리 확률 합, 최대 100%)',
   'A7 버스트 게이지: 평타 1발 = target 충전량 × (차지 무기면 풀차지 배율), 스킬 1히트 = 시전자 target 충전량. 풀버스트 중엔 안 참',
-  'A8 버스트 체인·풀버스트 시작은 즉시 (연출 시간 0). 다음 단계 사용 가능 니케가 없으면 그 단계에서 대기',
+  'A8 버스트 1회 사용 → 다음 단계까지 burstStepSeconds (메이드 스쿼드 FB 시각 실측에 맞춰 0.5초, 연출 중에도 사격·버프 시간 흐름). 다음 단계 사용 가능 니케가 없으면 그 단계에서 대기',
   'A9 "주기" 트리거는 전투 시작 기준 N초마다',
   'A10 같은 출처(니케·효과 줄) 버프가 다시 걸리면 갱신 (중첩 아님)',
   'A11 SMG 소장품 "일반 공격 대미지 배율" = 무기 계수에 곱',
   'A12 OL "차지 대미지" = 차지 항의 "차지 대미지 증가"(합산)',
-  'A13 "시전자 차지 속도 비례" 버프(리버 차분한 수심) = 차지 속도 % 그대로',
+  'A13 "시전자 기준 차지 속도 X%" (리버 차분한 수심) = 시전자 기본 차지 시간 × X% 만큼 대상 차지 시간 감소 (리버 1.5초 × 12.74% = 0.19초). 대상 선택에서 시전자 제외 — 동하 관측(흑영이 모든 FB에서 17발 소진) 11-29',
+  'A15 B3(다음 단계 = 풀버스트) 버스트 스킬의 데미지는 풀버스트 시작 효과 다음에 들어감 (풀버스트 보너스·FB 시작 버프 적용) — 리버 925% 실측 52.5M 11-29. B1·B2 버스트 데미지는 미확인 → 즉시',
+  'A14 허수아비 점프 중엔 전원 평타 안 나감 (차지·연사 진행분은 버리고 착지 후 다시 시작). 재장전·버프 시간은 계속 흐름',
 ] as const;
 
 // ── 입력 ────────────────────────────────────────────
@@ -44,15 +46,25 @@ export interface MemberInput {
   mods: Mod[];
   /** 상시 사이클 효과 (OL·큐브 퀵 리로드·소장품 장탄) */
   cycle: { stat: CycleStat; pct: number; source: string }[];
+  /** 평타 코어 명중률 % (기본 100). 탄 퍼짐·보스 코어 크기 연구 전까지 혼자 3분 실측으로 역산 */
+  coreHitPct?: number;
 }
 
 export interface SimOptions {
   seconds: number;
   /** 훈련장 거리. 무기 적정거리 범위 안이면 적정거리 보너스. null = 적정거리 전부 밖 */
   distance: number | null;
+  /** 버스트 1회 사용 후 다음 단계(또는 풀버스트 시작)까지 걸리는 시간 (연출). 기본 0 (A8) */
+  burstStepSeconds?: number;
+  /** true면 버스트 연출 동안 전투 정지 (사격·재장전·버프·쿨·상태 시간 전부 밀림, 타이머만 흐름) */
+  burstFreeze?: boolean;
+  /** 허수아비 점프: at초부터 seconds 동안 사격 멈춤, 착지 후 거리 = distanceAfter (A14) */
+  jumps?: { at: number; seconds: number; distanceAfter: number | null }[];
   targetDefense: number;
   /** 허수아비 코드. 우월 판정용 */
   enemyElement: Element;
+  /** 크리 판정. 없으면 기대값(A6). seed를 주면 히트마다 무작위 (훈련장 1회 측정의 흔들림 보기용) */
+  critSeed?: number;
   /** 시간 간격 (초). 발사는 정확한 시각으로 처리, 이 값은 버프 만료·주기 확인 단위 */
   dt?: number;
 }
@@ -133,6 +145,8 @@ interface Unit {
 const SCHEMA_ID = (id: number) => new URL(`../../data/skills-draft/${id}.json`, import.meta.url);
 const GAUGE_MAX = 1_000_000;
 const FULL_BURST_SECONDS = 10;
+/** UP 무기 차지 후 다음 차지까지 (A2) */
+export const UP_AFTER_FIRE_SECONDS = 0.43;
 
 function loadDraft(id: number): CharacterSkillDraft {
   return JSON.parse(readFileSync(SCHEMA_ID(id), 'utf8')) as CharacterSkillDraft;
@@ -147,6 +161,15 @@ export function simulateSquad(members: MemberInput[], opt: SimOptions): SimResul
   const events: EventLog[] = [];
   const bursts: SimResult['bursts'] = [];
   const log = (t: number, text: string) => events.push({ t, text });
+  // mulberry32 — 같은 seed면 같은 결과
+  let rs = (opt.critSeed ?? 0) >>> 0;
+  const rand = () => {
+    rs = (rs + 0x6d2b79f5) >>> 0;
+    let x = rs;
+    x = Math.imul(x ^ (x >>> 15), x | 1);
+    x ^= x + Math.imul(x ^ (x >>> 7), x | 61);
+    return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+  };
 
   // 적(허수아비) 상태: 디버프 = 받는 대미지 등
   const enemy = { buffs: [] as ActiveBuff[], states: new Map<string, NamedStateInst>() };
@@ -211,29 +234,41 @@ export function simulateSquad(members: MemberInput[], opt: SimOptions): SimResul
     return s;
   };
   const immune = (u: Unit, name: string) => (u.statuses.get(name) ?? -Infinity) > now.t;
-  const maxAmmo = (u: Unit) => Math.floor(u.ch.weapon.maxAmmo * (1 + cycleSum(u, '최대 장탄 수') / 100));
+  const maxAmmo = (u: Unit) => Math.round(u.ch.weapon.maxAmmo * (1 + cycleSum(u, '최대 장탄 수') / 100)); // A5
   const chargeTime = (u: Unit) => {
     const fixed = u.buffs.find((b) => alive(b) && b.key.endsWith('#fixCharge'));
     if (fixed) return fixed.cyclePct;
-    let pct = cycleSum(u, '차지 속도');
-    if (immune(u, '차지 속도 증가 효과 면역')) pct = Math.min(pct, 0);
+    let pct = cycleSum(u, '차지 속도') - u.buffs.filter((b) => alive(b) && b.key.endsWith('#chargeMinus')).reduce((a, b) => a + b.cyclePct, 0);
+    let minus = u.buffs.filter((b) => alive(b) && b.key.endsWith('#chargeMinus')).reduce((a, b) => a + b.cyclePct, 0);
+    if (immune(u, '차지 속도 증가 효과 면역')) {
+      pct = Math.min(pct, 0);
+      minus = 0;
+    }
     if (immune(u, '차지 속도 감소 효과 면역')) pct = Math.max(pct, 0);
-    return Math.max(0, u.ch.weapon.chargeSeconds * (1 - pct / 100));
+    return Math.max(0, u.ch.weapon.chargeSeconds * (1 - pct / 100) - minus);
   };
-  const reloadTime = (u: Unit) => Math.max(0, u.ch.weapon.reloadSeconds * (1 - cycleSum(u, '재장전 속도') / 100));
+  const reloadTime = (u: Unit) => u.ch.weapon.reloadSeconds / (1 + Math.max(0, cycleSum(u, '재장전 속도')) / 100); // A4
   const isCharge = (u: Unit) => u.ch.weapon.chargeSeconds > 0;
   const shotInterval = (u: Unit): number => {
     const w = u.ch.weapon;
     const raw = w.timingRaw;
-    if (w.inputType === 'UP') return chargeTime(u) + raw.spot_first_delay / 100 + raw.maintain_fire_stance / 100; // A2
+    if (w.inputType === 'UP') return chargeTime(u) + UP_AFTER_FIRE_SECONDS; // A2
     if (w.inputType === 'DOWN_Charge') return Math.max(chargeTime(u), 60 / raw.rate_of_fire); // A3
     const rpm = Math.min(raw.end_rate_of_fire, raw.rate_of_fire + raw.rate_of_fire_change_pershot * u.rampShots); // A1
     return 60 / rpm;
   };
+  const jumps = [...(opt.jumps ?? [])].sort((a, b) => a.at - b.at);
+  const jumpAt = (t: number) => jumps.find((j) => t >= j.at && t < j.at + j.seconds);
+  const distanceAt = (t: number): number | null => {
+    let d = opt.distance;
+    for (const j of jumps) if (t >= j.at + j.seconds) d = j.distanceAfter;
+    return d;
+  };
   const inRange = (u: Unit): boolean | null => {
     const r = u.ch.weapon.optimalRange;
     if (r === null) return null;
-    return opt.distance !== null && opt.distance >= r.min && opt.distance <= r.max;
+    const d = distanceAt(now.t);
+    return d !== null && d >= r.min && d <= r.max;
   };
 
   // ── 효과 적용 ──
@@ -288,7 +323,8 @@ export function simulateSquad(members: MemberInput[], opt: SimOptions): SimResul
       case '전체':
         return units;
       case '최종 공격력 최저 Step 3': {
-        const b3 = units.filter((x) => x.ch.burst === 'Step3' || x.ch.burst === 'AllStep');
+        // 시전자 제외 (A13)
+        const b3 = units.filter((x) => x !== u && (x.ch.burst === 'Step3' || x.ch.burst === 'AllStep'));
         if (!b3.length) return [];
         const fa = (x: Unit) => {
           const mods = modsOf(x);
@@ -337,6 +373,16 @@ export function simulateSquad(members: MemberInput[], opt: SimOptions): SimResul
           let b: ActiveBuff;
           if (eff.bucket === '사이클') {
             if (eff.stat !== '차지 속도' && eff.stat !== '최대 장탄 수' && eff.stat !== '재장전 속도') throw new Error(`${u.ch.name} ${line.no}번: 사이클 "${eff.stat}" 미지원`);
+            if (eff.stat === '차지 속도' && eff.scaleFrom === '시전자') {
+              // A13: 시전자 기본 차지 시간 × pct → 대상 차지 시간에서 뺌 (초)
+              if (tg === 'enemy') throw new Error(`${u.ch.name} ${line.no}번: 적에게 차지 속도`);
+              const sec = (u.ch.weapon.chargeSeconds * pct) / 100;
+              b = { key: `${key}#chargeMinus`, stat: '차지 속도', mod: null, cyclePct: sec, expiresAt: end };
+              tg.buffs = tg.buffs.filter((x) => x.key !== b.key);
+              tg.buffs.push(b);
+              log(now.t, `${tg.ch.name} 차지 시간 −${sec.toFixed(3)}초 (${u.ch.name})`);
+              continue;
+            }
             b = { key, stat: eff.stat, mod: null, cyclePct: pct, expiresAt: end };
           } else if (eff.stat === '공격력') {
             const src = `${u.ch.name} ${line.no}번${stacks > 1 ? ` ×${stacks}` : ''}`;
@@ -518,9 +564,20 @@ export function simulateSquad(members: MemberInput[], opt: SimOptions): SimResul
       superior: SUPERIOR_TO[u.ch.element] === opt.enemyElement,
       inRange: attack.kind === '평타' ? inRange(u) : null,
     };
-    const d0 = critRate < 1 ? computeDamage(ctx, { ...base, crit: false }).damage : 0;
-    const d1 = critRate > 0 ? computeDamage(ctx, { ...base, crit: true }).damage : 0;
-    const damage = (1 - critRate) * d0 + critRate * d1;
+    const coreRate = attack.kind === '평타' ? (u.input.coreHitPct ?? 100) / 100 : 0;
+    if (coreRate < 0 || coreRate > 1) throw new Error(`${u.ch.name}: 코어 명중률 ${u.input.coreHitPct}%`);
+    const dmg = (core: boolean, crit: boolean) => computeDamage(ctx, { ...base, core, crit }).damage;
+    let damage: number;
+    if (opt.critSeed === undefined) {
+      damage = 0;
+      for (const [core, pc] of [[true, coreRate], [false, 1 - coreRate]] as const) {
+        if (pc === 0) continue;
+        if (critRate < 1) damage += pc * (1 - critRate) * dmg(core, false);
+        if (critRate > 0) damage += pc * critRate * dmg(core, true);
+      }
+    } else {
+      damage = dmg(rand() < coreRate, rand() < critRate);
+    }
     hits.push({ t: now.t, who: u.ch.id, kind, label, damage });
     const r = byNikke.get(u.ch.id)!;
     r.total += damage;
@@ -575,7 +632,26 @@ export function simulateSquad(members: MemberInput[], opt: SimOptions): SimResul
   };
 
   // ── 버스트 체인 ──
-  const chain = { active: false, stage: 0 as 0 | 1 | 2 | 3, users: [] as number[] };
+  const chain = { active: false, stage: 0 as 0 | 1 | 2 | 3, users: [] as number[], readyAt: 0, pending: null as null | (() => void) };
+  /** 연출 정지: now 이후의 모든 예정 시각을 d초 뒤로 */
+  const freeze = (d: number) => {
+    const push = (x: number) => (x > now.t && Number.isFinite(x) ? x + d : x);
+    for (const u of units) {
+      u.nextShotAt = push(u.nextShotAt);
+      if (u.reloadingUntil !== null) u.reloadingUntil = push(u.reloadingUntil);
+      u.burstReadyAt = push(u.burstReadyAt);
+      u.stunnedUntil = push(u.stunnedUntil);
+      for (const b of u.buffs) b.expiresAt = push(b.expiresAt);
+      for (const st of u.states.values()) st.expiresAt = push(st.expiresAt);
+      for (const m of u.modifies) m.expiresAt = push(m.expiresAt);
+      for (const [k, v] of u.statuses) u.statuses.set(k, push(v));
+    }
+    for (const b of enemy.buffs) b.expiresAt = push(b.expiresAt);
+    for (const st of enemy.states.values()) st.expiresAt = push(st.expiresAt);
+    fullBurstUntil = push(fullBurstUntil);
+    frozenUntil = now.t + d;
+  };
+  let frozenUntil = -Infinity;
   const canBurst = (u: Unit, step: 1 | 2 | 3) =>
     (u.ch.burst === `Step${step}` || u.ch.burst === 'AllStep') && u.burstReadyAt <= now.t + 1e-9 && u.stunnedUntil <= now.t;
 
@@ -594,25 +670,47 @@ export function simulateSquad(members: MemberInput[], opt: SimOptions): SimResul
     }
     // 단계마다 슬롯 순서 첫 번째 사용 가능 니케 (A8)
     while (chain.active) {
+      if (chain.pending) {
+        if (now.t + 1e-9 < chain.readyAt) return; // 연출 중
+        const go = chain.pending;
+        chain.pending = null;
+        go();
+        if (!chain.active) return;
+        continue;
+      }
       const step = chain.stage as 1 | 2 | 3;
       const user = units.find((u) => canBurst(u, step));
       if (!user) return; // 대기
       user.burstReadyAt = now.t + user.ch.burstCooldownSeconds;
       chain.users.push(user.ch.id);
-      fire(user, '버스트 사용');
       const next = user.ch.burstNext;
-      if (next === 'StepFull') {
-        chain.active = false;
-        fbCount += 1;
-        fullBurstUntil = now.t + FULL_BURST_SECONDS;
-        bursts.push({ fb: fbCount, start: now.t, users: [...chain.users] });
-        log(now.t, `FB${fbCount} 시작: ${chain.users.map((id) => loadCharacter(id).name).join(' → ')}`);
-        fireAll('풀 버스트 타임 시작');
+      // A15: 풀버스트로 넘어가는 버스트의 데미지 줄은 풀버스트 시작 뒤로 미룸
+      const deferDamage = next === 'StepFull';
+      fire(user, '버스트 사용', (tr, no) => !(deferDamage && user.lines.find((l) => l.no === no)?.effect.kind === 'damage'));
+      const advance = () => {
+        if (next === 'StepFull') {
+          chain.active = false;
+          fbCount += 1;
+          fullBurstUntil = now.t + FULL_BURST_SECONDS;
+          bursts.push({ fb: fbCount, start: now.t, users: [...chain.users] });
+          log(now.t, `FB${fbCount} 시작: ${chain.users.map((id) => loadCharacter(id).name).join(' → ')}`);
+          fireAll('풀 버스트 타임 시작');
+          if (deferDamage) fire(user, '버스트 사용', (tr, no) => user.lines.find((l) => l.no === no)?.effect.kind === 'damage');
+          return;
+        }
+        if (next === 'Step2') enterStage(2);
+        else if (next === 'Step3') enterStage(3);
+        else throw new Error(`${user.ch.name}: 버스트 다음 단계 ${next} 미지원`);
+      };
+      const delay = opt.burstStepSeconds ?? 0;
+      if (delay > 0) {
+        if (opt.burstFreeze) freeze(delay);
+        chain.pending = advance;
+        chain.readyAt = now.t + delay;
         return;
       }
-      if (next === 'Step2') enterStage(2);
-      else if (next === 'Step3') enterStage(3);
-      else throw new Error(`${user.ch.name}: 버스트 다음 단계 ${next} 미지원`);
+      advance();
+      if (!chain.active) return;
     }
   };
 
@@ -641,6 +739,10 @@ export function simulateSquad(members: MemberInput[], opt: SimOptions): SimResul
 
     // 주기 (A9)
     while (nextTick <= t) {
+      if (nextTick < frozenUntil) {
+        nextTick += 1;
+        continue;
+      }
       now.t = nextTick;
       for (const u of units) fire(u, '주기', (tr, no) => tr.on === '주기' && nextTick % val(u, no, tr.seconds) === 0);
       nextTick += 1;
@@ -659,6 +761,12 @@ export function simulateSquad(members: MemberInput[], opt: SimOptions): SimResul
       }
       if (!first || at > t || at > opt.seconds) break;
       now.t = at;
+      const jump = jumpAt(at);
+      if (jump && first.reloadingUntil === null) {
+        now.t = jump.at + jump.seconds;
+        first.nextShotAt = now.t + shotInterval(first); // A14
+        continue;
+      }
       if (first.stunnedUntil > at) {
         first.nextShotAt = first.stunnedUntil + shotInterval(first);
         first.reloadingUntil = null;
