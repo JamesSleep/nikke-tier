@@ -1,0 +1,1366 @@
+{
+ "3100901": {
+  "part": "head",
+  "class": "All",
+  "tier": "T9",
+  "name": "TEST용 바이저",
+  "stat": {
+   "hp": 0,
+   "atk": 999999,
+   "def": 0
+  }
+ },
+ "3110101": {
+  "part": "head",
+  "class": "Attacker",
+  "tier": "T1",
+  "name": "케블라 바이저",
+  "stat": {
+   "hp": 540,
+   "atk": 66,
+   "def": 0
+  }
+ },
+ "3110201": {
+  "part": "head",
+  "class": "Attacker",
+  "tier": "T2",
+  "name": "세라믹 바이저",
+  "stat": {
+   "hp": 707,
+   "atk": 86,
+   "def": 0
+  }
+ },
+ "3110301": {
+  "part": "head",
+  "class": "Attacker",
+  "tier": "T3",
+  "name": "레어 메탈 바이저",
+  "stat": {
+   "hp": 927,
+   "atk": 114,
+   "def": 0
+  }
+ },
+ "3110401": {
+  "part": "head",
+  "class": "Attacker",
+  "tier": "T4",
+  "name": "레어 메탈 바이저+",
+  "stat": {
+   "hp": 1521,
+   "atk": 186,
+   "def": 0
+  }
+ },
+ "3110501": {
+  "part": "head",
+  "class": "Attacker",
+  "tier": "T5",
+  "name": "갓데시움 바이저",
+  "stat": {
+   "hp": 2495,
+   "atk": 305,
+   "def": 0
+  }
+ },
+ "3110601": {
+  "part": "head",
+  "class": "Attacker",
+  "tier": "T6",
+  "name": "갓데시움 바이저+",
+  "stat": {
+   "hp": 4367,
+   "atk": 534,
+   "def": 0
+  }
+ },
+ "3110701": {
+  "part": "head",
+  "class": "Attacker",
+  "tier": "T7",
+  "name": "티탄 매터 바이저",
+  "stat": {
+   "hp": 7643,
+   "atk": 935,
+   "def": 0
+  }
+ },
+ "3110801": {
+  "part": "head",
+  "class": "Attacker",
+  "tier": "T8",
+  "name": "티탄 매터 바이저+",
+  "stat": {
+   "hp": 14216,
+   "atk": 1739,
+   "def": 0
+  }
+ },
+ "3110901": {
+  "part": "head",
+  "class": "Attacker",
+  "tier": "T9",
+  "name": "매터 타입 : α 바이저",
+  "stat": {
+   "hp": 26442,
+   "atk": 3233,
+   "def": 0
+  }
+ },
+ "3111001": {
+  "part": "head",
+  "class": "Attacker",
+  "tier": "T10",
+  "name": "ν 매터 바이저",
+  "stat": {
+   "hp": 49181,
+   "atk": 6014,
+   "def": 0
+  }
+ },
+ "3120101": {
+  "part": "head",
+  "class": "Defender",
+  "tier": "T1",
+  "name": "케블라 헬멧",
+  "stat": {
+   "hp": 660,
+   "atk": 44,
+   "def": 0
+  }
+ },
+ "3120201": {
+  "part": "head",
+  "class": "Defender",
+  "tier": "T2",
+  "name": "세라믹 헬멧",
+  "stat": {
+   "hp": 865,
+   "atk": 58,
+   "def": 0
+  }
+ },
+ "3120301": {
+  "part": "head",
+  "class": "Defender",
+  "tier": "T3",
+  "name": "레어 메탈 헬멧",
+  "stat": {
+   "hp": 1133,
+   "atk": 76,
+   "def": 0
+  }
+ },
+ "3120401": {
+  "part": "head",
+  "class": "Defender",
+  "tier": "T4",
+  "name": "레어 메탈 헬멧+",
+  "stat": {
+   "hp": 1859,
+   "atk": 124,
+   "def": 0
+  }
+ },
+ "3120501": {
+  "part": "head",
+  "class": "Defender",
+  "tier": "T5",
+  "name": "갓데시움 헬멧",
+  "stat": {
+   "hp": 3049,
+   "atk": 203,
+   "def": 0
+  }
+ },
+ "3120601": {
+  "part": "head",
+  "class": "Defender",
+  "tier": "T6",
+  "name": "갓데시움 헬멧+",
+  "stat": {
+   "hp": 5337,
+   "atk": 356,
+   "def": 0
+  }
+ },
+ "3120701": {
+  "part": "head",
+  "class": "Defender",
+  "tier": "T7",
+  "name": "아틀라스 패턴 헬멧",
+  "stat": {
+   "hp": 9341,
+   "atk": 623,
+   "def": 0
+  }
+ },
+ "3120801": {
+  "part": "head",
+  "class": "Defender",
+  "tier": "T8",
+  "name": "아틀라스 패턴 헬멧+",
+  "stat": {
+   "hp": 17376,
+   "atk": 1159,
+   "def": 0
+  }
+ },
+ "3120901": {
+  "part": "head",
+  "class": "Defender",
+  "tier": "T9",
+  "name": "패턴 시리즈 : 31 헬멧",
+  "stat": {
+   "hp": 32318,
+   "atk": 2155,
+   "def": 0
+  }
+ },
+ "3121001": {
+  "part": "head",
+  "class": "Defender",
+  "tier": "T10",
+  "name": "패턴 99 헬멧",
+  "stat": {
+   "hp": 60111,
+   "atk": 4010,
+   "def": 0
+  }
+ },
+ "3130101": {
+  "part": "head",
+  "class": "Supporter",
+  "tier": "T1",
+  "name": "케블라 고글",
+  "stat": {
+   "hp": 600,
+   "atk": 55,
+   "def": 0
+  }
+ },
+ "3130201": {
+  "part": "head",
+  "class": "Supporter",
+  "tier": "T2",
+  "name": "세라믹 고글",
+  "stat": {
+   "hp": 786,
+   "atk": 72,
+   "def": 0
+  }
+ },
+ "3130301": {
+  "part": "head",
+  "class": "Supporter",
+  "tier": "T3",
+  "name": "레어 메탈 고글",
+  "stat": {
+   "hp": 1030,
+   "atk": 95,
+   "def": 0
+  }
+ },
+ "3130401": {
+  "part": "head",
+  "class": "Supporter",
+  "tier": "T4",
+  "name": "레어 메탈 고글+",
+  "stat": {
+   "hp": 1690,
+   "atk": 155,
+   "def": 0
+  }
+ },
+ "3130501": {
+  "part": "head",
+  "class": "Supporter",
+  "tier": "T5",
+  "name": "갓데시움 고글",
+  "stat": {
+   "hp": 2772,
+   "atk": 254,
+   "def": 0
+  }
+ },
+ "3130601": {
+  "part": "head",
+  "class": "Supporter",
+  "tier": "T6",
+  "name": "갓데시움 고글+",
+  "stat": {
+   "hp": 4852,
+   "atk": 445,
+   "def": 0
+  }
+ },
+ "3130701": {
+  "part": "head",
+  "class": "Supporter",
+  "tier": "T7",
+  "name": "노른 코드 고글",
+  "stat": {
+   "hp": 8492,
+   "atk": 779,
+   "def": 0
+  }
+ },
+ "3130801": {
+  "part": "head",
+  "class": "Supporter",
+  "tier": "T8",
+  "name": "노른 코드 고글+",
+  "stat": {
+   "hp": 15796,
+   "atk": 1449,
+   "def": 0
+  }
+ },
+ "3130901": {
+  "part": "head",
+  "class": "Supporter",
+  "tier": "T9",
+  "name": "코드 넘버 : IX 고글",
+  "stat": {
+   "hp": 29380,
+   "atk": 2694,
+   "def": 0
+  }
+ },
+ "3131001": {
+  "part": "head",
+  "class": "Supporter",
+  "tier": "T10",
+  "name": "코드 XXX 고글",
+  "stat": {
+   "hp": 54646,
+   "atk": 5012,
+   "def": 0
+  }
+ },
+ "3200901": {
+  "part": "torso",
+  "class": "All",
+  "tier": "T9",
+  "name": "TEST용 베스트",
+  "stat": {
+   "hp": 99999999,
+   "atk": 0,
+   "def": 0
+  }
+ },
+ "3210101": {
+  "part": "torso",
+  "class": "Attacker",
+  "tier": "T1",
+  "name": "케블라 베스트",
+  "stat": {
+   "hp": 1755,
+   "atk": 12,
+   "def": 0
+  }
+ },
+ "3210201": {
+  "part": "torso",
+  "class": "Attacker",
+  "tier": "T2",
+  "name": "세라믹 베스트",
+  "stat": {
+   "hp": 2300,
+   "atk": 16,
+   "def": 0
+  }
+ },
+ "3210301": {
+  "part": "torso",
+  "class": "Attacker",
+  "tier": "T3",
+  "name": "레어 메탈 베스트",
+  "stat": {
+   "hp": 3013,
+   "atk": 20,
+   "def": 0
+  }
+ },
+ "3210401": {
+  "part": "torso",
+  "class": "Attacker",
+  "tier": "T4",
+  "name": "레어 메탈 베스트+",
+  "stat": {
+   "hp": 4944,
+   "atk": 34,
+   "def": 0
+  }
+ },
+ "3210501": {
+  "part": "torso",
+  "class": "Attacker",
+  "tier": "T5",
+  "name": "갓데시움 베스트",
+  "stat": {
+   "hp": 8108,
+   "atk": 55,
+   "def": 0
+  }
+ },
+ "3210601": {
+  "part": "torso",
+  "class": "Attacker",
+  "tier": "T6",
+  "name": "갓데시움 베스트+",
+  "stat": {
+   "hp": 14192,
+   "atk": 97,
+   "def": 0
+  }
+ },
+ "3210701": {
+  "part": "torso",
+  "class": "Attacker",
+  "tier": "T7",
+  "name": "티탄 매터 베스트",
+  "stat": {
+   "hp": 24839,
+   "atk": 170,
+   "def": 0
+  }
+ },
+ "3210801": {
+  "part": "torso",
+  "class": "Attacker",
+  "tier": "T8",
+  "name": "티탄 매터 베스트+",
+  "stat": {
+   "hp": 46203,
+   "atk": 316,
+   "def": 0
+  }
+ },
+ "3210901": {
+  "part": "torso",
+  "class": "Attacker",
+  "tier": "T9",
+  "name": "매터 타입 : α 베스트",
+  "stat": {
+   "hp": 85937,
+   "atk": 588,
+   "def": 0
+  }
+ },
+ "3211001": {
+  "part": "torso",
+  "class": "Attacker",
+  "tier": "T10",
+  "name": "ν 매터 베스트",
+  "stat": {
+   "hp": 159840,
+   "atk": 1093,
+   "def": 0
+  }
+ },
+ "3220101": {
+  "part": "torso",
+  "class": "Defender",
+  "tier": "T1",
+  "name": "케블라 프로텍터",
+  "stat": {
+   "hp": 2145,
+   "atk": 8,
+   "def": 0
+  }
+ },
+ "3220201": {
+  "part": "torso",
+  "class": "Defender",
+  "tier": "T2",
+  "name": "세라믹 프로텍터",
+  "stat": {
+   "hp": 2811,
+   "atk": 10,
+   "def": 0
+  }
+ },
+ "3220301": {
+  "part": "torso",
+  "class": "Defender",
+  "tier": "T3",
+  "name": "레어 메탈 프로텍터",
+  "stat": {
+   "hp": 3683,
+   "atk": 14,
+   "def": 0
+  }
+ },
+ "3220401": {
+  "part": "torso",
+  "class": "Defender",
+  "tier": "T4",
+  "name": "레어 메탈 프로텍터+",
+  "stat": {
+   "hp": 6042,
+   "atk": 22,
+   "def": 0
+  }
+ },
+ "3220501": {
+  "part": "torso",
+  "class": "Defender",
+  "tier": "T5",
+  "name": "갓데시움 프로텍터",
+  "stat": {
+   "hp": 9910,
+   "atk": 37,
+   "def": 0
+  }
+ },
+ "3220601": {
+  "part": "torso",
+  "class": "Defender",
+  "tier": "T6",
+  "name": "갓데시움 프로텍터+",
+  "stat": {
+   "hp": 17346,
+   "atk": 65,
+   "def": 0
+  }
+ },
+ "3220701": {
+  "part": "torso",
+  "class": "Defender",
+  "tier": "T7",
+  "name": "아틀라스 패턴 프로텍터",
+  "stat": {
+   "hp": 30359,
+   "atk": 114,
+   "def": 0
+  }
+ },
+ "3220801": {
+  "part": "torso",
+  "class": "Defender",
+  "tier": "T8",
+  "name": "아틀라스 패턴 프로텍터+",
+  "stat": {
+   "hp": 56471,
+   "atk": 210,
+   "def": 0
+  }
+ },
+ "3220901": {
+  "part": "torso",
+  "class": "Defender",
+  "tier": "T9",
+  "name": "패턴 시리즈 : 31 프로텍터",
+  "stat": {
+   "hp": 105034,
+   "atk": 392,
+   "def": 0
+  }
+ },
+ "3221001": {
+  "part": "torso",
+  "class": "Defender",
+  "tier": "T10",
+  "name": "패턴 99 프로텍터",
+  "stat": {
+   "hp": 195360,
+   "atk": 729,
+   "def": 0
+  }
+ },
+ "3230101": {
+  "part": "torso",
+  "class": "Supporter",
+  "tier": "T1",
+  "name": "케블라 자켓",
+  "stat": {
+   "hp": 1950,
+   "atk": 10,
+   "def": 0
+  }
+ },
+ "3230201": {
+  "part": "torso",
+  "class": "Supporter",
+  "tier": "T2",
+  "name": "세라믹 자켓",
+  "stat": {
+   "hp": 2555,
+   "atk": 13,
+   "def": 0
+  }
+ },
+ "3230301": {
+  "part": "torso",
+  "class": "Supporter",
+  "tier": "T3",
+  "name": "레어 메탈 자켓",
+  "stat": {
+   "hp": 3348,
+   "atk": 17,
+   "def": 0
+  }
+ },
+ "3230401": {
+  "part": "torso",
+  "class": "Supporter",
+  "tier": "T4",
+  "name": "레어 메탈 자켓+",
+  "stat": {
+   "hp": 5493,
+   "atk": 28,
+   "def": 0
+  }
+ },
+ "3230501": {
+  "part": "torso",
+  "class": "Supporter",
+  "tier": "T5",
+  "name": "갓데시움 자켓",
+  "stat": {
+   "hp": 9009,
+   "atk": 46,
+   "def": 0
+  }
+ },
+ "3230601": {
+  "part": "torso",
+  "class": "Supporter",
+  "tier": "T6",
+  "name": "갓데시움 자켓+",
+  "stat": {
+   "hp": 15769,
+   "atk": 81,
+   "def": 0
+  }
+ },
+ "3230701": {
+  "part": "torso",
+  "class": "Supporter",
+  "tier": "T7",
+  "name": "노른 코드 자켓",
+  "stat": {
+   "hp": 27599,
+   "atk": 142,
+   "def": 0
+  }
+ },
+ "3230801": {
+  "part": "torso",
+  "class": "Supporter",
+  "tier": "T8",
+  "name": "노른 코드 자켓+",
+  "stat": {
+   "hp": 51337,
+   "atk": 263,
+   "def": 0
+  }
+ },
+ "3230901": {
+  "part": "torso",
+  "class": "Supporter",
+  "tier": "T9",
+  "name": "코드 넘버 : IX 자켓",
+  "stat": {
+   "hp": 95485,
+   "atk": 490,
+   "def": 0
+  }
+ },
+ "3231001": {
+  "part": "torso",
+  "class": "Supporter",
+  "tier": "T10",
+  "name": "코드 XXX 자켓",
+  "stat": {
+   "hp": 177600,
+   "atk": 911,
+   "def": 0
+  }
+ },
+ "3300901": {
+  "part": "arm",
+  "class": "All",
+  "tier": "T9",
+  "name": "TEST용 암가드",
+  "stat": {
+   "hp": 0,
+   "atk": 0,
+   "def": 999999
+  }
+ },
+ "3310101": {
+  "part": "arm",
+  "class": "Attacker",
+  "tier": "T1",
+  "name": "케블라 암가드",
+  "stat": {
+   "hp": 0,
+   "atk": 42,
+   "def": 7
+  }
+ },
+ "3310201": {
+  "part": "arm",
+  "class": "Attacker",
+  "tier": "T2",
+  "name": "세라믹 암가드",
+  "stat": {
+   "hp": 0,
+   "atk": 55,
+   "def": 9
+  }
+ },
+ "3310301": {
+  "part": "arm",
+  "class": "Attacker",
+  "tier": "T3",
+  "name": "레어 메탈 암가드",
+  "stat": {
+   "hp": 0,
+   "atk": 72,
+   "def": 13
+  }
+ },
+ "3310401": {
+  "part": "arm",
+  "class": "Attacker",
+  "tier": "T4",
+  "name": "레어 메탈 암가드+",
+  "stat": {
+   "hp": 0,
+   "atk": 119,
+   "def": 20
+  }
+ },
+ "3310501": {
+  "part": "arm",
+  "class": "Attacker",
+  "tier": "T5",
+  "name": "갓데시움 암가드",
+  "stat": {
+   "hp": 0,
+   "atk": 194,
+   "def": 33
+  }
+ },
+ "3310601": {
+  "part": "arm",
+  "class": "Attacker",
+  "tier": "T6",
+  "name": "갓데시움 암가드+",
+  "stat": {
+   "hp": 0,
+   "atk": 340,
+   "def": 58
+  }
+ },
+ "3310701": {
+  "part": "arm",
+  "class": "Attacker",
+  "tier": "T7",
+  "name": "티탄 매터 암가드",
+  "stat": {
+   "hp": 0,
+   "atk": 595,
+   "def": 102
+  }
+ },
+ "3310801": {
+  "part": "arm",
+  "class": "Attacker",
+  "tier": "T8",
+  "name": "티탄 매터 암가드+",
+  "stat": {
+   "hp": 0,
+   "atk": 1106,
+   "def": 189
+  }
+ },
+ "3310901": {
+  "part": "arm",
+  "class": "Attacker",
+  "tier": "T9",
+  "name": "매터 타입 : α 암가드",
+  "stat": {
+   "hp": 0,
+   "atk": 2058,
+   "def": 352
+  }
+ },
+ "3311001": {
+  "part": "arm",
+  "class": "Attacker",
+  "tier": "T10",
+  "name": "ν 매터 암가드",
+  "stat": {
+   "hp": 0,
+   "atk": 3827,
+   "def": 654
+  }
+ },
+ "3320101": {
+  "part": "arm",
+  "class": "Defender",
+  "tier": "T1",
+  "name": "케블라 건틀렛",
+  "stat": {
+   "hp": 0,
+   "atk": 28,
+   "def": 9
+  }
+ },
+ "3320201": {
+  "part": "arm",
+  "class": "Defender",
+  "tier": "T2",
+  "name": "세라믹 건틀렛",
+  "stat": {
+   "hp": 0,
+   "atk": 37,
+   "def": 11
+  }
+ },
+ "3320301": {
+  "part": "arm",
+  "class": "Defender",
+  "tier": "T3",
+  "name": "레어 메탈 건틀렛",
+  "stat": {
+   "hp": 0,
+   "atk": 48,
+   "def": 15
+  }
+ },
+ "3320401": {
+  "part": "arm",
+  "class": "Defender",
+  "tier": "T4",
+  "name": "레어 메탈 건틀렛+",
+  "stat": {
+   "hp": 0,
+   "atk": 79,
+   "def": 24
+  }
+ },
+ "3320501": {
+  "part": "arm",
+  "class": "Defender",
+  "tier": "T5",
+  "name": "갓데시움 건틀렛",
+  "stat": {
+   "hp": 0,
+   "atk": 130,
+   "def": 41
+  }
+ },
+ "3320601": {
+  "part": "arm",
+  "class": "Defender",
+  "tier": "T6",
+  "name": "갓데시움 건틀렛+",
+  "stat": {
+   "hp": 0,
+   "atk": 226,
+   "def": 70
+  }
+ },
+ "3320701": {
+  "part": "arm",
+  "class": "Defender",
+  "tier": "T7",
+  "name": "아틀라스 패턴 건틀렛",
+  "stat": {
+   "hp": 0,
+   "atk": 397,
+   "def": 124
+  }
+ },
+ "3320801": {
+  "part": "arm",
+  "class": "Defender",
+  "tier": "T8",
+  "name": "아틀라스 패턴 건틀렛+",
+  "stat": {
+   "hp": 0,
+   "atk": 738,
+   "def": 231
+  }
+ },
+ "3320901": {
+  "part": "arm",
+  "class": "Defender",
+  "tier": "T9",
+  "name": "패턴 시리즈 : 31 건틀렛",
+  "stat": {
+   "hp": 0,
+   "atk": 1372,
+   "def": 430
+  }
+ },
+ "3321001": {
+  "part": "arm",
+  "class": "Defender",
+  "tier": "T10",
+  "name": "패턴 99 건틀렛",
+  "stat": {
+   "hp": 0,
+   "atk": 2551,
+   "def": 800
+  }
+ },
+ "3330101": {
+  "part": "arm",
+  "class": "Supporter",
+  "tier": "T1",
+  "name": "케블라 글러브",
+  "stat": {
+   "hp": 0,
+   "atk": 35,
+   "def": 8
+  }
+ },
+ "3330201": {
+  "part": "arm",
+  "class": "Supporter",
+  "tier": "T2",
+  "name": "세라믹 글러브",
+  "stat": {
+   "hp": 0,
+   "atk": 46,
+   "def": 10
+  }
+ },
+ "3330301": {
+  "part": "arm",
+  "class": "Supporter",
+  "tier": "T3",
+  "name": "레어 메탈 글러브",
+  "stat": {
+   "hp": 0,
+   "atk": 60,
+   "def": 14
+  }
+ },
+ "3330401": {
+  "part": "arm",
+  "class": "Supporter",
+  "tier": "T4",
+  "name": "레어 메탈 글러브+",
+  "stat": {
+   "hp": 0,
+   "atk": 99,
+   "def": 22
+  }
+ },
+ "3330501": {
+  "part": "arm",
+  "class": "Supporter",
+  "tier": "T5",
+  "name": "갓데시움 글러브",
+  "stat": {
+   "hp": 0,
+   "atk": 162,
+   "def": 37
+  }
+ },
+ "3330601": {
+  "part": "arm",
+  "class": "Supporter",
+  "tier": "T6",
+  "name": "갓데시움 글러브+",
+  "stat": {
+   "hp": 0,
+   "atk": 283,
+   "def": 64
+  }
+ },
+ "3330701": {
+  "part": "arm",
+  "class": "Supporter",
+  "tier": "T7",
+  "name": "노른 코드 글러브",
+  "stat": {
+   "hp": 0,
+   "atk": 496,
+   "def": 113
+  }
+ },
+ "3330801": {
+  "part": "arm",
+  "class": "Supporter",
+  "tier": "T8",
+  "name": "노른 코드 글러브+",
+  "stat": {
+   "hp": 0,
+   "atk": 922,
+   "def": 210
+  }
+ },
+ "3330901": {
+  "part": "arm",
+  "class": "Supporter",
+  "tier": "T9",
+  "name": "코드 넘버 : IX 글러브",
+  "stat": {
+   "hp": 0,
+   "atk": 1715,
+   "def": 391
+  }
+ },
+ "3331001": {
+  "part": "arm",
+  "class": "Supporter",
+  "tier": "T10",
+  "name": "코드 XXX 글러브",
+  "stat": {
+   "hp": 0,
+   "atk": 3189,
+   "def": 727
+  }
+ },
+ "3400901": {
+  "part": "leg",
+  "class": "All",
+  "tier": "T9",
+  "name": "TEST용 부츠",
+  "stat": {
+   "hp": 99999999,
+   "atk": 0,
+   "def": 999999
+  }
+ },
+ "3410101": {
+  "part": "leg",
+  "class": "Attacker",
+  "tier": "T1",
+  "name": "케블라 부츠",
+  "stat": {
+   "hp": 405,
+   "atk": 0,
+   "def": 11
+  }
+ },
+ "3410201": {
+  "part": "leg",
+  "class": "Attacker",
+  "tier": "T2",
+  "name": "세라믹 부츠",
+  "stat": {
+   "hp": 531,
+   "atk": 0,
+   "def": 14
+  }
+ },
+ "3410301": {
+  "part": "leg",
+  "class": "Attacker",
+  "tier": "T3",
+  "name": "레어 메탈 부츠",
+  "stat": {
+   "hp": 696,
+   "atk": 0,
+   "def": 18
+  }
+ },
+ "3410401": {
+  "part": "leg",
+  "class": "Attacker",
+  "tier": "T4",
+  "name": "레어 메탈 부츠+",
+  "stat": {
+   "hp": 1141,
+   "atk": 0,
+   "def": 31
+  }
+ },
+ "3410501": {
+  "part": "leg",
+  "class": "Attacker",
+  "tier": "T5",
+  "name": "갓데시움 부츠",
+  "stat": {
+   "hp": 1871,
+   "atk": 0,
+   "def": 50
+  }
+ },
+ "3410601": {
+  "part": "leg",
+  "class": "Attacker",
+  "tier": "T6",
+  "name": "갓데시움 부츠+",
+  "stat": {
+   "hp": 3275,
+   "atk": 0,
+   "def": 87
+  }
+ },
+ "3410701": {
+  "part": "leg",
+  "class": "Attacker",
+  "tier": "T7",
+  "name": "티탄 매터 부츠",
+  "stat": {
+   "hp": 5732,
+   "atk": 0,
+   "def": 152
+  }
+ },
+ "3410801": {
+  "part": "leg",
+  "class": "Attacker",
+  "tier": "T8",
+  "name": "티탄 매터 부츠+",
+  "stat": {
+   "hp": 10662,
+   "atk": 0,
+   "def": 284
+  }
+ },
+ "3410901": {
+  "part": "leg",
+  "class": "Attacker",
+  "tier": "T9",
+  "name": "매터 타입 : α 부츠",
+  "stat": {
+   "hp": 19832,
+   "atk": 0,
+   "def": 527
+  }
+ },
+ "3411001": {
+  "part": "leg",
+  "class": "Attacker",
+  "tier": "T10",
+  "name": "ν 매터 부츠",
+  "stat": {
+   "hp": 36887,
+   "atk": 0,
+   "def": 981
+  }
+ },
+ "3420101": {
+  "part": "leg",
+  "class": "Defender",
+  "tier": "T1",
+  "name": "케블라 게이터",
+  "stat": {
+   "hp": 495,
+   "atk": 0,
+   "def": 13
+  }
+ },
+ "3420201": {
+  "part": "leg",
+  "class": "Defender",
+  "tier": "T2",
+  "name": "세라믹 게이터",
+  "stat": {
+   "hp": 649,
+   "atk": 0,
+   "def": 18
+  }
+ },
+ "3420301": {
+  "part": "leg",
+  "class": "Defender",
+  "tier": "T3",
+  "name": "레어 메탈 게이터",
+  "stat": {
+   "hp": 850,
+   "atk": 0,
+   "def": 22
+  }
+ },
+ "3420401": {
+  "part": "leg",
+  "class": "Defender",
+  "tier": "T4",
+  "name": "레어 메탈 게이터+",
+  "stat": {
+   "hp": 1395,
+   "atk": 0,
+   "def": 37
+  }
+ },
+ "3420501": {
+  "part": "leg",
+  "class": "Defender",
+  "tier": "T5",
+  "name": "갓데시움 게이터",
+  "stat": {
+   "hp": 2287,
+   "atk": 0,
+   "def": 61
+  }
+ },
+ "3420601": {
+  "part": "leg",
+  "class": "Defender",
+  "tier": "T6",
+  "name": "갓데시움 게이터+",
+  "stat": {
+   "hp": 4003,
+   "atk": 0,
+   "def": 107
+  }
+ },
+ "3420701": {
+  "part": "leg",
+  "class": "Defender",
+  "tier": "T7",
+  "name": "아틀라스 패턴 게이터",
+  "stat": {
+   "hp": 7006,
+   "atk": 0,
+   "def": 186
+  }
+ },
+ "3420801": {
+  "part": "leg",
+  "class": "Defender",
+  "tier": "T8",
+  "name": "아틀라스 패턴 게이터+",
+  "stat": {
+   "hp": 13032,
+   "atk": 0,
+   "def": 347
+  }
+ },
+ "3420901": {
+  "part": "leg",
+  "class": "Defender",
+  "tier": "T9",
+  "name": "패턴 시리즈 : 31 게이터",
+  "stat": {
+   "hp": 24239,
+   "atk": 0,
+   "def": 645
+  }
+ },
+ "3421001": {
+  "part": "leg",
+  "class": "Defender",
+  "tier": "T10",
+  "name": "패턴 99 게이터",
+  "stat": {
+   "hp": 45084,
+   "atk": 0,
+   "def": 1199
+  }
+ },
+ "3430101": {
+  "part": "leg",
+  "class": "Supporter",
+  "tier": "T1",
+  "name": "케블라 슈즈",
+  "stat": {
+   "hp": 450,
+   "atk": 0,
+   "def": 12
+  }
+ },
+ "3430201": {
+  "part": "leg",
+  "class": "Supporter",
+  "tier": "T2",
+  "name": "세라믹 슈즈",
+  "stat": {
+   "hp": 590,
+   "atk": 0,
+   "def": 16
+  }
+ },
+ "3430301": {
+  "part": "leg",
+  "class": "Supporter",
+  "tier": "T3",
+  "name": "레어 메탈 슈즈",
+  "stat": {
+   "hp": 773,
+   "atk": 0,
+   "def": 20
+  }
+ },
+ "3430401": {
+  "part": "leg",
+  "class": "Supporter",
+  "tier": "T4",
+  "name": "레어 메탈 슈즈+",
+  "stat": {
+   "hp": 1268,
+   "atk": 0,
+   "def": 34
+  }
+ },
+ "3430501": {
+  "part": "leg",
+  "class": "Supporter",
+  "tier": "T5",
+  "name": "갓데시움 슈즈",
+  "stat": {
+   "hp": 2079,
+   "atk": 0,
+   "def": 55
+  }
+ },
+ "3430601": {
+  "part": "leg",
+  "class": "Supporter",
+  "tier": "T6",
+  "name": "갓데시움 슈즈+",
+  "stat": {
+   "hp": 3639,
+   "atk": 0,
+   "def": 97
+  }
+ },
+ "3430701": {
+  "part": "leg",
+  "class": "Supporter",
+  "tier": "T7",
+  "name": "노른 코드 슈즈",
+  "stat": {
+   "hp": 6369,
+   "atk": 0,
+   "def": 169
+  }
+ },
+ "3430801": {
+  "part": "leg",
+  "class": "Supporter",
+  "tier": "T8",
+  "name": "노른 코드 슈즈+",
+  "stat": {
+   "hp": 11847,
+   "atk": 0,
+   "def": 315
+  }
+ },
+ "3430901": {
+  "part": "leg",
+  "class": "Supporter",
+  "tier": "T9",
+  "name": "코드 넘버 : IX 슈즈",
+  "stat": {
+   "hp": 22035,
+   "atk": 0,
+   "def": 586
+  }
+ },
+ "3431001": {
+  "part": "leg",
+  "class": "Supporter",
+  "tier": "T10",
+  "name": "코드 XXX 슈즈",
+  "stat": {
+   "hp": 40985,
+   "atk": 0,
+   "def": 1090
+  }
+ }
+}

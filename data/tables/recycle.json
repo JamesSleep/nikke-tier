@@ -1,0 +1,83 @@
+{
+ "1001": {
+  "type": "Personal",
+  "subType": "Personal",
+  "perLevel": {
+   "hp": 450,
+   "atk": 0,
+   "def": 0
+  }
+ },
+ "1101": {
+  "type": "Class",
+  "subType": "Attacker",
+  "perLevel": {
+   "hp": 750,
+   "atk": 0,
+   "def": 5
+  }
+ },
+ "1102": {
+  "type": "Class",
+  "subType": "Defender",
+  "perLevel": {
+   "hp": 750,
+   "atk": 0,
+   "def": 5
+  }
+ },
+ "1103": {
+  "type": "Class",
+  "subType": "Supporter",
+  "perLevel": {
+   "hp": 750,
+   "atk": 0,
+   "def": 5
+  }
+ },
+ "1201": {
+  "type": "Corporation",
+  "subType": "ELYSION",
+  "perLevel": {
+   "hp": 0,
+   "atk": 25,
+   "def": 5
+  }
+ },
+ "1202": {
+  "type": "Corporation",
+  "subType": "MISSILIS",
+  "perLevel": {
+   "hp": 0,
+   "atk": 25,
+   "def": 5
+  }
+ },
+ "1203": {
+  "type": "Corporation",
+  "subType": "TETRA",
+  "perLevel": {
+   "hp": 0,
+   "atk": 25,
+   "def": 5
+  }
+ },
+ "1204": {
+  "type": "Corporation",
+  "subType": "PILGRIM",
+  "perLevel": {
+   "hp": 0,
+   "atk": 25,
+   "def": 5
+  }
+ },
+ "1205": {
+  "type": "Corporation",
+  "subType": "ABNORMAL",
+  "perLevel": {
+   "hp": 0,
+   "atk": 25,
+   "def": 5
+  }
+ }
+}
