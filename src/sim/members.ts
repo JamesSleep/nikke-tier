@@ -32,7 +32,8 @@ export function memberFromAccount(n: AccountNikke, t: Tables, cube: { tid: numbe
   if (ol['크리 확률']) mods.push({ stat: '크리티컬 확률', pct: ol['크리 확률'], source: 'OL 크리 확률' });
   if (ol['차지 대미지']) mods.push({ stat: '차지 대미지 증가', pct: ol['차지 대미지'], source: 'OL 차지 대미지 (A12)' });
   if (ol['차지 속도']) cycle.push({ stat: '차지 속도', pct: ol['차지 속도'], source: 'OL 차지 속도' });
-  if (ol['최대 장탄']) cycle.push({ stat: '최대 장탄 수', pct: ol['최대 장탄'], source: 'OL 최대 장탄' });
+  // 최대 장탄은 줄마다 따로 반올림 (squad.ts A5) → 줄별로 넣음
+  for (const v of n.olValues['최대 장탄'] ?? []) cycle.push({ stat: '최대 장탄 수', pct: v, source: 'OL 최대 장탄' });
   // 방어력·명중률: 딜 무관 / 명중(보류)
 
   // 큐브 스킬
@@ -69,5 +70,5 @@ export function memberFromAccount(n: AccountNikke, t: Tables, cube: { tid: numbe
     else throw new Error(`${ch.name}: 소장품 스킬 "${sk.text.slice(0, 30)}" 해석 규칙 없음`);
   }
 
-  return { id: n.id, displayAtk: stats.total.atk, skillLevels: n.skillLevels, mods, cycle };
+  return { id: n.id, displayAtk: stats.total.atk, displayDef: stats.total.def, skillLevels: n.skillLevels, mods, cycle };
 }

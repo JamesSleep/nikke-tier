@@ -6,7 +6,7 @@ import { MVP } from '../data/mvp.ts';
 import { simulateSquad, type MemberInput, type SimOptions } from './squad.ts';
 
 const ALL10 = { skill1: 10, skill2: 10, ulti: 10 };
-const member = (id: number, over: Partial<MemberInput> = {}): MemberInput => ({ id, displayAtk: 200_000, skillLevels: ALL10, mods: [], cycle: [], ...over });
+const member = (id: number, over: Partial<MemberInput> = {}): MemberInput => ({ id, displayAtk: 200_000, displayDef: 30_000, skillLevels: ALL10, mods: [], cycle: [], ...over });
 const MAID = () => [
   member(MVP.리틀머메이드),
   member(MVP.마스트),
@@ -143,4 +143,75 @@ test('리버 버스트 925%는 풀버스트 시작 뒤 (풀버스트 보너스·
   const fb = r.bursts.find((b) => b.users.includes(MVP.리버렐리오))!;
   const hit = r.hits.find((h) => h.who === MVP.리버렐리오 && h.kind === '버스트')!;
   assert.ok(Math.abs(hit.t - fb.start) < 1e-9, `${hit.t} vs FB ${fb.start}`);
+});
+
+// ── 블라인드 1차 스쿼드 메커니즘 (11-29) ──
+const BLIND = () => [member(MVP.아니스스타), member(MVP.나유타), member(MVP.크라운), member(MVP.신살), member(MVP.흑영)];
+
+test('아니스 나만의 별: 다른 B1 없으면 전투 시작·FB 종료마다 버스트 쿨 7.48초 ▼ (여러 시점 + 아군 버스트 단계 조건)', () => {
+  const r = simulateSquad(BLIND(), { ...OPT, enemyElement: '작열', burstStepSeconds: 0.5 });
+  const cd = r.events.filter((e) => e.text.includes('버스트 쿨 7.48초 ▼ (아니스 : 스타)'));
+  assert.ok(Math.abs(cd[0]!.t) < 1e-9, '전투 시작');
+  const ends = r.events.filter((e) => /^FB\d+ 종료$/.test(e.text)).map((e) => e.t);
+  for (const t of ends) assert.ok(cd.some((e) => Math.abs(e.t - t) < 1e-9), `FB 종료 ${t}`);
+});
+
+test('B2 쿨이 같으면 슬롯 앞쪽이 매번 버스트 (나유타 2번 슬롯 → 크라운 미사용)', () => {
+  const r = simulateSquad(BLIND(), { ...OPT, enemyElement: '작열', burstStepSeconds: 0.5 });
+  assert.ok(r.bursts.every((b) => b.users[1] === MVP.나유타));
+});
+
+test('나유타 기억 연소: 무기 변경(차지 1.8초) 중 발사 간격 1.8초, 장탄 안 줄어듦, 풀차지 스킬 발동 (A17)', () => {
+  const r = simulateSquad(BLIND(), { ...OPT, enemyElement: '작열', burstStepSeconds: 0.5 });
+  const ev = r.events.find((e) => e.text.startsWith('나유타 무기 변경'))!;
+  const shots = r.hits.filter((h) => h.who === MVP.나유타 && h.kind === '평타' && h.t > ev.t && h.t <= ev.t + 10).map((h) => h.t);
+  assert.ok(shots.length >= 4 && shots.length <= 6, `${shots.length}발`);
+  for (let i = 1; i < shots.length; i++) assert.ok(Math.abs(shots[i]! - shots[i - 1]! - 1.8) < 0.02, `간격 ${shots[i]! - shots[i - 1]!}`);
+  const skills = r.hits.filter((h) => h.who === MVP.나유타 && h.kind === '스킬' && h.t > ev.t && h.t <= ev.t + 10);
+  assert.equal(skills.length, shots.length * 2, '풀차지마다 150% + 380.46%');
+});
+
+test('아니스 슈팅 스타: 버스트 후 10초 동안 0.25초마다 = 40히트', () => {
+  const r = simulateSquad(BLIND(), { ...OPT, enemyElement: '작열', burstStepSeconds: 0.5, seconds: 30 });
+  const first = r.bursts[0]!;
+  const n = r.hits.filter((h) => h.who === MVP.아니스스타 && h.kind === '버스트' && h.t > first.start - 2 && h.t < first.start + 12).length;
+  assert.equal(n, 40);
+});
+
+test('블라인드 스쿼드: B3 신살·흑영 교대', () => {
+  const r = simulateSquad(BLIND(), { ...OPT, enemyElement: '작열', burstStepSeconds: 0.5, seconds: 40 });
+  assert.ok(r.bursts.length >= 2);
+  const users = r.bursts.map((b) => b.users);
+  assert.ok(users[0]!.includes(MVP.신살) !== users[1]!.includes(MVP.신살), 'B3 교대');
+});
+
+test('크라운 릴렉스: 43발마다 1중첩, 20중첩이면 해제 + 회복 → 회복 효과 적용 공대 (A18)', () => {
+  // 크라운 혼자: 860발 쏘면 회복 1번
+  const r = simulateSquad([member(MVP.크라운)], { ...OPT, seconds: 60 });
+  const shots = r.byNikke.get(MVP.크라운)!.shots;
+  assert.ok(shots > 860, `${shots}발`);
+  const per = (from: number, to: number) => {
+    const hs = r.hits.filter((h) => h.kind === '평타' && h.t >= from && h.t < to);
+    return hs.reduce((a, h) => a + h.damage, 0) / hs.length;
+  };
+  const t860 = r.hits.filter((h) => h.kind === '평타')[859]!.t;
+  assert.ok(per(t860 + 0.1, t860 + 6) > per(t860 - 6, t860 - 0.1) * 1.15, '회복 후 공대 20.99% 없음');
+});
+
+test('장탄 줄별 반올림: 아니스 6 + 반올림(6×40.17%) + 반올림(6×52.5%) = 11발 (합계 반올림이면 12, 동하 실측 11)', () => {
+  const ol = [40.17, 52.5].map((pct) => ({ stat: '최대 장탄 수' as const, pct, source: 'OL' }));
+  const r = simulateSquad([member(MVP.아니스스타, { cycle: ol })], { ...OPT, seconds: 30 });
+  const t = r.hits.filter((h) => h.kind === '평타').map((h) => h.t);
+  assert.equal(t.findIndex((x, i) => i > 0 && x - t[i - 1]! > 1.5), 11);
+});
+
+test('버스트 2단계 대기 시간 초과 → 체인 리셋 (A19): 아니스 혼자면 버스트를 여러 번, 없으면 1번', () => {
+  const once = simulateSquad([member(MVP.아니스스타)], { ...OPT, burstStepSeconds: 0.5 });
+  const again = simulateSquad([member(MVP.아니스스타)], { ...OPT, burstStepSeconds: 0.5, burstStageTimeoutSeconds: 8 });
+  const n = (r: typeof once) => r.hits.filter((h) => h.kind === '버스트').length / 40;
+  assert.equal(n(once), 1);
+  assert.ok(n(again) >= 5, `${n(again)}회`);
+  // 1단계는 리셋 없음: 마스트 혼자 취기 1중첩만
+  const mast = simulateSquad([member(MVP.마스트)], { ...OPT, burstStageTimeoutSeconds: 8 });
+  assert.equal(mast.events.filter((e) => e.text.includes('취기')).length, 1);
 });

@@ -33,6 +33,8 @@ export interface AccountNikke {
   skillLevels: { skill1: number; skill2: number; ulti: number };
   /** OL 합계 %. 차지 속도·명중률은 양수 = 좋아짐 (응답은 차지 시간·탄 퍼짐 −%) */
   ol: Partial<Record<OlName, number>>;
+  /** OL 줄별 값 % (최대 장탄은 줄마다 따로 반올림 — 11-29 아니스 11발·흑영 FB 17발) */
+  olValues: Partial<Record<OlName, number[]>>;
   /** OL 줄 수 (P3 "유효 줄 수" 후보용) */
   olLines: number;
   /** 계산에 반영 못 한 것 (기업 라벨 등) — 이 니케 스탯은 근사 */
@@ -109,6 +111,7 @@ export function loadAccount(): Account {
 
     const equips: Growth['equips'] = [];
     const ol: AccountNikke['ol'] = {};
+    const olValues: AccountNikke['olValues'] = {};
     let olLines = 0;
     const warnings: string[] = [];
     for (const part of PARTS) {
@@ -130,6 +133,7 @@ export function loadAccount(): Account {
         // 차지 시간·탄 퍼짐은 응답이 음수(줄어듦) → 차지 속도·명중률 ▲로 뒤집음
         const v = (num(fx, 'function_value', ctx) / 100) * (type === 'StatChargeTime' || type === 'StatAccuracyCircle' ? -1 : 1);
         ol[name] = Math.round(((ol[name] ?? 0) + v) * 100) / 100;
+        (olValues[name] ??= []).push(v);
         olLines++;
       }
     }
@@ -151,6 +155,7 @@ export function loadAccount(): Account {
       },
       skillLevels: { skill1: num(r, 'skill1_lv', ctx), skill2: num(r, 'skill2_lv', ctx), ulti: num(r, 'ulti_skill_lv', ctx) },
       ol,
+      olValues,
       olLines,
       warnings,
     });

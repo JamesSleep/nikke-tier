@@ -20,9 +20,10 @@ export const ASSUMPTIONS = [
   'A2 발사 간격: UP(매 발 차지) = 차지 시간 + 0.43초 고정 — 흑영·앵커 혼자 3분에 맞춤 (11-29). JSON 필드(spot_first_delay + maintain_fire_stance)는 앵커 +17%로 기각',
   'A3 발사 간격: DOWN_Charge = max(차지 시간, 60 / rpm) (아니스 1.0초 = 실측)',
   'A4 차지 시간 = 기본 × (1 − 차지 속도 합), 0 밑으로 안 감. 재장전 시간 = 기본 ÷ (1 + 재장전 속도 합) — 11-29 메이드 스쿼드 실측으로 (1 − 합) 기각 (마스트 +73% → +10%)',
-  'A5 최대 장탄 = 반올림(기본 × (1 + 장탄 % 합)) — 앵커 6 × 1.2784 = 7.67 → 8발 (동하 확인 11-29). 탄환 충전 % = floor(최대 장탄 × %)',
+  'A5 최대 장탄 = 기본 + Σ 반올림(기본 × 출처별 %) — OL 줄마다 따로 (11-29 실측: 아니스 6+2+3=11, 앵커 6+2=8, 흑영 9+3=12, 흑영 FB 9+3+5=17). 탄환 충전 % = floor(최대 장탄 × %)',
   'A6 평타 코어 명중률 = MemberInput.coreHitPct (기본 100%, 훈련장 코어 상시). 크리는 기대값 (크리 확률 합, 최대 100%)',
   'A7 버스트 게이지: 평타 1발 = target 충전량 × (차지 무기면 풀차지 배율), 스킬 1히트 = 시전자 target 충전량. 풀버스트 중엔 안 참',
+  'A19 버스트 2·3단계 대기 시간 초과 → 체인 리셋 (burstStageTimeoutSeconds, 기본 없음)',
   'A8 버스트 1회 사용 → 다음 단계까지 burstStepSeconds (메이드 스쿼드 FB 시각 실측에 맞춰 0.5초, 연출 중에도 사격·버프 시간 흐름). 다음 단계 사용 가능 니케가 없으면 그 단계에서 대기',
   'A9 "주기" 트리거는 전투 시작 기준 N초마다',
   'A10 같은 출처(니케·효과 줄) 버프가 다시 걸리면 갱신 (중첩 아님)',
@@ -30,12 +31,15 @@ export const ASSUMPTIONS = [
   'A12 OL "차지 대미지" = 차지 항의 "차지 대미지 증가"(합산)',
   'A13 "시전자 기준 차지 속도 X%" (리버 차분한 수심) = 시전자 기본 차지 시간 × X% 만큼 대상 차지 시간 감소 (리버 1.5초 × 12.74% = 0.19초). 대상 선택에서 시전자 제외 — 동하 관측(흑영이 모든 FB에서 17발 소진) 11-29',
   'A15 B3(다음 단계 = 풀버스트) 버스트 스킬의 데미지는 풀버스트 시작 효과 다음에 들어감 (풀버스트 보너스·FB 시작 버프 적용) — 리버 925% 실측 52.5M 11-29. B1·B2 버스트 데미지는 미확인 → 즉시',
+  'A16 발사체 여부가 원문으로 안 정해지는 스킬(아니스 슈팅 스타)은 비발사체로 계산',
+  'A17 차지 무기로 바뀌는 무기 변경(나유타 기억 연소) 중 평타 = 매 발 풀차지, 간격 = 차지 시간, 코어 명중 100%',
+  'A18 상시 조건부 즉시 효과(크라운 릴렉스 최대 중첩 등)는 조건이 참이 되는 순간 1번 발동. 같은 트리거 안 줄들의 조건은 전부 먼저 판정한 뒤 순서대로 적용',
   'A14 허수아비 점프 중엔 전원 평타 안 나감 (차지·연사 진행분은 버리고 착지 후 다시 시작). 재장전·버프 시간은 계속 흐름',
 ] as const;
 
 // ── 입력 ────────────────────────────────────────────
 
-export type CycleStat = '차지 속도' | '최대 장탄 수' | '재장전 속도';
+export type CycleStat = '차지 속도' | '최대 장탄 수' | '재장전 속도' | '버스트 게이지 충전 속도';
 
 export interface MemberInput {
   id: number;
@@ -46,6 +50,8 @@ export interface MemberInput {
   mods: Mod[];
   /** 상시 사이클 효과 (OL·큐브 퀵 리로드·소장품 장탄) */
   cycle: { stat: CycleStat; pct: number; source: string }[];
+  /** 표시 방어력 — "자신보다 최종 방어력이 낮은 아군" 대상 선택용. 없으면 그 대상 선택 때 에러 */
+  displayDef?: number;
   /** 평타 코어 명중률 % (기본 100). 탄 퍼짐·보스 코어 크기 연구 전까지 혼자 3분 실측으로 역산 */
   coreHitPct?: number;
 }
@@ -56,6 +62,8 @@ export interface SimOptions {
   distance: number | null;
   /** 버스트 1회 사용 후 다음 단계(또는 풀버스트 시작)까지 걸리는 시간 (연출). 기본 0 (A8) */
   burstStepSeconds?: number;
+  /** 버스트 2·3단계에서 이 시간 동안 사용 가능 니케가 없으면 체인 리셋 (게이지 0부터). 없으면 계속 대기. 1단계는 리셋 없음 (마스트 혼자 취기 1 유지) */
+  burstStageTimeoutSeconds?: number;
   /** true면 버스트 연출 동안 전투 정지 (사격·재장전·버프·쿨·상태 시간 전부 밀림, 타이머만 흐름) */
   burstFreeze?: boolean;
   /** 허수아비 점프: at초부터 seconds 동안 사격 멈춤, 착지 후 거리 = distanceAfter (A14) */
@@ -99,7 +107,9 @@ export interface SimResult {
 
 interface ActiveBuff {
   key: string;
-  stat: ModStat | '공격력' | CycleStat;
+  stat: ModStat | '공격력' | CycleStat | '방어력';
+  /** 방어력 버프: 시전자 표시 방어력 비례면 고정 수치 */
+  flat?: number;
   mod: Mod | null;
   cyclePct: number;
   expiresAt: number;
@@ -140,6 +150,10 @@ interface Unit {
   stunnedUntil: number;
   shots: number;
   reloads: number;
+  /** 크리 명중 누적 (기대값 모드면 소수) — "크리티컬 명중 N회" 트리거 */
+  critHits: number;
+  /** 무기 변경 버스트 (신살 만개·나유타 기억 연소) */
+  weaponChange: { expiresAt: number; damagePct: number; chargeSeconds?: number; fullChargePct?: number } | null;
 }
 
 const SCHEMA_ID = (id: number) => new URL(`../../data/skills-draft/${id}.json`, import.meta.url);
@@ -214,6 +228,8 @@ export function simulateSquad(members: MemberInput[], opt: SimOptions): SimResul
       stunnedUntil: -Infinity,
       shots: 0,
       reloads: 0,
+      critHits: 0,
+      weaponChange: null,
     };
     return u;
   });
@@ -234,7 +250,30 @@ export function simulateSquad(members: MemberInput[], opt: SimOptions): SimResul
     return s;
   };
   const immune = (u: Unit, name: string) => (u.statuses.get(name) ?? -Infinity) > now.t;
-  const maxAmmo = (u: Unit) => Math.round(u.ch.weapon.maxAmmo * (1 + cycleSum(u, '최대 장탄 수') / 100)); // A5
+  const wc = (u: Unit) => (u.weaponChange && u.weaponChange.expiresAt > now.t ? u.weaponChange : null);
+  const baseChargeSeconds = (u: Unit) => wc(u)?.chargeSeconds ?? u.ch.weapon.chargeSeconds;
+  /** 무기 변경 반영한 캐릭 (데미지 공식 입력용) */
+  const effChar = (u: Unit): Character => {
+    const c = wc(u);
+    if (!c) return u.ch;
+    return {
+      ...u.ch,
+      weapon: {
+        ...u.ch.weapon,
+        damagePct: c.damagePct,
+        ...(c.chargeSeconds === undefined ? {} : { chargeSeconds: c.chargeSeconds }),
+        ...(c.fullChargePct === undefined ? {} : { fullChargePct: c.fullChargePct }),
+      },
+    };
+  };
+  const maxAmmo = (u: Unit) => {
+    // A5: 기본 + Σ 반올림(기본 × 출처별 %)
+    const base = u.ch.weapon.maxAmmo;
+    let n = base;
+    for (const c of u.input.cycle) if (c.stat === '최대 장탄 수') n += Math.round((base * c.pct) / 100);
+    for (const b of u.buffs) if (alive(b) && b.stat === '최대 장탄 수') n += Math.round((base * b.cyclePct) / 100);
+    return Math.max(1, n);
+  };
   const chargeTime = (u: Unit) => {
     const fixed = u.buffs.find((b) => alive(b) && b.key.endsWith('#fixCharge'));
     if (fixed) return fixed.cyclePct;
@@ -245,13 +284,14 @@ export function simulateSquad(members: MemberInput[], opt: SimOptions): SimResul
       minus = 0;
     }
     if (immune(u, '차지 속도 감소 효과 면역')) pct = Math.max(pct, 0);
-    return Math.max(0, u.ch.weapon.chargeSeconds * (1 - pct / 100) - minus);
+    return Math.max(0, baseChargeSeconds(u) * (1 - pct / 100) - minus);
   };
   const reloadTime = (u: Unit) => u.ch.weapon.reloadSeconds / (1 + Math.max(0, cycleSum(u, '재장전 속도')) / 100); // A4
-  const isCharge = (u: Unit) => u.ch.weapon.chargeSeconds > 0;
+  const isCharge = (u: Unit) => baseChargeSeconds(u) > 0;
   const shotInterval = (u: Unit): number => {
     const w = u.ch.weapon;
     const raw = w.timingRaw;
+    if (wc(u)?.chargeSeconds !== undefined) return chargeTime(u); // A17
     if (w.inputType === 'UP') return chargeTime(u) + UP_AFTER_FIRE_SECONDS; // A2
     if (w.inputType === 'DOWN_Charge') return Math.max(chargeTime(u), 60 / raw.rate_of_fire); // A3
     const rpm = Math.min(raw.end_rate_of_fire, raw.rate_of_fire + raw.rate_of_fire_change_pershot * u.rampShots); // A1
@@ -311,6 +351,11 @@ export function simulateSquad(members: MemberInput[], opt: SimOptions): SimResul
         return c.is === true; // 훈련장 허수아비 = 타겟 (05)
       case '대상 상태':
         return enemy.states.has(c.name);
+      case '아군 버스트 단계': {
+        const step = val(u, no, c.step);
+        const has = units.some((x) => (!c.excludeSelf || x !== u) && (x.ch.burst === `Step${step}` || x.ch.burst === 'AllStep'));
+        return has === c.exists;
+      }
       default:
         throw new Error(`${u.ch.name} ${no}번: 조건 "${c.if}" 미지원`);
     }
@@ -318,7 +363,7 @@ export function simulateSquad(members: MemberInput[], opt: SimOptions): SimResul
 
   const targetsOf = (u: Unit, t: Target, no: number): (Unit | 'enemy')[] => {
     if (t.scope === '자신') return [u];
-    if (t.scope === '적') return ['enemy'];
+    if (t.scope === '적') return ['enemy']; // 보스 1기 — 대상·전체·무작위·조준선 최근접 모두 같은 적
     switch (t.select) {
       case '전체':
         return units;
@@ -335,10 +380,26 @@ export function simulateSquad(members: MemberInput[], opt: SimOptions): SimResul
         };
         return [b3.reduce((a, b) => (fa(b) < fa(a) ? b : a))];
       }
+      case '직전 버스트 사용':
+        return units.filter((x) => lastChainUsers.includes(x.ch.id));
+      case '직전 버스트 미사용':
+        return units.filter((x) => !lastChainUsers.includes(x.ch.id));
+      case '자신과 자신보다 최종 방어력이 낮은': {
+        const mine = finalDef(u);
+        return units.filter((x) => x === u || finalDef(x) < mine);
+      }
       default:
-        throw new Error(`${u.ch.name} ${no}번: 대상 "${t.select}" 미지원`);
+        throw new Error(`${u.ch.name} ${no}번: 대상 미지원 ${JSON.stringify(t as unknown)}`);
     }
   };
+  const finalDef = (x: Unit) => {
+    if (x.input.displayDef === undefined) throw new Error(`${x.ch.name}: displayDef 없음 (최종 방어력 비교 대상 선택)`);
+    let pct = 0;
+    let flat = 0;
+    for (const b of x.buffs) if (alive(b) && b.stat === '방어력') b.flat !== undefined ? (flat += b.flat) : (pct += b.cyclePct);
+    return x.input.displayDef * (1 + pct / 100) + flat;
+  };
+  let lastChainUsers: number[] = [];
 
   const durationEnd = (u: Unit, line: SupportedLine) =>
     line.duration === undefined ? now.t : line.duration === '지속' ? Infinity : now.t + val(u, line.no, line.duration.seconds);
@@ -360,8 +421,26 @@ export function simulateSquad(members: MemberInput[], opt: SimOptions): SimResul
         holder.states.set(line.state.name, { name: line.state.name, stacks, max, harmful: line.state.harmful === true, expiresAt: end });
         if (line.state.harmful && tg !== 'enemy') log(now.t, `${tg.ch.name} ${line.state.name} ${stacks}중첩`);
       }
+      const name = line.state.name;
+      for (const tg of tgts) if (tg !== 'enemy') fire(tg, '효과 적용', (tr) => tr.on === '효과 적용' && tr.name === name);
     }
-    if (line.category === '딜 무관' || line.category === '명중(보류)') return;
+    if (line.category === '딜 무관' || line.category === '명중(보류)') {
+      // 딜 무관이어도 다른 효과의 조건·대상이 되는 것만 처리
+      if (eff.kind === 'buff' && eff.stat === '방어력') {
+        const v = val(u, line.no, eff.value);
+        for (const tg of tgts) {
+          if (tg === 'enemy') continue;
+          const b: ActiveBuff =
+            eff.scaleFrom === '시전자'
+              ? { key, stat: '방어력', mod: null, cyclePct: 0, flat: ((u.input.displayDef ?? 0) * v) / 100, expiresAt: end }
+              : { key, stat: '방어력', mod: null, cyclePct: v, expiresAt: end };
+          tg.buffs = tg.buffs.filter((x) => x.key !== key);
+          tg.buffs.push(b);
+        }
+      }
+      if (eff.kind === 'instant' && eff.stat === '회복') for (const tg of tgts) if (tg !== 'enemy') fire(tg, '회복 효과 적용');
+      return;
+    }
 
     switch (eff.kind) {
       case 'buff': {
@@ -372,7 +451,7 @@ export function simulateSquad(members: MemberInput[], opt: SimOptions): SimResul
           const pct = v * stacks;
           let b: ActiveBuff;
           if (eff.bucket === '사이클') {
-            if (eff.stat !== '차지 속도' && eff.stat !== '최대 장탄 수' && eff.stat !== '재장전 속도') throw new Error(`${u.ch.name} ${line.no}번: 사이클 "${eff.stat}" 미지원`);
+            if (eff.stat !== '차지 속도' && eff.stat !== '최대 장탄 수' && eff.stat !== '재장전 속도' && eff.stat !== '버스트 게이지 충전 속도') throw new Error(`${u.ch.name} ${line.no}번: 사이클 "${eff.stat}" 미지원`);
             if (eff.stat === '차지 속도' && eff.scaleFrom === '시전자') {
               // A13: 시전자 기본 차지 시간 × pct → 대상 차지 시간에서 뺌 (초)
               if (tg === 'enemy') throw new Error(`${u.ch.name} ${line.no}번: 적에게 차지 속도`);
@@ -403,7 +482,7 @@ export function simulateSquad(members: MemberInput[], opt: SimOptions): SimResul
         return;
       }
       case 'damage': {
-        if (eff.projectile === 'unknown') throw new Error(`${u.ch.name} ${line.no}번: 발사체 여부 미확인`);
+        const projectile = eff.projectile === 'unknown' ? false : eff.projectile; // A16
         const seq = eff.sequentialHits === undefined ? 1 : val(u, line.no, eff.sequentialHits);
         const split = eff.singleTargetHits?.hits ?? 1;
         const mult = coefMultiplier(u, line.no);
@@ -412,10 +491,16 @@ export function simulateSquad(members: MemberInput[], opt: SimOptions): SimResul
           coefficientPct: val(u, line.no, eff.value),
           splitHits: split,
           distributed: eff.distributed,
-          projectile: eff.projectile,
+          projectile,
           ...(mult === 1 ? {} : { coefficientMultiplier: mult }),
         };
         const kind: DamageKind = slotOfLine(u, line.no) === 'ulti' ? '버스트' : '스킬';
+        if (eff.everySeconds !== undefined) {
+          // duration 동안 everySeconds 간격 반복 (첫 히트는 한 간격 뒤)
+          if (!Number.isFinite(end)) throw new Error(`${u.ch.name} ${line.no}번: 반복 데미지인데 지속시간 없음`);
+          periodic.push({ u, line, every: eff.everySeconds, nextAt: now.t + eff.everySeconds, until: end });
+          return;
+        }
         for (let i = 0; i < seq * split; i++) dealHit(u, attack, kind, `${line.no}번 ${attack.coefficientPct}%${split > 1 ? `÷${split}` : ''}${mult !== 1 ? `×${mult}` : ''}`);
         return;
       }
@@ -484,8 +569,20 @@ export function simulateSquad(members: MemberInput[], opt: SimOptions): SimResul
         u.buffs.push({ key: `${key}#fixCharge`, stat: '차지 속도', mod: null, cyclePct: val(u, line.no, eff.seconds), expiresAt: end, ...(line.state ? { stateName: line.state.name } : {}) });
         return;
       case 'weaponChange':
+        u.weaponChange = {
+          expiresAt: end,
+          damagePct: val(u, line.no, eff.damage),
+          ...(eff.chargeSeconds === undefined ? {} : { chargeSeconds: eff.chargeSeconds }),
+          ...(eff.fullChargeDamage === undefined ? {} : { fullChargePct: eff.fullChargeDamage }),
+        };
+        log(now.t, `${u.ch.name} 무기 변경 ${val(u, line.no, eff.damage)}%${eff.chargeSeconds ? ` 차지 ${eff.chargeSeconds}초` : ''}`);
+        if (eff.chargeSeconds !== undefined) {
+          u.reloadingUntil = null;
+          u.nextShotAt = now.t + shotInterval(u);
+        }
+        return;
       case 'burstStep':
-        throw new Error(`${u.ch.name} ${line.no}번: ${eff.kind} 미지원 (메이드 스쿼드엔 없음)`);
+        throw new Error(`${u.ch.name} ${line.no}번: 버스트 단계 변경(${eff.mode}) 미지원 — 같은 B1 아군이 있는 스쿼드`);
     }
   };
 
@@ -506,13 +603,28 @@ export function simulateSquad(members: MemberInput[], opt: SimOptions): SimResul
   };
 
   /** 트리거 이름으로 해당 줄 발동. match가 있으면 추가 필터 */
+  const triggerMatches = (tr: Trigger, on: Trigger['on'], no: number, match: (tr: Trigger, no: number) => boolean): boolean =>
+    tr.on === '여러 시점' ? tr.of.some((x) => triggerMatches(x, on, no, match)) : tr.on === on && match(tr, no);
   const fire = (u: Unit, on: Trigger['on'], match: (tr: Trigger, no: number) => boolean = () => true) => {
-    const ls = u.lines.filter((l) => l.trigger.on === on && match(l.trigger, l.no)).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+    const ls = u.lines.filter((l) => triggerMatches(l.trigger, on, l.no, match)).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+    // A18: 조건은 전부 먼저 판정
+    const pass: SupportedLine[] = [];
     for (const l of ls) {
       u.occurrences.set(l.no, (u.occurrences.get(l.no) ?? 0) + 1);
-      if ((l.conditions ?? []).every((c) => condOk(u, c, l.no))) apply(u, l);
+      if ((l.conditions ?? []).every((c) => condOk(u, c, l.no))) pass.push(l);
+    }
+    for (const l of pass) apply(u, l);
+  };
+  /** A18: 상시 조건부 즉시 효과 */
+  const checkAlways = () => {
+    for (const u of units) {
+      const ls = u.lines.filter((l) => l.trigger.on === '상시' && l.effect.kind !== 'buff' && (l.conditions ?? []).length > 0);
+      if (!ls.length) continue;
+      const pass = ls.filter((l) => (l.conditions ?? []).every((c) => condOk(u, c, l.no))).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+      for (const l of pass) apply(u, l);
     }
   };
+  const periodic: { u: Unit; line: SupportedLine; every: number; nextAt: number; until: number }[] = [];
   const fireAll = (on: Trigger['on'], match?: (tr: Trigger, no: number) => boolean) => {
     for (const u of units) fire(u, on, match);
   };
@@ -557,17 +669,18 @@ export function simulateSquad(members: MemberInput[], opt: SimOptions): SimResul
   const dealHit = (u: Unit, attack: AttackSpec, kind: DamageKind, label: string) => {
     const mods = modsOf(u);
     const critRate = Math.min(100, u.ch.critRatePct + mods.filter((m) => m.stat === '크리티컬 확률').reduce((a, m) => a + m.pct, 0)) / 100; // A6
-    const ctx = { attacker: u.ch, displayAtk: u.input.displayAtk, targetDefense: opt.targetDefense, fullBurst: inFullBurst(), mods };
+    const ctx = { attacker: attack.kind === '평타' ? effChar(u) : u.ch, displayAtk: u.input.displayAtk, targetDefense: opt.targetDefense, fullBurst: inFullBurst(), mods };
     const base: Omit<HitSpec, 'crit'> = {
       attack,
       core: attack.kind === '평타',
       superior: SUPERIOR_TO[u.ch.element] === opt.enemyElement,
       inRange: attack.kind === '평타' ? inRange(u) : null,
     };
-    const coreRate = attack.kind === '평타' ? (u.input.coreHitPct ?? 100) / 100 : 0;
+    const coreRate = attack.kind === '평타' ? (wc(u)?.chargeSeconds !== undefined ? 1 : (u.input.coreHitPct ?? 100) / 100) : 0; // A17
     if (coreRate < 0 || coreRate > 1) throw new Error(`${u.ch.name}: 코어 명중률 ${u.input.coreHitPct}%`);
     const dmg = (core: boolean, crit: boolean) => computeDamage(ctx, { ...base, core, crit }).damage;
     let damage: number;
+    let critGot = 0;
     if (opt.critSeed === undefined) {
       damage = 0;
       for (const [core, pc] of [[true, coreRate], [false, 1 - coreRate]] as const) {
@@ -575,8 +688,11 @@ export function simulateSquad(members: MemberInput[], opt: SimOptions): SimResul
         if (critRate < 1) damage += pc * (1 - critRate) * dmg(core, false);
         if (critRate > 0) damage += pc * critRate * dmg(core, true);
       }
+      critGot = critRate;
     } else {
-      damage = dmg(rand() < coreRate, rand() < critRate);
+      const c = rand() < critRate;
+      critGot = c ? 1 : 0;
+      damage = dmg(rand() < coreRate, c);
     }
     hits.push({ t: now.t, who: u.ch.id, kind, label, damage });
     const r = byNikke.get(u.ch.id)!;
@@ -586,22 +702,30 @@ export function simulateSquad(members: MemberInput[], opt: SimOptions): SimResul
     if (!inFullBurst() && !chain.active) {
       const w = u.ch.weapon.burstEnergy;
       const add = attack.kind === '평타' ? w.targetPerShot * (isCharge(u) ? w.fullChargePct / 100 : 1) : w.targetPerShot;
-      gauge = Math.min(GAUGE_MAX, gauge + add);
+      gauge = Math.min(GAUGE_MAX, gauge + add * (1 + cycleSum(u, '버스트 게이지 충전 속도') / 100));
     }
+    return critGot;
   };
 
   // ── 평타 1발 ──
   const shoot = (u: Unit) => {
-    u.ammo -= 1;
+    if (!immune(u, '장탄 수 무한')) u.ammo -= 1;
     u.shots += 1;
     u.lastShotAt = now.t;
     u.rampShots += 1;
     consumed += 1;
-    dealHit(u, { kind: '평타' }, '평타', '평타');
+    const crit = dealHit(u, { kind: '평타' }, '평타', '평타');
     u.hitCount += 1;
+    const prevCrit = u.critHits;
+    u.critHits += crit;
 
     fire(u, '일반 공격');
-    fire(u, '일반 공격 횟수', (tr, no) => tr.on === '일반 공격 횟수' && u.hitCount % val(u, no, tr.count) === 0);
+    fire(u, '일반 공격 횟수', (tr, no) => {
+      if (tr.on !== '일반 공격 횟수') return false;
+      const n = val(u, no, tr.count);
+      if (tr.kind === '크리티컬 명중') return Math.floor(u.critHits / n) > Math.floor(prevCrit / n);
+      return u.hitCount % n === 0;
+    });
     if (isCharge(u)) {
       // 카운터 (흑영 파죽)
       for (const [id, ctr] of u.counters) {
@@ -623,6 +747,7 @@ export function simulateSquad(members: MemberInput[], opt: SimOptions): SimResul
     // 아군 소비 탄 합 (세이렌)
     for (const v of units) fire(v, '아군 소비 탄 합', (tr, no) => tr.on === '아군 소비 탄 합' && consumed % val(v, no, tr.shots) === 0);
 
+    checkAlways();
     if (u.ammo <= 0) {
       u.reloadingUntil = now.t + reloadTime(u);
       u.reloads += 1;
@@ -632,7 +757,7 @@ export function simulateSquad(members: MemberInput[], opt: SimOptions): SimResul
   };
 
   // ── 버스트 체인 ──
-  const chain = { active: false, stage: 0 as 0 | 1 | 2 | 3, users: [] as number[], readyAt: 0, pending: null as null | (() => void) };
+  const chain = { active: false, stage: 0 as 0 | 1 | 2 | 3, users: [] as number[], readyAt: 0, pending: null as null | (() => void), stageAt: 0 };
   /** 연출 정지: now 이후의 모든 예정 시각을 d초 뒤로 */
   const freeze = (d: number) => {
     const push = (x: number) => (x > now.t && Number.isFinite(x) ? x + d : x);
@@ -657,6 +782,7 @@ export function simulateSquad(members: MemberInput[], opt: SimOptions): SimResul
 
   const enterStage = (step: 1 | 2 | 3) => {
     chain.stage = step;
+    chain.stageAt = now.t;
     fireAll('버스트 단계 진입', (tr) => tr.on === '버스트 단계 진입' && tr.step === step);
   };
 
@@ -680,7 +806,15 @@ export function simulateSquad(members: MemberInput[], opt: SimOptions): SimResul
       }
       const step = chain.stage as 1 | 2 | 3;
       const user = units.find((u) => canBurst(u, step));
-      if (!user) return; // 대기
+      if (!user) {
+        const to = opt.burstStageTimeoutSeconds;
+        if (to !== undefined && step >= 2 && now.t - chain.stageAt >= to - 1e-9) {
+          log(now.t, `버스트 ${step}단계 ${to}초 대기 → 체인 리셋`);
+          chain.active = false;
+          chain.stage = 0;
+        }
+        return; // 대기
+      }
       user.burstReadyAt = now.t + user.ch.burstCooldownSeconds;
       chain.users.push(user.ch.id);
       const next = user.ch.burstNext;
@@ -693,6 +827,7 @@ export function simulateSquad(members: MemberInput[], opt: SimOptions): SimResul
           fbCount += 1;
           fullBurstUntil = now.t + FULL_BURST_SECONDS;
           bursts.push({ fb: fbCount, start: now.t, users: [...chain.users] });
+          lastChainUsers = [...chain.users];
           log(now.t, `FB${fbCount} 시작: ${chain.users.map((id) => loadCharacter(id).name).join(' → ')}`);
           fireAll('풀 버스트 타임 시작');
           if (deferDamage) fire(user, '버스트 사용', (tr, no) => user.lines.find((l) => l.no === no)?.effect.kind === 'damage');
@@ -747,6 +882,28 @@ export function simulateSquad(members: MemberInput[], opt: SimOptions): SimResul
       for (const u of units) fire(u, '주기', (tr, no) => tr.on === '주기' && nextTick % val(u, no, tr.seconds) === 0);
       nextTick += 1;
     }
+
+    // 반복 데미지 (아니스 슈팅 스타 등)
+    for (const pd of periodic) {
+      while (pd.nextAt <= t && pd.nextAt <= pd.until + 1e-9) {
+        now.t = pd.nextAt;
+        const eff = pd.line.effect;
+        if (eff.kind !== 'damage') break;
+        const mult = coefMultiplier(pd.u, pd.line.no);
+        const kind: DamageKind = slotOfLine(pd.u, pd.line.no) === 'ulti' ? '버스트' : '스킬';
+        const attack: AttackSpec = {
+          kind: '스킬',
+          coefficientPct: val(pd.u, pd.line.no, eff.value),
+          splitHits: 1,
+          distributed: eff.distributed,
+          projectile: eff.projectile === true,
+          ...(mult === 1 ? {} : { coefficientMultiplier: mult }),
+        };
+        dealHit(pd.u, attack, kind, `${pd.line.no}번 ${attack.coefficientPct}% (${pd.every}초마다)`);
+        pd.nextAt += pd.every;
+      }
+    }
+    for (let i = periodic.length - 1; i >= 0; i--) if (periodic[i]!.nextAt > periodic[i]!.until + 1e-9) periodic.splice(i, 1);
 
     // 발사·재장전 (정확한 시각 순서대로)
     for (;;) {

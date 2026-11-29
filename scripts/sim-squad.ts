@@ -3,6 +3,7 @@
 //   --squad: 아래 SQUADS 프리셋 (슬롯 순서 = 훈련장 배치 순서)
 //   --distance: 시작 거리 (기본 중거리 40). --no-jump: 점프 끄고 거리 고정
 //   --burst-step: 버스트 1회 연출 초 (기본 0.5, A8)
+//   --stage-timeout: 버스트 2·3단계 대기 리셋 초 (기본 8, A19)
 //   --seeds N: 크리 무작위 N번 → 니케별 평균·흔들림
 //   --log: 히트별 로그
 // 전제: 전원 렐릭 베어 Lv15 (동하 2026-11-29)
@@ -53,6 +54,8 @@ if (!squad) throw new Error(`--squad ${squadName}: 프리셋 없음 (${Object.ke
 const distance = Number(arg('distance') ?? RANGE.중);
 const seconds = Number(arg('seconds') ?? 180);
 const burstStep = Number(arg('burst-step') ?? 0.5);
+/** 버스트 2·3단계 대기 리셋 (A19) — 아니스 혼자 3분 실측에 맞춘 임시값 (3~8초면 같은 결과, 10초면 −6%) */
+const stageTimeout = Number(arg('stage-timeout') ?? 8);
 const noJump = process.argv.includes('--no-jump');
 
 const account = loadAccount();
@@ -69,6 +72,7 @@ const opt = {
   targetDefense: 101,
   enemyElement: squad.enemy,
   burstStepSeconds: burstStep,
+  burstStageTimeoutSeconds: stageTimeout,
   ...(noJump ? {} : { jumps: TRAINING_JUMPS }),
 };
 
